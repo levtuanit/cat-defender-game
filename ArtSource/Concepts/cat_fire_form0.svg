@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 320 320">
+  <title>Hoa Mieu — Loi Hoa Mieu — form 0 (goc): cung thu du muc, meo My long ngan mau cam, cung ten lua</title>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#241C1A" stroke-width="1" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <!-- ===== BACK: bao ten sau lung + duoi chop co bui lua ===== -->
+  <g id="back">
+    <rect x="72" y="118" width="30" height="76" rx="8" transform="rotate(-13 87 156)" fill="#6B4A2F" stroke="#241C1A" stroke-width="3"/>
+    <path d="M 76,120 L 70,98" stroke="#241C1A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 88,116 L 86,94" stroke="#241C1A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 100,120 L 102,98" stroke="#241C1A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 68,102 C 58,96 56,86 62,80 C 64,88 70,92 76,94 Z" fill="#C8452B" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 84,98 C 76,90 76,80 84,76 C 84,84 88,90 92,94 Z" fill="#C8452B" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 120,212 C 92,240 58,228 48,196 C 42,172 50,152 64,146" fill="none" stroke="#241C1A" stroke-width="23" stroke-linecap="round"/>
+    <path d="M 120,212 C 92,240 58,228 48,196 C 42,172 50,152 64,146" fill="none" stroke="#D98A3A" stroke-width="16" stroke-linecap="round"/>
+    <path d="M 62,150 C 48,146 38,134 44,120 C 50,128 56,132 62,134 C 58,126 60,116 68,110 C 70,120 74,130 72,140 C 78,138 84,140 88,146 C 78,152 70,154 62,150 Z" fill="#C8452B" stroke="#241C1A" stroke-width="2.5"/>
+    <path d="M 62,144 C 56,140 54,132 58,126 C 62,132 66,138 64,144 Z" fill="#E8B04A"/>
+  </g>
+
+  <!-- ===== FLAT ===== -->
+  <g id="flat">
+    <!-- chan chac khoe + ong quan quan vai + ban chan -->
+    <path d="M 134,214 L 132,286" fill="none" stroke="#241C1A" stroke-width="27" stroke-linecap="round"/>
+    <path d="M 134,214 L 132,286" fill="none" stroke="#D98A3A" stroke-width="20" stroke-linecap="round"/>
+    <path d="M 172,214 L 174,286" fill="none" stroke="#241C1A" stroke-width="27" stroke-linecap="round"/>
+    <path d="M 172,214 L 174,286" fill="none" stroke="#D98A3A" stroke-width="20" stroke-linecap="round"/>
+    <path d="M 118,258 L 148,258 L 146,290 L 116,290 Z" fill="#D9CFBA" stroke="#241C1A" stroke-width="2.5"/>
+    <path d="M 118,270 L 147,270" fill="none" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 117,280 L 146,280" fill="none" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 158,258 L 188,258 L 190,290 L 160,290 Z" fill="#D9CFBA" stroke="#241C1A" stroke-width="2.5"/>
+    <path d="M 158,270 L 189,270" fill="none" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 159,280 L 190,280" fill="none" stroke="#241C1A" stroke-width="2"/>
+    <ellipse cx="130" cy="294" rx="19" ry="9" fill="#D98A3A" stroke="#241C1A" stroke-width="3"/>
+    <ellipse cx="177" cy="294" rx="20" ry="9" fill="#D98A3A" stroke="#241C1A" stroke-width="3"/>
+
+    <!-- ao da ngan tay vien chi vang (dang vuon, vai gon chac) -->
+    <path d="M 122,126 C 110,150 110,186 114,212 L 186,212 C 192,186 190,150 178,124 Z" fill="#7A4A2E" stroke="#241C1A" stroke-width="3"/>
+    <path d="M 118,204 L 186,204" fill="none" stroke="#C9A227" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <path d="M 148,128 C 150,150 150,176 148,202" fill="none" stroke="#C9A227" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <rect x="118" y="188" width="64" height="10" rx="3" fill="#4E3521" stroke="#241C1A" stroke-width="2"/>
+    <rect x="144" y="187" width="12" height="12" rx="2" fill="#C9A227" stroke="#241C1A" stroke-width="1.5"/>
+
+    <!-- khan do quan co (mau he HOA) -->
+    <path d="M 122,124 C 136,116 166,116 180,126 C 172,142 154,146 140,144 C 130,142 124,134 122,124 Z" fill="#C8452B" stroke="#241C1A" stroke-width="3"/>
+    <path d="M 126,142 C 118,156 120,172 128,180 C 134,166 132,152 136,144 Z" fill="#C8452B" stroke="#241C1A" stroke-width="3"/>
+
+    <!-- tay truoc: ao ngan tay + canh tay co bap + ban tay -->
+    <path d="M 176,146 C 188,154 198,162 204,168" fill="none" stroke="#241C1A" stroke-width="20" stroke-linecap="round"/>
+    <path d="M 176,146 C 188,154 198,162 204,168" fill="none" stroke="#7A4A2E" stroke-width="13" stroke-linecap="round"/>
+    <path d="M 196,158 C 202,164 208,168 214,172" fill="none" stroke="#241C1A" stroke-width="15" stroke-linecap="round"/>
+    <path d="M 196,158 C 202,164 208,168 214,172" fill="none" stroke="#D98A3A" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="217" cy="175" r="8.5" fill="#EFD9B4" stroke="#241C1A" stroke-width="3"/>
+    <!-- dau: My long ngan — dau hoi vuong, mom ro, mat vang -->
+    <path d="M 110,62 L 110,30 L 140,48 Z" fill="#D98A3A" stroke="#241C1A" stroke-width="3"/>
+    <path d="M 117,58 L 117,42 L 131,52 Z" fill="#B58E7F"/>
+    <path d="M 162,46 L 190,26 L 190,62 Z" fill="#D98A3A" stroke="#241C1A" stroke-width="3"/>
+    <path d="M 170,50 L 184,38 L 184,58 Z" fill="#B58E7F"/>
+    <path d="M 110,72 C 114,52 130,42 150,42 C 172,42 188,52 192,72 L 194,98 C 194,124 176,140 150,140 C 124,140 106,124 106,98 Z" fill="#D98A3A" stroke="#241C1A" stroke-width="3.5"/>
+    <ellipse cx="176" cy="114" rx="21" ry="15" fill="#EFD9B4" stroke="#241C1A" stroke-width="2.5"/>
+    <circle cx="136" cy="92" r="11" fill="#F7EFD8" stroke="#241C1A" stroke-width="2.5"/>
+    <circle cx="139" cy="92" r="7.5" fill="#E0B93C" stroke="#241C1A" stroke-width="1.5"/>
+    <ellipse cx="140" cy="92" rx="2.4" ry="5.5" fill="#241C1A"/>
+    <circle cx="135" cy="88" r="2" fill="#F7EFD8"/>
+    <circle cx="176" cy="90" r="11" fill="#F7EFD8" stroke="#241C1A" stroke-width="2.5"/>
+    <circle cx="179" cy="90" r="7.5" fill="#E0B93C" stroke="#241C1A" stroke-width="1.5"/>
+    <ellipse cx="180" cy="90" rx="2.4" ry="5.5" fill="#241C1A"/>
+    <circle cx="175" cy="86" r="2" fill="#F7EFD8"/>
+    <path d="M 180,102 L 192,102 L 186,110 Z" fill="#B57A6A" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 186,110 C 184,118 177,119 174,115" fill="none" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 186,110 C 188,117 194,119 198,115" fill="none" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 146,48 L 144,66" fill="none" stroke="#B06A24" stroke-width="4"/>
+    <path d="M 158,48 L 158,66" fill="none" stroke="#B06A24" stroke-width="4"/>
+
+    <!-- cung lua + mui ten lua (dau ten = ngon lua) -->
+    <path d="M 204,134 C 234,148 240,192 210,208" fill="none" stroke="#241C1A" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 204,134 C 234,148 240,192 210,208" fill="none" stroke="#8E6E49" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 204,134 L 210,208" stroke="#241C1A" stroke-width="1.6"/>
+    <path d="M 208,170 L 268,164" stroke="#241C1A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 208,170 L 268,164" stroke="#B99A5E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 266,156 C 282,150 296,158 300,168 C 288,168 276,172 266,172 Z" fill="#C8452B" stroke="#241C1A" stroke-width="2.5"/>
+    <path d="M 272,160 C 282,156 290,160 292,166 C 284,166 278,168 272,168 Z" fill="#E8B04A"/>
+
+    <!-- huy hieu HOA: ◆ -->
+    <rect x="140" y="158" width="22" height="22" rx="3" fill="#C8452B" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 151,164 L 158,169 L 151,174 L 144,169 Z" fill="#241C1A"/>
+  </g>
+
+  <!-- ===== SHADE: gach bong cheo ===== -->
+  <g id="shade">
+    <path d="M 122,132 C 138,148 168,150 182,138 C 172,150 150,156 130,146 Z" fill="url(#hatch)"/>
+    <path d="M 114,148 C 108,172 108,194 112,210 L 126,210 C 120,190 122,166 130,142 Z" fill="url(#hatch)"/>
+    <path d="M 116,204 L 188,204 L 186,214 L 114,214 Z" fill="url(#hatch)"/>
+    <path d="M 46,196 C 52,226 86,238 118,214 C 92,228 60,220 52,192 Z" fill="url(#hatch)"/>
+    <path d="M 78,140 L 98,134 L 102,186 L 82,192 Z" fill="url(#hatch)"/>
+  </g>
+
+  <!-- ===== INK: net trong ===== -->
+  <g id="ink" fill="none" stroke="#241C1A" stroke-width="1.6" stroke-linecap="round">
+    <path d="M 162,114 L 134,110"/>
+    <path d="M 162,119 L 131,121"/>
+    <path d="M 163,124 L 137,131"/>
+    <path d="M 198,112 L 224,107"/>
+    <path d="M 199,117 L 226,119"/>
+    <path d="M 199,122 L 222,130"/>
+    <path d="M 122,300 L 120,304"/>
+    <path d="M 130,301 L 130,305"/>
+    <path d="M 170,300 L 169,304"/>
+    <path d="M 178,301 L 178,305"/>
+    <path d="M 206,150 C 214,164 216,180 212,194" stroke-width="1.4"/>
+    <path d="M 214,176 C 218,180 220,184 220,188" stroke-width="2"/>
+  </g>
+</svg>
+

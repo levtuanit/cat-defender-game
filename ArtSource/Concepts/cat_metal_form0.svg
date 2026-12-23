@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 320 320">
+  <title>Kim Mieu — Thiet Trao Kim Mieu — form 0 (goc): tho ren, Anh long ngan xam xanh</title>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#241C1A" stroke-width="1" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <!-- ===== BACK LAYER: duoi (Anh long ngan: duoi day, chop tron) ===== -->
+  <g id="back">
+    <path d="M 122,214 C 92,240 56,228 48,196 C 42,172 50,152 64,146" fill="none" stroke="#241C1A" stroke-width="24" stroke-linecap="round"/>
+    <path d="M 122,214 C 92,240 56,228 48,196 C 42,172 50,152 64,146" fill="none" stroke="#8E99A0" stroke-width="17" stroke-linecap="round"/>
+    <circle cx="64" cy="145" r="13" fill="#241C1A"/>
+    <circle cx="64" cy="145" r="9" fill="#8E99A0"/>
+    <ellipse cx="88" cy="222" rx="13" ry="7" transform="rotate(-15 88 222)" fill="none" stroke="#A9743A" stroke-width="5"/>
+    <ellipse cx="88" cy="222" rx="13" ry="7" transform="rotate(-15 88 222)" fill="none" stroke="#241C1A" stroke-width="1.5"/>
+  </g>
+
+  <!-- ===== FLAT LAYER: mang mau phang ===== -->
+  <g id="flat">
+    <!-- chan + ban chan 4 ngon -->
+    <path d="M 136,230 L 134,288" fill="none" stroke="#241C1A" stroke-width="22" stroke-linecap="round"/>
+    <path d="M 136,230 L 134,288" fill="none" stroke="#8E99A0" stroke-width="16" stroke-linecap="round"/>
+    <path d="M 170,230 L 172,288" fill="none" stroke="#241C1A" stroke-width="22" stroke-linecap="round"/>
+    <path d="M 170,230 L 172,288" fill="none" stroke="#8E99A0" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="130" cy="294" rx="18" ry="9" fill="#8E99A0" stroke="#241C1A" stroke-width="3"/>
+    <ellipse cx="175" cy="294" rx="19" ry="9" fill="#8E99A0" stroke="#241C1A" stroke-width="3"/>
+
+    <!-- than: ao so mi nen + gi-le da (vai rong, than vuong) -->
+    <path d="M 124,128 C 112,150 112,196 118,226 L 186,226 C 194,198 192,150 182,126 Z" fill="#D9CFBA" stroke="#241C1A" stroke-width="3"/>
+    <path d="M 126,130 C 116,152 116,196 122,224 L 140,224 C 136,190 138,152 146,132 Z" fill="#6B4A2F" stroke="#241C1A" stroke-width="3"/>
+    <path d="M 180,128 C 190,150 190,196 184,224 L 166,224 C 170,190 168,152 160,132 Z" fill="#6B4A2F" stroke="#241C1A" stroke-width="3"/>
+
+    <!-- tap de da + day lung + khoa dong -->
+    <path d="M 138,150 L 170,150 L 176,176 L 182,238 L 122,238 L 128,176 Z" fill="#8E6E49" stroke="#241C1A" stroke-width="3"/>
+    <path d="M 182,238 L 176,176 L 170,150" fill="none" stroke="#C9A227" stroke-width="2"/>
+    <rect x="138" y="206" width="30" height="20" rx="2" fill="#7A5C3C" stroke="#241C1A" stroke-width="2"/>
+    <rect x="124" y="172" width="58" height="9" rx="3" fill="#4E3521" stroke="#241C1A" stroke-width="2"/>
+    <rect x="148" y="171" width="12" height="11" rx="2" fill="#A9743A" stroke="#241C1A" stroke-width="1.5"/>
+    <!-- giap vai dong -->
+    <path d="M 160,128 C 178,120 198,130 200,150 C 186,160 168,158 158,148 Z" fill="#A9743A" stroke="#241C1A" stroke-width="3"/>
+    <circle cx="177" cy="134" r="2.4" fill="#D9A94E" stroke="#241C1A" stroke-width="1"/>
+    <circle cx="190" cy="143" r="2.4" fill="#D9A94E" stroke="#241C1A" stroke-width="1"/>
+
+    <!-- khan quan co (mau he KIM) -->
+    <path d="M 122,128 C 136,120 168,120 184,132 C 176,148 156,154 142,152 C 130,150 124,140 122,128 Z" fill="#C9A227" stroke="#241C1A" stroke-width="3"/>
+    <path d="M 128,146 C 120,160 122,176 132,184 C 139,170 137,156 140,148 Z" fill="#C9A227" stroke="#241C1A" stroke-width="3"/>
+
+    <!-- canh tay truoc + gang ho ngon + ban tay 4 ngon -->
+    <path d="M 182,148 C 194,156 204,166 212,176" fill="none" stroke="#241C1A" stroke-width="21" stroke-linecap="round"/>
+    <path d="M 182,148 C 194,156 204,166 212,176" fill="none" stroke="#8E99A0" stroke-width="14" stroke-linecap="round"/>
+    <rect x="199" y="163" width="15" height="11" rx="3" transform="rotate(35 206 168)" fill="#4E3521" stroke="#241C1A" stroke-width="2"/>
+    <circle cx="217" cy="180" r="9.5" fill="#DED5C0" stroke="#241C1A" stroke-width="3"/>
+
+    <!-- dau: Anh long ngan — tai nho tron, ma bau, mat tron mau dong -->
+    <path d="M 106,60 C 102,36 124,30 138,52 Z" fill="#8E99A0" stroke="#241C1A" stroke-width="3"/>
+    <path d="M 112,56 C 111,44 122,41 129,52 Z" fill="#B58E7F"/>
+    <path d="M 166,50 C 178,30 198,38 194,64 Z" fill="#8E99A0" stroke="#241C1A" stroke-width="3"/>
+    <path d="M 175,52 C 182,41 190,44 189,58 Z" fill="#B58E7F"/>
+    <path d="M 102,96 C 98,62 120,44 150,44 C 180,44 202,62 198,96 C 200,120 184,140 150,140 C 116,140 100,120 102,96 Z" fill="#8E99A0" stroke="#241C1A" stroke-width="3.5"/>
+    <ellipse cx="176" cy="114" rx="22" ry="16" fill="#DED5C0" stroke="#241C1A" stroke-width="2.5"/>
+    <circle cx="136" cy="92" r="12" fill="#F2EAD8" stroke="#241C1A" stroke-width="2.5"/>
+    <circle cx="139" cy="92" r="7.5" fill="#B5762E" stroke="#241C1A" stroke-width="1.5"/>
+    <ellipse cx="140" cy="92" rx="2.6" ry="5.5" fill="#241C1A"/>
+    <circle cx="135" cy="88" r="2" fill="#F2EAD8"/>
+    <circle cx="176" cy="90" r="12" fill="#F2EAD8" stroke="#241C1A" stroke-width="2.5"/>
+    <circle cx="179" cy="90" r="7.5" fill="#B5762E" stroke="#241C1A" stroke-width="1.5"/>
+    <ellipse cx="180" cy="90" rx="2.6" ry="5.5" fill="#241C1A"/>
+    <circle cx="175" cy="86" r="2" fill="#F2EAD8"/>
+    <path d="M 180,102 L 192,102 L 186,110 Z" fill="#B58E7F" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 186,110 C 184,118 177,119 174,115" fill="none" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 186,110 C 188,117 194,119 198,115" fill="none" stroke="#241C1A" stroke-width="2"/>
+
+    <!-- huy hieu he KIM: ▲ -->
+    <rect x="142" y="176" width="22" height="22" rx="3" fill="#C9A227" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 153,181 L 145,194 L 161,194 Z" fill="#241C1A"/>
+    <!-- roi kim loai: thanh dieu khien trong tay + con roi nho di thang -->
+    <path d="M 203,163 L 247,187" stroke="#241C1A" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 203,163 L 247,187" stroke="#8E6E49" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 238,160 L 212,192" stroke="#241C1A" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 238,160 L 212,192" stroke="#8E6E49" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 206,165 L 250,214" stroke="#241C1A" stroke-width="1.2"/>
+    <path d="M 244,187 L 262,214" stroke="#241C1A" stroke-width="1.2"/>
+    <path d="M 236,162 L 270,212" stroke="#241C1A" stroke-width="1.2"/>
+    <path d="M 244,238 L 228,252" stroke="#241C1A" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 244,238 L 228,252" stroke="#9AA3A6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 270,238 L 286,250" stroke="#241C1A" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 270,238 L 286,250" stroke="#9AA3A6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 250,264 L 248,288" stroke="#241C1A" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 250,264 L 248,288" stroke="#9AA3A6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 264,264 L 268,288" stroke="#241C1A" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 264,264 L 268,288" stroke="#9AA3A6" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="244" cy="291" rx="7" ry="4" fill="#9AA3A6" stroke="#241C1A" stroke-width="2"/>
+    <ellipse cx="271" cy="291" rx="7" ry="4" fill="#9AA3A6" stroke="#241C1A" stroke-width="2"/>
+    <rect x="244" y="212" width="26" height="20" rx="6" fill="#9AA3A6" stroke="#241C1A" stroke-width="3"/>
+    <circle cx="252" cy="221" r="2.6" fill="#241C1A"/>
+    <circle cx="262" cy="221" r="2.6" fill="#241C1A"/>
+    <path d="M 242,232 L 272,232 L 268,266 L 246,266 Z" fill="#9AA3A6" stroke="#241C1A" stroke-width="3"/>
+    <circle cx="250" cy="240" r="2" fill="#6E777B"/>
+    <circle cx="264" cy="240" r="2" fill="#6E777B"/>
+    <path d="M 257,244 L 251,256 L 263,256 Z" fill="#C9A227" stroke="#241C1A" stroke-width="1.5"/>
+  </g>
+
+  <!-- ===== SHADE LAYER: gach bong cheo (vung toi sau, khong gradient) ===== -->
+  <g id="shade">
+    <path d="M 124,136 C 140,152 168,154 186,142 C 176,154 152,160 132,150 Z" fill="url(#hatch)"/>
+    <path d="M 120,150 C 116,176 118,206 122,224 L 134,224 C 128,196 128,166 136,146 Z" fill="url(#hatch)"/>
+    <path d="M 123,224 L 181,224 L 182,238 L 122,238 Z" fill="url(#hatch)"/>
+    <path d="M 46,198 C 50,226 84,240 112,222 C 90,228 60,220 52,196 Z" fill="url(#hatch)"/>
+    <path d="M 246,236 L 256,236 L 254,264 L 246,264 Z" fill="url(#hatch)"/>
+    <path d="M 228,238 C 244,244 268,244 284,238 C 270,252 242,252 228,240 Z" fill="url(#hatch)"/>
+  </g>
+
+  <!-- ===== INK LAYER: net trong 1px, rau ria, duong may, net chong ===== -->
+  <g id="ink" fill="none" stroke="#241C1A" stroke-width="1.6" stroke-linecap="round">
+    <path d="M 162,114 L 134,109"/>
+    <path d="M 162,119 L 131,121"/>
+    <path d="M 163,124 L 137,131"/>
+    <path d="M 198,112 L 224,107"/>
+    <path d="M 199,117 L 226,119"/>
+    <path d="M 199,122 L 222,130"/>
+    <path d="M 132,180 L 176,180" stroke-dasharray="5 4"/>
+    <path d="M 140,210 L 166,210" stroke-dasharray="4 3"/>
+    <path d="M 112,160 C 108,182 110,206 116,224" stroke-width="1.4"/>
+    <path d="M 213,184 C 214,188 214,190 214,192" stroke-width="2"/>
+    <path d="M 223,176 L 232,184" stroke-width="2"/>
+    <path d="M 122,300 L 120,304"/>
+    <path d="M 130,301 L 130,305"/>
+    <path d="M 168,300 L 167,304"/>
+    <path d="M 176,301 L 176,305"/>
+    <path d="M 150,120 C 152,128 152,134 150,138" stroke-width="1.4"/>
+  </g>
+</svg>
+
+

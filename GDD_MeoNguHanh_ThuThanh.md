@@ -9,9 +9,10 @@
 | Nền tảng mục tiêu | PC (chuột + phím) / Mobile (cảm ứng) — chơi đơn 1 người |
 | Thời lượng 1 màn chơi | 20 turn, **5–6 phút** (mục 3.4) |
 | Góc nhìn | 2D ngang, thấy toàn bộ chiến trường |
-| Phiên bản tài liệu | **v1.3** |
-| Ngày | 22/12/2026 |
-| Trạng thái | Bản thiết kế v1.3 — bổ sung: **chọn 1, 2 hoặc 3 tướng khởi đầu (không bắt buộc đủ 3)**; **bỏ Rương Chiêu Mộ** — các tướng còn lại được **triệu hồi bằng Thẻ Triệu Hồi Tướng trong Rương Gỗ** |
+| Phong cách hình ảnh | Hoạt hình 2D vẽ tay — **nét mực kiểu Don't Starve Together × màu nước hoạt hình Ghibli**; nhân vật **nhân hóa** (mặc quần áo như con người, hở mặt và đuôi) — mục 22 |
+| Phiên bản tài liệu | **v1.8** |
+| Ngày | 23/12/2026 |
+| Trạng thái | Bản thiết kế v1.8 — bổ sung: **tầm bắn theo chiều sâu sân** — **Hỏa · Thủy · Kim = 7 ô (TOÀN BẢN ĐỒ)**, **Mộc = 3,5 ô (TỪ GIỮA BẢN ĐỒ)**, **Thổ = ≈2,3 ô (1/3 BẢN ĐỒ, ngắn nhất)**; thay "tầm bắn hình tròn" v1.2 bằng **dải tầm bắn** (mục 4.2, 6.1–6.7, 12, 17.3, 18); kế thừa v1.7 (tường trái, 4 slot, chuột vào từ phải), v1.6–v1.3 |
 
 ---
 
@@ -20,7 +21,7 @@
 1. Tóm tắt & Elevator pitch
 2. Mục tiêu thiết kế & Trụ cột
 3. Vòng lặp chơi (Core Loop)
-4. Cơ chế thủ thành (**sân mở, không làn cố định**, 6 ụ trú, tầm bắn hình tròn, mục tiêu gần nhất)
+4. Cơ chế thủ thành (**sân mở, không làn cố định**, tường bên trái, chuột vào từ bên phải, **4 slot tướng**, **tầm bắn theo chiều sâu sân** — toàn bản đồ / giữa bản đồ / 1/3 bản đồ, mục tiêu gần nhất)
 5. Hệ thống Ngũ Hành tương khắc
 6. 5 tướng Mèo (kỹ năng trên tường thành + **tiến hóa 2 bậc**)
 7. Kẻ địch — Đàn chuột zombie
@@ -38,6 +39,7 @@
 19. Rủi ro & câu hỏi mở
 20. Lịch sử phiên bản
 21. **10 màn chơi — 9 thành phố lớn Việt Nam** (màn 1: hướng dẫn)
+22. **Định hướng mỹ thuật & tạo hình nhân hóa** (hoạt hình Don't Starve Together × Ghibli) (v1.4)
 - Phụ lục A — Đối chiếu yêu cầu gốc
 
 ---
@@ -48,13 +50,16 @@
 
 **Tóm tắt:**
 
-- Thành mèo bị đàn chuột zombie tràn tới theo **20 turn** — mỗi màn chỉ kéo dài **5–6 phút** (mục 3.4). Chuột **di chuyển tự do, không chia làn cố định**: mỗi con đi thẳng từ mép sân tới một điểm bất kỳ trên tường thành và **tấn công tường** khi áp sát.
-- **5 chú mèo đứng trên tường thành** (6 ụ trú dọc tường) và chiến đấu bằng 5 hình thức riêng: **Hỏa Miêu** bắn cung tên lửa; **Mộc Miêu** triệu hồi dây leo trói chân; **Thủy Miêu** phóng tia nước; **Thổ Miêu** ném đá nổ; **Kim Miêu** gọi rối kim loại đi thẳng gây sát thương Kim và làm choáng. Tướng **tự nhắm mục tiêu gần nhất** trong tầm bắn hình tròn — chỉ **rối kim loại** của Kim Miêu là đi theo đường thẳng cố định.
+- Thành mèo bị đàn chuột zombie tràn tới theo **20 turn** — mỗi màn chỉ kéo dài **5–6 phút** (mục 3.4). **Chuột vào sân từ phía BÊN PHẢI** và **di chuyển tự do, không chia làn cố định**: mỗi con đi thẳng (sang trái) tới một điểm bất kỳ trên tường thành và **tấn công tường** khi áp sát.
+- **5 chú mèo xếp 1 hàng trên tường thành ở phía BÊN TRÁI — 4 slot ①–④**; người chơi **chọn 1 trong 4 slot** cho mỗi tướng. Các tướng chiến đấu bằng 5 hình thức riêng: **Hỏa Miêu** bắn cung tên lửa; **Mộc Miêu** triệu hồi dây leo trói chân; **Thủy Miêu** phóng tia nước; **Thổ Miêu** ném đá nổ; **Kim Miêu** gọi rối kim loại đi thẳng gây sát thương Kim và làm choáng. Tướng **tự nhắm mục tiêu gần nhất** trong **tầm bắn theo chiều sâu sân** (v1.8): **Hỏa Miêu, Thủy Miêu, Kim Miêu bắn toàn bản đồ (7 ô)**; **Mộc Miêu chỉ kích hoạt từ giữa bản đồ (3,5 ô)**; **Thổ Miêu ngắn nhất — 1/3 bản đồ (≈2,3 ô)**. Chỉ **rối kim loại** của Kim Miêu là đi theo đường thẳng cố định.
 - 5 tướng mang 5 hệ **Kim – Mộc – Thủy – Hỏa – Thổ**, **tương khắc** theo Ngũ Hành: đánh đúng hệ khắc chế gây ×1.75 và vô hiệu hóa đặc tính phòng thủ của chuột; đánh sai hệ chỉ còn ×0.65.
 - **Trước khi vào trận**, người chơi được xem **Bảng Tình Báo** (toàn bộ 20 turn, hệ của từng đợt chuột, hồ sơ Tinh Anh và Boss) để chọn **1, 2 hoặc 3 tướng khởi đầu** (không bắt buộc đủ 3) khắc chế đàn chuột.
 - **Mỗi màn chơi chỉ có tối đa 4 tướng mèo xuất hiện**: 1–3 tướng chọn ban đầu + các tướng còn lại được **triệu hồi bằng Thẻ Triệu Hồi Tướng** xuất hiện trong **Rương Gỗ** (v1.3 — đã bỏ Rương Chiêu Mộ). Vì chỉ có 4/5 hệ, người chơi buộc phải chọn *hy sinh hệ nào*.
 - Giết chuột có tỉ lệ **rớt rương nâng cấp kỹ năng**. Mở rương → **bắt buộc chọn 1 trong 3 buff**; nếu sau **30 giây** không chọn, **hệ thống tự chọn ngẫu nhiên**.
 - **Tiến hóa 2 bậc:** mỗi tướng tiến hóa lần 1 khi nhận **buff nâng cấp thứ 4**, tiến hóa lần 2 khi nhận **buff nâng cấp thứ 9**. Mỗi lần tiến hóa: **đổi ngoại hình** và **chọn 1 buff đặc biệt** (1 trong 3).
+- **Phong cách hình ảnh (v1.4):** thế giới hoạt hình 2D **kiểu Don't Starve Together × hoạt hình Ghibli** — nét mực vẽ tay gai góc, bảng màu trầm, gạch bóng chéo cho nhân vật; hậu cảnh màu nước ấm, trong trẻo kiểu Ghibli. **Mèo và chuột đều được nhân hóa:** đứng thẳng bằng hai chân, **mặc quần áo như con người, để lộ mặt và đuôi** (mục 22).
+- **Giới tính tướng (v1.5):** **Mộc Miêu** và **Thủy Miêu** là **nữ**; **Kim Miêu, Hỏa Miêu, Thổ Miêu** là **nam** — thể hiện rõ qua dáng người, trang phục nhân hóa và cách xưng hô (mục 6.2–6.8, 22.3 H8, 22.4).
+- **5 giống mèo (v1.6):** mỗi tướng là một **giống mèo cảnh phổ biến tại Việt Nam** — **Kim Miêu = Anh lông ngắn** · **Mộc Miêu = mèo ta (mướp Việt Nam)** · **Thủy Miêu = Ba Tư** · **Hỏa Miêu = Mỹ lông ngắn** · **Thổ Miêu = Munchkin (chân ngắn)**; khác biệt giống đọc qua tai, mõm, bộ lông, đuôi (mục 6.1, 22.3 H9, 22.4).
 - **10 màn chơi theo 9 thành phố lớn của Việt Nam**: Màn 1 là **hướng dẫn chơi** (Hà Nội – Hồ Gươm), Màn 2–9 lần lượt qua 8 thành phố còn lại (Hải Phòng, Huế, Đà Nẵng, Nha Trang, Đà Lạt, Vũng Tàu, TP. Hồ Chí Minh, Cần Thơ), Màn 10 khép lại tại **Hà Nội – Hoàng thành Thăng Long**.
 - **Thua** khi HP tường thành về 0. **Thắng** khi sống sót hết turn 20 (hạ Boss ở turn 15 và dọn sạch đợt cuối).
 
@@ -66,6 +71,7 @@
 4. Rương buff có đồng hồ 30 giây tạo nhịp căng thẳng, không cho phép người chơi treo máy suy nghĩ vô hạn.
 5. Mỗi tướng có **2 lần tiến hóa** gắn với số buff đã nhận → người chơi phải quyết định "dồn buff cho 1 tướng để lên hình thái mới" hay "chia đều cho cả đội".
 6. Mỗi màn chơi gắn với **một thành phố Việt Nam**: luật sân, Tinh Anh, Boss, kẻ địch mới và bộ hình ảnh – âm thanh đều lấy cảm hứng từ văn hóa địa phương.
+7. **Thế giới nhân hóa kể bằng nét vẽ tay:** mèo giữ thành và chuột zombie đều là *nhân vật hoạt hình mặc quần áo người, hở mặt và đuôi* — đọc hệ qua trang phục, đọc vai trò qua dáng đứng, hậu cảnh màu nước Ghibli mang 9 thành phố Việt Nam vào game (mục 22).
 
 ---
 
@@ -82,6 +88,7 @@
 | P5 | **Tường thành là sinh mệnh chung** | Mọi sai lầm đều đổ lên 1 thanh HP | HP tường dùng chung cho toàn sân, không hồi đầy giữa các turn, thua ngay khi về 0 |
 | P6 | **Tiến hóa là khoảnh khắc đổi hình** | Dồn buff cho một tướng phải được đền đáp rõ rệt | Buff nâng cấp thứ 4 → Tiến hóa bậc 1; thứ 9 → Tiến hóa bậc 2; đổi ngoại hình + chọn 1 trong 3 buff đặc biệt |
 | P7 | **Mỗi thành phố một luật sân** | 10 màn không chỉ khác số liệu mà khác cách chơi | Mỗi màn gắn 1 thành phố VN: 1 luật sân riêng, Tinh Anh/Boss riêng, kẻ địch mới, bộ hình ảnh – âm thanh – tên gọi bản địa (mục 21) |
+| P8 | **Thế giới nhân hóa, vẽ tay như truyện tranh (v1.4)** | Mỹ thuật là một phần của lối chơi: nhân vật phải *đọc được* hệ & vai trò, không chỉ để đẹp | Hoạt hình 2D **Don't Starve Together × Ghibli** (nét mực trầm cho nhân vật, màu nước ấm cho hậu cảnh); mèo & chuột **nhân hóa** — đứng thẳng, mặc quần áo người, **lộ mặt + đuôi**; hệ đọc qua màu + biểu tượng ▲✿●◆■ + đạo cụ (mục 22) |
 
 ### 2.2. Mục tiêu trải nghiệm (Experience Goals)
 
@@ -129,7 +136,7 @@
 
 | Phase | Tên | Người chơi làm gì | Thời lượng (v1.2) |
 |---|---|---|---|
-| 1 | **Chuẩn Bị (rút gọn)** | Liếc tình báo turn kế (hệ, số lượng, vùng xuất quân, Tinh Anh/Boss); kéo–thả tướng giữa 6 ụ nếu muốn (không bắt buộc); bấm **Space / Bắt Đầu Turn** để vào ngay — nếu không bấm, **tự động bắt đầu sau 3 giây** | ≤ 3 giây (bấm là vào ngay) |
+| 1 | **Chuẩn Bị (rút gọn)** | Liếc tình báo turn kế (hệ, số lượng, vùng xuất quân, Tinh Anh/Boss); kéo–thả tướng giữa **4 slot** trên tường thành nếu muốn (không bắt buộc); bấm **Space / Bắt Đầu Turn** để vào ngay — nếu không bấm, **tự động bắt đầu sau 3 giây** | ≤ 3 giây (bấm là vào ngay) |
 | 2 | **Chiến Đấu** | Xem chuột tràn vào sân (đi tự do, không làn); kích hoạt chiêu chủ động (phím 1–4 / chạm chân dung); bật tốc độ 1× / 2× | ~7–12 giây thường · 14–17 giây turn Tinh Anh · 22–28 giây turn Boss |
 | 3 | **Kết Toán** | Mở rương rớt trong turn (chọn 1/3, tối đa 30 giây); hồi 2% HP tối đa tường (20 HP); **tự động** chuyển sang turn kế | ~3–4 giây mỗi rương (thao tác), trần 30 giây |
 
@@ -194,58 +201,69 @@
 
 ## 4. Cơ chế thủ thành
 
-### 4.1. Bản đồ chiến trường — SÂN MỞ, KHÔNG CHIA LÀN (v1.2)
+### 4.1. Bản đồ chiến trường — SÂN MỞ, KHÔNG CHIA LÀN (v1.2 · cập nhật v1.7)
 
 ```
-  MÉP XUẤT QUÂN (x = 7)         SÂN MỞ: sâu 7 ô × cao 10 ô (y: 0 → 10)              TƯỜNG THÀNH (x = 0)
+  TƯỜNG THÀNH (x = 0)         SÂN MỞ: sâu 7 ô × cao 10 ô (y: 0 → 10)         MÉP XUẤT QUÂN (x = 7)
+  BÊN TRÁI MÀN HÌNH                                                           BÊN PHẢI MÀN HÌNH
 
-  VÙNG BẮC   (y 7,0–10,0)   ● ● ●  ╲                                                    ║ Ụ① (y 9,0)
-                                          ╲  đường đi thẳng, có thể chéo                  ║
-  VÙNG GIỮA  (y 3,5–6,5)    ● ● ●  ───────────────►  điểm bất kỳ trên tường  ───────►   ║ Ụ② (y 7,4)
-                                          ╱                                              ║ Ụ③ (y 5,8)
-  VÙNG NAM   (y 0,0–3,0)    ● ● ●  ╱                                                    ║ Ụ④ (y 4,2)
-                                                                                          ║ Ụ⑤ (y 2,6)
-  ● = điểm xuất quân ngẫu nhiên (rải dọc mép trái)                                       ║ Ụ⑥ (y 1,0)  ║ HP 1000
-  Chuột KHÔNG đi theo làn: mỗi con chọn 1 điểm ngẫu nhiên trên tường và đi thẳng tới đó
-  Tướng mèo đứng trên tường tại 1 trong 6 ụ ①–⑥, bắn theo tầm hình tròn tới MỤC TIÊU GẦN NHẤT
+  ║ SLOT① (y 8,75)  ║                                                     ● ● ●   VÙNG BẮC  (y 7,0–10,0)
+  ║                 ║                                                  ╲
+  ║ SLOT② (y 6,25)  ║  ◄──────── điểm bất kỳ trên tường ─────────  ● ● ●  ───  VÙNG GIỮA (y 3,5–6,5)
+  ║ SLOT③ (y 3,75)  ║                                               ╱
+  ║ SLOT④ (y 1,25)  ║                                                     ● ● ●   VÙNG NAM  (y 0,0–3,0)
+  ║   HP 1000       ║
+  ● = điểm xuất quân ngẫu nhiên (rải dọc mép phải)
+  Chuột KHÔNG đi theo làn: mỗi con chọn 1 điểm ngẫu nhiên trên tường rồi đi THẲNG sang trái tới đó
+  Tướng mèo xếp 1 hàng trên tường thành bên trái — người chơi chọn 1 trong 4 SLOT ①–④ cho mỗi tướng,
+  bắn theo TẦM BẮN THEO CHIỀU SÂU SÂN tới MỤC TIÊU GẦN NHẤT
+  (v1.7 đảo hướng so với v1.2: tường bên TRÁI; chuột & Tinh Anh/Boss vào từ bên PHẢI)
+  (v1.8 — tầm bắn: Hỏa/Thủy/Kim = 7 ô toàn bản đồ · Mộc = 3,5 ô từ giữa · Thổ = ≈2,3 ô = 1/3 bản đồ)
 ```
 
-| Thành phần | Thông số (v1.2) |
+| Thành phần | Thông số (v1.7) |
 |---|---|
-| Mặt sân | **Sân mở chữ nhật: sâu 7 ô × cao 10 ô**; **không chia làn** |
-| Xuất quân | 3 **vùng xuất quân** ở mép trái (chỉ là nơi xuất hiện, **không phải làn**): Bắc (y 7–10) · Giữa (y 3,5–6,5) · Nam (y 0–3). Mỗi chuột xuất hiện tại 1 điểm ngẫu nhiên trong vùng của nó |
-| Đường đi | Mỗi chuột chọn 1 **điểm ngẫu nhiên trên tường** khi xuất hiện rồi **đi thẳng** tới đó (được phép chéo). **Tinh Anh & Boss** đi thẳng tới **giữa tường (y = 5)** |
-| Tường thành | 1 thanh HP dùng chung, tối đa **1000 HP** (Màn 1). Chuột tấn công tường khi chạm tường (x ≤ 0,5) tại bất kỳ vị trí nào chúng đi tới |
-| Ụ trú | **6 ụ dọc mặt tường**, cách đều 1,6 ô: ① (y 9,0) · ② (7,4) · ③ (5,8) · ④ (4,2) · ⑤ (2,6) · ⑥ (1,0). **Tối đa 4 tướng** triển khai → luôn còn ít nhất 2 ụ trống |
+| Mặt sân | **Sân mở chữ nhật: sâu 7 ô × cao 10 ô**; **không chia làn**; **tường thành ở bên TRÁI — mép xuất quân ở bên PHẢI** |
+| Xuất quân | 3 **vùng xuất quân** ở **mép phải** (chỉ là nơi xuất hiện, **không phải làn**): Bắc (y 7–10) · Giữa (y 3,5–6,5) · Nam (y 0–3). Mỗi chuột xuất hiện tại 1 điểm ngẫu nhiên trong vùng của nó rồi **đi sang trái** |
+| Đường đi | Mỗi chuột chọn 1 **điểm ngẫu nhiên trên tường** khi xuất hiện rồi **đi thẳng** tới đó (được phép chéo). **Tinh Anh & Boss** xuất phát ở **giữa cạnh phải (y = 5)** và đi thẳng tới **giữa tường (y = 5)** |
+| Tường thành | 1 thanh HP dùng chung, tối đa **1000 HP** (Màn 1), dựng ở **mép trái** màn hình. Chuột tấn công tường khi chạm tường (x ≤ 0,5) tại bất kỳ vị trí nào chúng đi tới |
+| **Slot tướng** | **4 slot xếp thành 1 hàng dọc trên tường thành bên trái**, cách đều **2,5 ô**, đối xứng qua giữa tường (y = 5): ① (y 8,75) · ② (y 6,25) · ③ (y 3,75) · ④ (y 1,25). *(v1.7 — thay cho 6 "ụ trú" của v1.2)* |
+| Đặt tướng | Người chơi **chọn 1 trong 4 slot** cho mỗi tướng (kéo–thả, miễn phí, trong Phase Chuẩn Bị); **mỗi slot chứa tối đa 1 tướng**. **Tối đa 4 tướng ↔ 4 slot**: đủ 4 tướng thì cả 4 slot kín; đội chưa đủ 4 thì còn slot trống |
 | Vị trí tướng | Tướng chỉ đứng **trên tường thành**, không bị chuột tấn công |
-| Tấn công của tướng | Tầm bắn **hình tròn** bán kính = tầm (ô), tâm tại ụ của tướng; tự chọn **mục tiêu gần nhất** trong tầm (mục 4.2) |
-| Ngoại lệ "chỉ đi thẳng" | **Rối kim loại của Kim Miêu** luôn đi theo **đường thẳng vuông góc với tường** kể từ ụ của Kim Miêu (mục 4.2 & 6.2) |
+| Tấn công của tướng | **Tầm bắn theo chiều sâu sân (v1.8):** chuột nằm trong dải `x ≤ tầm` (tầm: Hỏa/Thủy/Kim 7 ô = toàn bản đồ · Mộc 3,5 ô = từ giữa · Thổ ≈2,3 ô = 1/3 bản đồ); tự chọn **mục tiêu gần nhất** (Euclid tới slot) trong dải (mục 4.2) |
+| Ngoại lệ "chỉ đi thẳng" | **Rối kim loại của Kim Miêu** luôn đi theo **đường thẳng vuông góc với tường**, hướng **sang phải (+x)** kể từ slot của Kim Miêu (mục 4.2 & 6.2) |
 | Va chạm | Nhiều chuột có thể cùng đứng sát tường tại các vị trí khác nhau và cùng đánh tường |
 
-**Không còn "quy tắc làn":** mọi chuột đều có thể bị mọi tướng bắn tới, miễn là nằm trong **hình tròn tầm bắn** của tướng đó. Điều cần canh là **vùng xuất quân (Bắc/Giữa/Nam)** và **bán kính phủ** của từng ụ.
+**Không còn "quy tắc làn":** mọi chuột đều có thể bị mọi tướng bắn tới, miễn là nằm trong **dải tầm bắn** của tướng đó. Điều cần canh là **vùng xuất quân (Bắc/Giữa/Nam)** ở mép phải và **độ sâu tầm bắn** của từng tướng (mục 4.2).
 
-### 4.2. Tầm bắn hình tròn & quy tắc "mục tiêu gần nhất" (v1.2)
+### 4.2. Tầm bắn theo chiều sâu sân & quy tắc "mục tiêu gần nhất" (v1.2 · cập nhật v1.8)
 
-- **Hệ tọa độ:** tường ở `x = 0`, mép xuất quân ở `x = 7`, chiều cao `y ∈ [0, 10]`; ụ trú thứ i có tọa độ `(0, y_i)`.
-- **Tầm bắn = bán kính hình tròn (ô)** quanh ụ: tướng đánh được chuột khi `khoảng_cách_Euclid(ụ, chuột) ≤ tầm`.
-- **Quy tắc chọn mục tiêu:** trong số chuột nằm trong hình tròn, tướng luôn đánh **chuột GẦN TƯỚNG NHẤT** (khoảng cách Euclid nhỏ nhất). Nếu hòa → chuột xuất hiện trước.
-  - Vì tướng đứng ngay trên tường, "gần tướng nhất" cũng chính là "đang áp sát tường nhất" → tướng tự ưu tiên chuột sắp chạm tường, đúng vai trò thủ thành.
-  - **Không còn khóa theo làn:** một tướng ở giữa tường có thể bắn chuột ở cả phía trên lẫn phía dưới.
+- **Hệ tọa độ (v1.7):** tường thành ở `x = 0` (**bên trái màn hình**), mép xuất quân ở `x = 7` (**bên phải màn hình**), chiều cao `y ∈ [0, 10]`; **slot tướng** thứ i có tọa độ `(0, y_i)` với `y = 8,75 · 6,25 · 3,75 · 1,25`. **Chuột di chuyển theo chiều giảm x (từ phải sang trái).**
+- **Tầm bắn = dải theo chiều sâu sân (v1.8):** `tầm` là số ô tính từ **mặt tường sang phải (trục x)**; tướng đánh được chuột khi **`x_chuột ≤ tầm`** — **không phụ thuộc y** (tướng đứng trên tường có thể quay bắn dọc theo mặt tường). *(Thay cho "hình tròn quanh slot" của v1.2.)*
+- **Quy tắc chọn mục tiêu (giữ nguyên):** trong số chuột nằm trong dải tầm bắn, tướng luôn đánh **chuột GẦN TƯỚNG NHẤT** (khoảng cách Euclid từ slot tới chuột nhỏ nhất). Nếu hòa → chuột xuất hiện trước.
+  - Vì tướng đứng ngay trên tường, "gần tướng nhất" thường cũng là "đang áp sát tường nhất" → tướng tự ưu tiên chuột sắp chạm tường, đúng vai trò thủ thành.
+  - **Không còn khóa theo làn:** một tướng có thể bắn chuột ở cả phía trên lẫn phía dưới.
 
-| Tướng | Tầm (bán kính) | Vùng phủ trên sân sâu 7 ô | Hình thức tấn công |
+| Tướng | Tầm (chiều sâu sân) | Mức phủ | Hình thức tấn công |
 |---|---|---|---|
-| Hỏa Miêu — cung tên lửa | **7 ô** | Gần hết chiều sâu (tới sát mép xuất quân nếu cùng hàng) | Đơn mục tiêu, ưu tiên gần nhất |
-| Thủy Miêu — tia nước | **6 ô** | Gần hết chiều sâu | Tia nước từ tướng xuyên qua mục tiêu |
-| Thổ Miêu — ném đá | **5 ô** | ~2/3 chiều sâu | Đá nổ AoE bán kính 1 ô |
-| Mộc Miêu — dây leo | **4 ô** | Nửa sân gần tường | Dây leo trồi lên tại chân mục tiêu, trói chân |
-| Kim Miêu — rối kim loại | **6 ô theo đường thẳng** | Một dải ngang tại hàng của ụ | Rối đi thẳng vuông góc với tường, **không đổi hướng** |
+| Hỏa Miêu — cung tên lửa | **7 ô — TOÀN BẢN ĐỒ** | Toàn sân: chuột vừa xuất hiện ở mép phải đã vào tầm | Đơn mục tiêu, ưu tiên gần nhất |
+| Thủy Miêu — tia nước | **7 ô — TOÀN BẢN ĐỒ** | Toàn sân | Tia nước từ slot xuyên qua mục tiêu tới hết tầm (7 ô) |
+| Kim Miêu — rối kim loại | **7 ô — TOÀN BẢN ĐỒ** (tia rối dài 7 ô) | Toàn bộ hàng của slot (dải ngang 7 ô) | Rối đi thẳng vuông góc với tường (sang phải), **không đổi hướng** |
+| Mộc Miêu — dây leo | **3,5 ô — TỪ GIỮA BẢN ĐỒ** | Nửa sân sát tường: chuột phải vượt qua giữa bản đồ mới bị đánh | Dây leo trồi lên tại chân mục tiêu, trói chân |
+| Thổ Miêu — ném đá | **≈2,3 ô — 1/3 BẢN ĐỒ** (ngắn nhất) | 1/3 sân sát tường | Đá nổ AoE bán kính 1 ô |
 
-- **Ảnh hưởng của việc chọn ụ:** ụ càng gần **vùng Giữa** (③, ④) càng phủ tốt vùng giữa sân — nơi Tinh Anh và Boss đi vào; ụ sát mép (①, ⑥) phủ tốt vùng Bắc/Nam. Tướng tầm ngắn (Mộc Miêu — 4 ô) nên đặt gần hướng có nhiều chuột.
-- **Ngoại lệ "chỉ đi thẳng" — Rối kim loại:** rối xuất hiện tại ụ của Kim Miêu, đi theo **tia vuông góc với tường** (hướng ra xa tường) dài tối đa **6 ô**, tốc **2,5 ô/s**; rối chỉ trúng chuột có khoảng cách tới đường tia ≤ **0,5 ô**. Vì chuột đi chéo, rối có thể **trượt** nếu chuột lệch khỏi hàng → người chơi phải chọn ụ và canh đúng hàng.
+**Vì sao đổi tầm bắn (v1.8)?** Chia vai rõ theo **3 nấc chiều sâu** của sân 7 ô:
+
+- **Nấc 1 — Toàn bản đồ (7 ô):** **Hỏa Miêu, Thủy Miêu, Kim Miêu** đánh được chuột ngay khi vừa xuất hiện ở mép phải → nhóm "tầm xa" dọn đàn từ xa.
+- **Nấc 2 — Từ giữa bản đồ (3,5 ô):** **Mộc Miêu** chỉ kích hoạt khi chuột vào **nửa sân sát tường** → mạnh ở vai trò giữ chân + hồi tường, không "bắn tỉa" từ xa.
+- **Nấc 3 — 1/3 bản đồ (≈2,3 ô):** **Thổ Miêu** ngắn nhất, chỉ đánh chuột trong **1/3 sân sát tường**; bù lại Thổ có AoE, hộ thành (Thành Lũy/Thạch Giáp) và `Địa Trấn` (bán kính 3 ô quanh slot, **không phụ thuộc tầm**).
+
+- **Ảnh hưởng của việc chọn slot (v1.8):** vì tầm tính theo chiều sâu nên **mọi slot phủ cùng độ sâu**; slot vẫn quan trọng vì: (1) **Kim Miêu** — tia rối đi đúng hàng của slot; (2) **thứ tự ưu tiên "gần tướng nhất"** — tướng ở slot ①/④ ưu tiên chuột nửa trên/dưới sân, slot ②/③ ưu tiên chuột gần giữa tường (nơi Tinh Anh/Boss đi vào); (3) hướng tia nước/tên xuyên qua mục tiêu. Người chơi nên đặt tướng chủ lực và tướng tầm ngắn (Mộc, Thổ) ở hướng có nhiều chuột nhất.
+- **Ngoại lệ "chỉ đi thẳng" — Rối kim loại:** rối xuất hiện tại slot của Kim Miêu, đi theo **tia vuông góc với tường** (hướng **sang phải, +x**) dài tối đa **7 ô** (toàn bản đồ), tốc **2,5 ô/s**; rối chỉ trúng chuột có khoảng cách tới đường tia ≤ **0,5 ô**. Vì chuột đi chéo, rối có thể **trượt** nếu chuột lệch khỏi hàng → người chơi phải chọn slot và canh đúng hàng.
 - **Bán kính AoE:** tính theo ô theo mọi hướng (không còn khái niệm "làn kề"). Ví dụ Đá nổ bán kính 1 ô trúng mọi chuột trong vòng 1 ô quanh mục tiêu chính, bất kể chúng đến từ hướng nào.
-- **Di chuyển miễn phí:** trong Phase Chuẩn Bị (≤ 3 giây), kéo–thả tướng sang bất kỳ ụ nào, không tốn tài nguyên.
-- **Gợi ý hiển thị:** khi kéo tướng, game vẽ **vòng tròn tầm bắn** (xanh) trên sân; với Kim Miêu vẽ thêm **tia rối thẳng** (vàng) dài 6 ô. Vùng xuất quân turn kế hiện mũi tên mờ.
-- Buff `gen_tam_xa` (+0,5 ô mỗi tầng) cộng vào **bán kính**; `thuy_tam_xa` (+1 ô) cộng vào bán kính tia nước.
+- **Di chuyển miễn phí:** trong Phase Chuẩn Bị (≤ 3 giây), kéo–thả tướng sang bất kỳ **slot nào trong 4 slot** (mỗi slot 1 tướng), không tốn tài nguyên. Đổi chỗ 2 tướng bằng cách kéo tướng này thả vào slot của tướng kia (tự hoán đổi).
+- **Gợi ý hiển thị (v1.8):** khi kéo tướng, game vẽ **dải tầm bắn** (xanh: dải dọc từ mặt tường tới `x = tầm`, phủ hết chiều cao sân); với Kim Miêu vẽ thêm **tia rối thẳng** (vàng) dài 7 ô. Vùng xuất quân turn kế hiện mũi tên mờ.
+- **Trần tầm = 7 ô (toàn bản đồ) & buff tầm (v1.8):** `gen_tam_xa` (+0,5 ô mỗi tầng, tối đa 2 tầng) cộng thật cho tướng có tầm < 7 ô (**Mộc, Thổ**); **phần vượt trần 7 ô chuyển thành +4% sát thương cho mỗi 0,5 ô** cho tướng đó (nên **Hỏa/Thủy/Kim** nhận +4% / +8% sát thương thay vì tầm). Buff `thuy_tam_xa` cũ **được thay bằng `thuy_tia_nhanh`** (giảm nhịp bắn tia nước — mục 12.3) vì Thủy Miêu đã toàn bản đồ.
 
 ### 4.3. Tấn công tường thành
 
@@ -373,19 +391,35 @@ Khi một đòn đánh có hệ số **×1.75** (khắc chế), ngoài sát thư
 
 ### 6.1. Bảng tổng quan
 
-Tất cả tướng **đứng trên tường thành**, tự nhắm **mục tiêu gần nhất** trong **tầm bắn hình tròn** (mục 4.2) và tấn công theo **hình thức riêng**:
+Tất cả tướng **đứng trên tường thành**, tự nhắm **mục tiêu gần nhất** trong **tầm bắn theo chiều sâu sân** (v1.8 — mục 4.2) và tấn công theo **hình thức riêng**:
 
-| # | Tướng | Hệ | Hình thức tấn công | Kiểu | ATK | Nhịp | Tầm (bán kính) | Khống chế kèm theo | Khắc chế | Bị khắc | DPS thô* |
+| # | Tướng | Hệ | Hình thức tấn công | Kiểu | ATK | Nhịp | Tầm (chiều sâu sân, v1.8) | Khống chế kèm theo | Khắc chế | Bị khắc | DPS thô* |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Thiết Trảo Kim Miêu** | Kim | Gọi **rối kim loại** đi thẳng, chạm chuột thì vỡ | Triệu hồi | 40 | 2.0s (1 rối) | **6 ô (tia thẳng)** | `Choáng` 0.6s | Mộc | Hỏa | ~24 |
-| 2 | **Sinh Linh Mộc Miêu** | Mộc | Triệu hồi **dây leo** trồi lên, trói chân | AoE nhỏ | 28 | 1.8s | 4 ô | `Trói` 0.8s | Thổ | Kim | ~15.6 |
-| 3 | **Băng Lãnh Thủy Miêu** | Thủy | Bắn **tia nước** xuyên qua mục tiêu | Xuyên | 34 | 1.3s | 6 ô | `Ướt` (chậm 25%) + `Đóng Băng` | Hỏa | Thổ | 26.2 / mục tiêu |
-| 4 | **Lôi Hỏa Miêu** | Hỏa | Bắn **cung tên lửa** vào mục tiêu gần nhất | Đơn | 52 | 1.4s | **7 ô** | `Thiêu Đốt` | Kim | Thủy | ~47 |
-| 5 | **Nham Thạch Thổ Miêu** | Thổ | **Ném đá tảng** nổ AoE | AoE | 30 | 1.6s | 5 ô | `Chậm` + đẩy lùi (chủ động) | Thủy | Mộc | ~18.8 |
+| 1 | **Thiết Trảo Kim Miêu** | Kim | Gọi **rối kim loại** đi thẳng, chạm chuột thì vỡ | Triệu hồi | 40 | 2.0s (1 rối) | **7 ô — TOÀN BẢN ĐỒ** (tia rối 7 ô) | `Choáng` 0.6s | Mộc | Hỏa | ~24 |
+| 2 | **Sinh Linh Mộc Miêu** | Mộc | Triệu hồi **dây leo** trồi lên, trói chân | AoE nhỏ | 28 | 1.8s | **3,5 ô — TỪ GIỮA BẢN ĐỒ** | `Trói` 0.8s | Thổ | Kim | ~15.6 |
+| 3 | **Băng Lãnh Thủy Miêu** | Thủy | Bắn **tia nước** xuyên qua mục tiêu | Xuyên | 34 | 1.3s | **7 ô — TOÀN BẢN ĐỒ** | `Ướt` (chậm 25%) + `Đóng Băng` | Hỏa | Thổ | 26.2 / mục tiêu |
+| 4 | **Lôi Hỏa Miêu** | Hỏa | Bắn **cung tên lửa** vào mục tiêu gần nhất | Đơn | 52 | 1.4s | **7 ô — TOÀN BẢN ĐỒ** | `Thiêu Đốt` | Kim | Thủy | ~47 |
+| 5 | **Nham Thạch Thổ Miêu** | Thổ | **Ném đá tảng** nổ AoE | AoE | 30 | 1.6s | **≈2,3 ô — 1/3 BẢN ĐỒ** (ngắn nhất) | `Chậm` + đẩy lùi (chủ động) | Thủy | Mộc | ~18.8 |
 
 \* DPS thô = DPS đã tính bị động, **chưa** nhân hệ số Ngũ Hành. Khi khắc chế, nhân thêm ×1.75.
 
-> **Lưu ý thiết kế (v1.2):** Tướng **chỉ đứng trên tường thành** (6 ụ trú dọc tường); tầm bắn là **hình tròn** và tướng tự chọn **mục tiêu gần nhất** trong tầm — **riêng rối kim loại của Kim Miêu chỉ đi thẳng** theo tia vuông góc với tường. Mỗi tướng gồm: **1 đòn đánh (hình thức riêng) + 1 bị động + 1 chủ động + 2 bậc tiến hóa** (mục 6.8).
+> **Lưu ý thiết kế (v1.2 · cập nhật v1.7–v1.8):** Tướng **chỉ đứng trên tường thành**, **xếp 1 hàng ở phía bên trái với 4 slot ①–④** (người chơi chọn 1 trong 4 slot cho mỗi tướng — mục 4.1); **tầm bắn là dải theo chiều sâu sân (v1.8): Hỏa/Thủy/Kim 7 ô toàn bản đồ · Mộc 3,5 ô từ giữa · Thổ ≈2,3 ô = 1/3 bản đồ**; tướng tự chọn **mục tiêu gần nhất** trong dải — **riêng rối kim loại của Kim Miêu chỉ đi thẳng** theo tia vuông góc với tường (hướng sang phải). Mỗi tướng gồm: **1 đòn đánh (hình thức riêng) + 1 bị động + 1 chủ động + 2 bậc tiến hóa** (mục 6.8).
+
+> **Lưu ý tạo hình (v1.4):** Cả 5 tướng đều là **mèo nhân hóa** — đứng thẳng bằng hai chân sau, **mặc quần áo như con người** (áo, quần/váy, giáp, khăn, mũ hở mặt), **mặt mèo và đuôi luôn lộ ra ngoài** (quy tắc H1–H9, mục 22.3). Dòng *"Ngoại hình (nhân hóa)"* trong bảng 6.2–6.6 mô tả trang phục **hình thái gốc**; trang phục 2 bậc tiến hóa ở mục 6.8 và 22.4.
+
+> **Giới tính đội hình (v1.5):** **Mộc Miêu** và **Thủy Miêu** là **nữ**; **Kim Miêu**, **Hỏa Miêu** và **Thổ Miêu** là **nam** (tỉ lệ 2 nữ – 3 nam). Giới tính **không ảnh hưởng chỉ số** — chỉ thể hiện qua tạo hình (dáng, trang phục, phụ kiện), tên gọi hình thái tiến hóa và xưng hô trong text UI (mục 22.3 H8, 22.4).
+
+**Giống mèo của 5 tướng (v1.6 — 5 giống mèo cảnh phổ biến tại Việt Nam):**
+
+| Tướng | Giống mèo | Đặc điểm nhận dạng | Hợp với hệ vì |
+|---|---|---|---|
+| **Kim Miêu** | **Anh lông ngắn** (British Shorthair) | thân tròn đầy, vai rộng, má bầu, tai nhỏ đầu tròn, lông ngắn dày **xanh xám**, mắt tròn **màu đồng**, đuôi dày | màu xám thép + mắt đồng; dáng đầy đặn kiểu thợ rèn/chiến binh |
+| **Mộc Miêu** | **Mèo ta — mèo mướp Việt Nam** | thân thon gọn, tai nhỏ dựng, lông **mướp vằn** phối sắc xanh rêu, mắt vàng lục, đuôi dài thon | giống bản địa, dân dã; vằn lông như gân lá – dây leo |
+| **Thủy Miêu** | **Ba Tư** (Persian) | lông dài mượt **trắng**, mũi tẹt ngắn, mắt tròn **xanh ngọc**, tai nhỏ, đuôi lông xù | trắng + mắt xanh biển; lông dài mềm như sóng nước |
+| **Hỏa Miêu** | **Mỹ lông ngắn** (American Shorthair) | thân cơ bắp, chân chắc, đầu hơi vuông, mõm rõ, lông ngắn **cam**, mắt vàng | màu cam lửa; dáng nhanh nhẹn kiểu cung thủ |
+| **Thổ Miêu** | **Munchkin** (mèo chân ngắn) | **bốn chân ngắn** đặc trưng, thân dài chắc, lông **nâu đất**, mắt tròn, đuôi dài vừa | dáng thấp chắc như tảng đá; màu đất – nham thạch |
+
+> **Nguyên tắc (v1.6):** giống mèo chỉ là **nguồn cảm hứng tạo hình** (không ảnh hưởng chỉ số, không ràng buộc cơ chế); **đặc trưng giống phải đọc được** qua tai – mõm – lông – đuôi và **giữ nguyên qua cả 3 bậc tiến hóa** (mục 22.3 H9). Màu lông luôn phối theo **màu hệ** (22.2) để nhận diện tức thì.
 
 ---
 
@@ -394,12 +428,15 @@ Tất cả tướng **đứng trên tường thành**, tự nhắm **mục tiêu
 | Thuộc tính | Giá trị |
 |---|---|
 | Hệ | **Kim** (khắc Mộc, sinh Thủy) |
-| Hình thức tấn công | Gọi **rối kim loại** tại ụ của mình; rối đi **thẳng vuông góc với tường** |
+| Giống mèo (v1.6) | **Mèo Anh lông ngắn** (British Shorthair) — thân tròn đầy, vai rộng, má bầu, tai nhỏ đầu tròn, lông ngắn dày **xanh xám**, mắt tròn **màu đồng**, đuôi dày chóp tròn |
+| Giới tính (v1.5) | **Nam** — dáng vai rộng, thân vuông kiểu thợ rèn/chiến binh; text UI xưng *"chú"* |
+| Ngoại hình (nhân hóa, v1.4) | **Mèo Anh lông ngắn xám xanh** **đứng thẳng, dáng thợ rèn**: áo gi-lê da nâu, tạp dề da, giáp vai đồng, găng hở ngón, khăn quấn cổ; **mặt mèo lộ rõ** (má bầu, mắt đồng), đuôi dày quấn một vòng xích đồng nhỏ (chi tiết mục 22.4) |
+| Hình thức tấn công | Gọi **rối kim loại** tại slot của mình; rối đi **thẳng vuông góc với tường** (sang phải) |
 | Vai trò | Khống chế choáng liên tục, sát thương đơn mục tiêu |
-| ATK / Nhịp / Tầm | 40 / 2.0 giây (1 rối) / **tia thẳng 6 ô** |
+| ATK / Nhịp / Tầm | 40 / 2.0 giây (1 rối) / **7 ô — toàn bản đồ** (tia rối thẳng 7 ô) |
 
 **Đòn đánh — Rối Kim Loại**
-Mỗi **2.0 giây** gọi 1 rối kim loại ngay tại ụ của mình (tối đa **3 rối** cùng lúc). Rối đi theo **tia vuông góc với tường**, dài tối đa **6 ô**, tốc độ **2.5 ô/s**; khi có chuột nằm cách đường tia ≤ 0.5 ô: gây **100% ATK (40)** sát thương Kim và **choáng 0.6 giây**, rồi vỡ vụn. Rối tự vỡ sau khi đi hết 6 ô (2.4 giây) nếu không trúng chuột.
+Mỗi **2.0 giây** gọi 1 rối kim loại ngay tại slot của mình (tối đa **3 rối** cùng lúc). Rối đi theo **tia vuông góc với tường hướng sang phải**, dài tối đa **7 ô** (toàn bản đồ), tốc độ **2.5 ô/s**; khi có chuột nằm cách đường tia ≤ 0.5 ô: gây **100% ATK (40)** sát thương Kim và **choáng 0.6 giây**, rồi vỡ vụn. Rối tự vỡ sau khi đi hết 7 ô (2.8 giây) nếu không trúng chuột.
 → Đây là **ngoại lệ duy nhất** của luật "mục tiêu gần nhất": rối **không đổi hướng**, nên chuột đi chéo có thể lọt qua khe giữa các tia.
 
 **Bị động — Rối Chủ Lực**
@@ -408,9 +445,9 @@ Mỗi con rối thứ **3** là **Rối Vàng**: gây **160% ATK**, choáng **1.
 **Chủ động — Đội Rối Kim Loại** (hồi chiêu **15 giây**)
 Triệu hồi ngay **3 rối** (có thể vượt giới hạn 3 rối tạm thời), mỗi rối gây **120% ATK** và choáng **0.8 giây**.
 
-**Vai trò chiến thuật:** "Khóa cổng" bằng choáng (chuột bị choáng ở chân tường ngừng đánh tường). Sát thương Kim khắc chuột Mộc. Vì rối **chỉ đi thẳng**, Kim Miêu mạnh nhất khi đặt ở ụ mà vùng xuất quân đông chuột sẽ **cắt ngang tia rối**.
+**Vai trò chiến thuật:** "Khóa cổng" bằng choáng (chuột bị choáng ở chân tường ngừng đánh tường). Sát thương Kim khắc chuột Mộc. Vì rối **chỉ đi thẳng**, Kim Miêu mạnh nhất khi đặt ở slot mà vùng xuất quân đông chuột sẽ **cắt ngang tia rối**.
 
-**Gợi ý:** chọn ụ ②–⑤ (gần giữa tường) khi vùng Giữa nhiều chuột; chọn ụ ① hoặc ⑥ khi chuột dồn về vùng Bắc/Nam. **Nhận xét:** Kim Miêu là ứng viên *dễ bị bỏ* nhất ở Màn 1 (chuột Mộc chỉ mạnh ở 2 đầu trận) — nhưng ở các màn sau (Màn 3, Màn 6, Màn 8…) nó là tướng khắc chế chủ lực.
+**Gợi ý:** chọn **slot ② hoặc ③** (gần giữa tường) khi vùng Giữa nhiều chuột; chọn **slot ① hoặc ④** khi chuột dồn về vùng Bắc/Nam. **Nhận xét:** Kim Miêu là ứng viên *dễ bị bỏ* nhất ở Màn 1 (chuột Mộc chỉ mạnh ở 2 đầu trận) — nhưng ở các màn sau (Màn 3, Màn 6, Màn 8…) nó là tướng khắc chế chủ lực.
 
 ---
 
@@ -419,9 +456,12 @@ Triệu hồi ngay **3 rối** (có thể vượt giới hạn 3 rối tạm th�
 | Thuộc tính | Giá trị |
 |---|---|
 | Hệ | **Mộc** (khắc Thổ, sinh Hỏa) |
+| Giống mèo (v1.6) | **Mèo ta — mèo mướp Việt Nam** — thân thon gọn, chân thanh, tai nhỏ dựng, lông **mướp vằn** phối sắc xanh rêu, mắt vàng lục, đuôi dài thon |
+| Giới tính (v1.5) | **Nữ** — dáng mảnh, mềm, đường nét trang phục uyển chuyển; text UI xưng *"cô"* |
+| Ngoại hình (nhân hóa, v1.4) | **Mèo mướp ta (lông vằn xanh rêu)** **đứng thẳng, dáng thôn dã**: áo bà ba vải thô màu rêu, quần ống rộng, khăn rằn quấn cổ, giỏ lá sau lưng; **mặt mèo lộ rõ**, đuôi dài thon buộc dây leo có lá (chi tiết mục 22.4) |
 | Hình thức tấn công | Triệu hồi **dây leo** trồi lên dưới chân chuột |
 | Vai trò | Trói chân, hồi tường, sát thương AoE nhỏ |
-| ATK / Nhịp / Tầm | 28 / 1.8 giây / **4 ô** (gần nhất) |
+| ATK / Nhịp / Tầm | 28 / 1.8 giây / **3,5 ô — từ giữa bản đồ** (gần nhất) |
 
 **Đòn đánh — Dây Leo Trói Chân**
 Mỗi **1.8 giây**, dây leo trồi lên tại vị trí chuột gần tướng nhất trong tầm: gây **100% ATK (28)** sát thương Mộc cho mục tiêu và mọi chuột trong bán kính **1 ô** quanh mục tiêu, gây `Trói` **0.8 giây** (không di chuyển).
@@ -434,7 +474,7 @@ Hồi ngay **8% HP tối đa của tường thành** (80 HP ở Màn 1).
 
 **Vai trò chiến thuật:** Nguồn hồi tường duy nhất trong trận (ngoài hồi tự nhiên 20 HP/turn) và là tướng giữ chân: dây leo ghim chuột trong vùng bắn của đồng đội (dây leo không gây sát thương lớn nhưng `Trói` khiến chuột không thể tiến tới cổng). Khắc chuột **Thổ** (`Da Đá` bị bỏ qua bởi đòn Mộc).
 
-**Gợi ý:** đặt gần vùng xuất quân có Thử Tặc/chuột nhanh để giữ chân, hoặc nơi nhiều chuột Thổ. **Không nên** bỏ Mộc Miêu ở các màn có nhiều chuột Thổ (Màn 3, Màn 6, Màn 8…).
+**Gợi ý:** đặt gần vùng xuất quân có Thử Tặc/chuột nhanh để giữ chân, hoặc nơi nhiều chuột Thổ. Tầm **3,5 ô** nghĩa là Mộc Miêu chỉ **kích hoạt khi chuột đã vượt qua giữa bản đồ** (nửa sân sát tường) — dùng Mộc Miêu như lớp chốt thứ hai, không phải lớp bắn tỉa. **Không nên** bỏ Mộc Miêu ở các màn có nhiều chuột Thổ (Màn 3, Màn 6, Màn 8…).
 
 ---
 
@@ -443,18 +483,21 @@ Hồi ngay **8% HP tối đa của tường thành** (80 HP ở Màn 1).
 | Thuộc tính | Giá trị |
 |---|---|
 | Hệ | **Thủy** (khắc Hỏa, sinh Mộc) |
+| Giống mèo (v1.6) | **Mèo Ba Tư** (Persian) — lông dài mượt **trắng**, mũi tẹt ngắn, mắt tròn **xanh ngọc**, tai nhỏ, đuôi lông xù |
+| Giới tính (v1.5) | **Nữ** — dáng thanh, mảnh, đường nét mềm; text UI xưng *"cô"* |
+| Ngoại hình (nhân hóa, v1.4) | **Mèo Ba Tư trắng** **đứng thẳng, dáng thanh**: áo sơ mi xanh nhạt xắn tay, quần ngắn, khăn xanh quàng cổ, ủng nước thấp; **mặt mèo lộ rõ** (mũi tẹt, mắt xanh ngọc), đuôi lông xù buộc dải lụa xanh (chi tiết mục 22.4) |
 | Hình thức tấn công | Bắn **tia nước** xuyên qua mục tiêu gần nhất |
 | Vai trò | Dọn đám đông, làm chậm, đóng băng |
-| ATK / Nhịp / Tầm | 34 / 1.3 giây / **6 ô** |
+| ATK / Nhịp / Tầm | 34 / 1.3 giây / **7 ô — toàn bản đồ** |
 
 **Đòn đánh — Tia Nước**
-Mỗi **1.3 giây** phóng một tia nước từ tướng, xuyên qua mục tiêu gần nhất tới hết tầm (bán kính **6 ô**): **mọi chuột nằm trên đường tia** (cách đường tia ≤ 0.5 ô) nhận **100% ATK (34)** sát thương Thủy và bị `Ướt` (làm chậm 25% trong 2 giây).
+Mỗi **1.3 giây** phóng một tia nước từ tướng, xuyên qua mục tiêu gần nhất tới hết tầm (**7 ô** — tới sát mép xuất quân): **mọi chuột nằm trên đường tia** (cách đường tia ≤ 0.5 ô) nhận **100% ATK (34)** sát thương Thủy và bị `Ướt` (làm chậm 25% trong 2 giây).
 
 **Bị động — Sóng Lạnh**
 Mỗi tia nước thứ **3** đóng băng (`Đóng Băng` **0.8 giây**) chuột gần tướng nhất trong tầm.
 
 **Chủ động — Băng Hà** (hồi chiêu **16 giây**)
-Đóng băng **toàn bộ chuột trong tầm bắn (bán kính 6 ô)** của Thủy Miêu trong **2.5 giây** (không di chuyển, không tấn công) và gây **150% ATK** lên mỗi mục tiêu.
+Đóng băng **toàn bộ chuột trong tầm bắn (7 ô — toàn sân)** của Thủy Miêu trong **2.5 giây** (không di chuyển, không tấn công) và gây **150% ATK** lên mỗi mục tiêu.
 
 **Vai trò chiến thuật:** Sát thương theo **đường tia** — tia nước xuyên qua mục tiêu có thể trúng thêm các chuột nằm trên cùng hướng. Khắc chuột **Hỏa**; Băng Hà khóa cứng cả vùng tầm bắn, đặc biệt mạnh khi chuột đã dồn sát tường.
 
@@ -467,9 +510,12 @@ Mỗi tia nước thứ **3** đóng băng (`Đóng Băng` **0.8 giây**) chuộ
 | Thuộc tính | Giá trị |
 |---|---|
 | Hệ | **Hỏa** (khắc Kim, sinh Thổ) |
+| Giống mèo (v1.6) | **Mèo Mỹ lông ngắn** (American Shorthair) — thân cơ bắp, chân chắc, đầu hơi vuông, mõm rõ, lông ngắn **cam**, mắt vàng |
+| Giới tính (v1.5) | **Nam** — dáng vươn cao, vai gọn chắc kiểu cung thủ; text UI xưng *"chú"* |
+| Ngoại hình (nhân hóa, v1.4) | **Mèo Mỹ lông ngắn màu cam** **đứng thẳng, dáng vươn**: áo da ngắn tay viền chỉ vàng, khăn đỏ quấn cổ, ống quần quấn vải, bao tên sau lưng; **mặt mèo lộ rõ** (mõm vuông, mắt vàng), chóp đuôi có búi lửa nhỏ (chi tiết mục 22.4) |
 | Hình thức tấn công | Bắn **cung tên lửa** vào mục tiêu gần nhất trong tầm |
 | Vai trò | Sát thương bùng nổ, sát thủ Boss |
-| ATK / Nhịp / Tầm | **52** / 1.4 giây / **7 ô** (xa nhất) |
+| ATK / Nhịp / Tầm | **52** / 1.4 giây / **7 ô — toàn bản đồ** (xa nhất, cùng Thủy Miêu & Kim Miêu) |
 
 **Đòn đánh — Cung Tên Lửa**
 Mỗi **1.4 giây** bắn 1 mũi tên lửa vào chuột gần tướng nhất trong tầm, gây **100% ATK (52)** sát thương Hỏa.
@@ -480,9 +526,9 @@ Mỗi mũi tên thứ **3** là **Tên Lửa Lớn**: gây **160% ATK** và gây
 **Chủ động — Mưa Tên Lửa** (hồi chiêu **18 giây**)
 Bắn **6 mũi tên lửa** xuống vùng bán kính **2 ô** có nhiều chuột nhất trong tầm (hòa → vùng gần tướng hơn): mỗi mũi gây **120% ATK** và gây `Thiêu Đốt`.
 
-**Vai trò chiến thuật:** Tầm xa nhất đội nên bắt đầu bắn sớm nhất; ATK cao nhất, là tướng chủ lực diệt **Boss Kim** (chỉ Hỏa khắc Kim mới bỏ qua `Kim Giáp` −30%). Cũng mạnh ở các turn chuột Kim.
+**Vai trò chiến thuật:** **Tầm toàn bản đồ** (cùng Thủy Miêu, Kim Miêu) nên bắt đầu bắn ngay từ lúc chuột xuất hiện; ATK cao nhất, là tướng chủ lực diệt **Boss Kim** (chỉ Hỏa khắc Kim mới bỏ qua `Kim Giáp` −30%). Cũng mạnh ở các turn chuột Kim.
 
-**Gợi ý:** đặt ở ụ ③/④ (gần giữa tường — nơi Tinh Anh/Boss đi vào) hoặc cạnh vùng xuất quân nhiều chuột Kim. Nếu thiếu Hỏa Miêu, Boss Kim chỉ nhận 70% sát thương và vẫn hồi sinh được.
+**Gợi ý:** đặt ở **slot ② hoặc ③** (gần giữa tường — nơi Tinh Anh/Boss đi vào) hoặc lệch về phía vùng xuất quân nhiều chuột Kim (Bắc → slot ①, Nam → slot ④). Nếu thiếu Hỏa Miêu, Boss Kim chỉ nhận 70% sát thương và vẫn hồi sinh được.
 
 ---
 
@@ -491,9 +537,12 @@ Bắn **6 mũi tên lửa** xuống vùng bán kính **2 ô** có nhiều chuộ
 | Thuộc tính | Giá trị |
 |---|---|
 | Hệ | **Thổ** (khắc Thủy, sinh Kim) |
+| Giống mèo (v1.6) | **Mèo Munchkin** (mèo chân ngắn) — **bốn chân ngắn** đặc trưng, thân dài chắc, lông **nâu đất**, mắt tròn, đuôi dài vừa |
+| Giới tính (v1.5) | **Nam** — dáng thấp, chắc, vai u kiểu thợ mỏ; text UI xưng *"chú"* |
+| Ngoại hình (nhân hóa, v1.4) | **Mèo Munchkin nâu đất** **đứng thẳng, dáng thấp chắc**: áo ghi-lê thợ mỏ nâu đất, quần bảo hộ, khăn quấn cổ, balo đá nhỏ sau lưng; **mặt mèo lộ rõ**, đuôi ngoe nguẩy đeo vòng đá (chi tiết mục 22.4) |
 | Hình thức tấn công | **Ném đá tảng** nổ AoE |
 | Vai trò | AoE, hộ thành, đẩy lùi |
-| ATK / Nhịp / Tầm | 30 / 1.6 giây / **5 ô** |
+| ATK / Nhịp / Tầm | 30 / 1.6 giây / **≈2,3 ô — 1/3 bản đồ** (ngắn nhất) |
 
 **Đòn đánh — Ném Đá**
 Mỗi **1.6 giây** ném 1 tảng đá vào chuột gần tướng nhất trong tầm; đá vỡ gây **100% ATK (30)** sát thương Thổ cho mục tiêu và mọi chuột trong bán kính **1 ô** quanh mục tiêu.
@@ -503,11 +552,11 @@ Mỗi **1.6 giây** ném 1 tảng đá vào chuột gần tướng nhất trong 
 - Mỗi **8 giây** tạo **lá chắn 4% HP tối đa của tường** (40 HP ở Màn 1). Lá chắn hấp thụ sát thương trước HP và không cộng dồn quá 1 lớp.
 
 **Chủ động — Địa Trấn** (hồi chiêu **14 giây**)
-Làm lún đất quanh tường: mọi chuột trong **bán kính 3 ô quanh ụ** Thổ Miêu bị **đẩy lùi 1 ô** (ra xa tường, không quá mép xuất quân), chịu **100% ATK** và bị `Chậm` 30% trong **2 giây**.
+Làm lún đất quanh tường: mọi chuột trong **bán kính 3 ô quanh slot** Thổ Miêu bị **đẩy lùi 1 ô** (ra xa tường = sang phải, không quá mép xuất quân), chịu **100% ATK** và bị `Chậm` 30% trong **2 giây**.
 
 **Vai trò chiến thuật:** Khắc chuột **Thủy** (ngắt `Tái Sinh`, chặn `Xác Sống` của Tinh Anh/Boss Thủy). Địa Trấn đẩy chuột rời cổng → giảm áp lực tường tức thời. Thành Lũy + Thạch Giáp là "bảo hiểm" khi tường đã thấp.
 
-**Gợi ý:** luôn có mặt ở các màn nhiều chuột Thủy; đặt gần giữa tường khi Boss Thủy (hoặc Tinh Anh Thủy) đi vào giữa.
+**Gợi ý:** luôn có mặt ở các màn nhiều chuột Thủy; đặt gần giữa tường khi Boss Thủy (hoặc Tinh Anh Thủy) đi vào giữa. Vì tầm chỉ **1/3 bản đồ**, Thổ Miêu chỉ bắn khi chuột đã vào 1/3 sân sát tường — bù lại `Địa Trấn` (bán kính 3 ô quanh slot) **không phụ thuộc tầm** nên Thổ vẫn hữu ích ngay cả khi chuột chưa vào tầm.
 
 ---
 
@@ -519,7 +568,7 @@ Làm lún đất quanh tường: mọi chuột trong **bán kính 3 ô quanh ụ
 | Sát thương diện rộng | ★ | ★★★ | ★★★★★ | ★★★ | ★★★★ |
 | Khống chế | ★★★★★ (choáng) | ★★★★ (trói) | ★★★★ (chậm/đóng băng) | ★ | ★★★ (chậm + đẩy lùi) |
 | Hỗ trợ tường | — | ★★★★★ (hồi máu) | — | — | ★★★★ (giảm dmg + lá chắn) |
-| Tầm với (bán kính) | ★★★ (6 ô, tia thẳng) | ★★ (4 ô) | ★★★★ (6 ô) | ★★★★★ (7 ô) | ★★★ (5 ô) |
+| Tầm với (chiều sâu sân, v1.8) | ★★★★★ (7 ô — toàn bản đồ, tia thẳng) | ★★ (3,5 ô — từ giữa bản đồ) | ★★★★★ (7 ô — toàn bản đồ) | ★★★★★ (7 ô — toàn bản đồ) | ★ (≈2,3 ô — 1/3 bản đồ) |
 | Sát thương khắc chế | ★★★ | ★★★ | ★★★★ | ★★★★★ | ★★★★ (kháng hồi sinh) |
 
 ---
@@ -552,17 +601,21 @@ Mỗi tướng có bộ đếm **"Buff nâng cấp đã nhận"** (chỉ tính *
 3. Mở **modal "Buff Đặc Biệt"**: đúng **3 lựa chọn** — toàn bộ pool buff đặc biệt của tướng ở bậc đó (3 thẻ).
 4. Áp dụng **cùng luật với rương buff**: **bắt buộc chọn 1**, không hủy, **đồng hồ 30 giây**, hết giờ hệ thống chọn ngẫu nhiên đều 1/3.
 5. Sau khi chọn: buff đặc biệt được áp dụng (unique), **chiêu chủ động của tướng được nạp sẵn** để ăn mừng tiến hóa.
-6. Tiến hóa **không tốn thẻ rương** và không ảnh hưởng bộ đếm của tướng khác. Mỗi thẻ buff chỉ áp dụng cho 1 tướng nên mỗi lúc chỉ có 1 tướng tiến hóa; riêng thẻ `gen_tien_hoa` (buff chung) cộng điểm cho cả đội → xử lý tiến hóa lần lượt theo thứ tự ụ trú.
+6. Tiến hóa **không tốn thẻ rương** và không ảnh hưởng bộ đếm của tướng khác. Mỗi thẻ buff chỉ áp dụng cho 1 tướng nên mỗi lúc chỉ có 1 tướng tiến hóa; riêng thẻ `gen_tien_hoa` (buff chung) cộng điểm cho cả đội → xử lý tiến hóa lần lượt theo **thứ tự slot ① → ④** (v1.7).
 
-**Thay đổi ngoại hình theo bậc:**
+**Thay đổi ngoại hình theo bậc (v1.4 — nhân hóa, mặc quần áo người, hở mặt và đuôi):**
 
 | Tướng | Hình thái gốc | Hình thái tiến hóa 1 | Hình thái tiến hóa 2 |
 |---|---|---|---|
-| **Kim Miêu** | Mèo mướp xám, rối kim loại nhỏ | **Kim Miêu – Xích Kim Chiến Miêu**: giáp đồng, rối to hơn, mắt ánh kim | **Kim Miêu – Kim Cương Chiến Thần**: rối khổng lồ, hào quang kim cương |
-| **Mộc Miêu** | Mèo mướp xanh, dây leo buộc đuôi | **Mộc Miêu – Nữ Thần Rừng Xanh**: hoa nở quanh tai, dây leo phát sáng | **Mộc Miêu – Cổ Thụ Thần**: thân cây bao quanh, tán lá sau lưng |
-| **Thủy Miêu** | Mèo trắng, khăn xanh | **Thủy Miêu – Tinh Linh Sóng Xanh**: vây nước, tia nước sáng hơn | **Thủy Miêu – Long Nữ Biển Cả**: sừng rồng băng, vòng nước quanh thân |
-| **Hỏa Miêu** | Mèo cam, bờm lửa nhỏ | **Hỏa Miêu – Cung Thủ Lửa**: cung lửa, mũi tên xanh lửa | **Hỏa Miêu – Phượng Hoàng Chiến Binh**: cánh lửa, giáp phượng hoàng |
-| **Thổ Miêu** | Mèo nâu, đá nhỏ trên vai | **Thổ Miêu – Thiết Giáp Sơn Thần**: giáp đá, lá chắn đá | **Thổ Miêu – Thái Sơn Thần**: thân núi non, nắm đấm đá khổng lồ |
+| **Kim Miêu** | **Mèo Anh lông ngắn** (xám xanh, má bầu, mắt đồng) mặc **đồ thợ rèn** (áo gi-lê da, tạp dề, giáp vai đồng), rối kim loại nhỏ | **Kim Miêu – Xích Kim Chiến Miêu**: giáp đồng toàn thân kiểu chiến binh, áo choàng đỏ ngắn, mũ trụ **hở mặt & hai tai**, mắt ánh kim, rối to hơn | **Kim Miêu – Kim Cương Chiến Thần**: giáp pha lê kim cương, áo choàng dài thêu chỉ vàng, vương miện mở, rối khổng lồ, hào quang kim cương |
+| **Mộc Miêu** | **Mèo mướp ta** (lông vằn xanh rêu, đuôi dài thon) mặc **áo bà ba vải thô màu rêu**, quần ống rộng, khăn rằn, đuôi buộc dây leo | **Mộc Miêu – Nữ Thần Rừng Xanh**: áo dài lá xanh, hoa nở quanh tai, chân đất mọc hoa, dây leo phát sáng | **Mộc Miêu – Cổ Thụ Thần**: áo choàng vỏ cây, tán lá lớn sau lưng, rễ quấn cổ chân, dây leo khổng lồ |
+| **Thủy Miêu** | **Mèo Ba Tư trắng** (lông dài, mũi tẹt, mắt xanh ngọc, đuôi xù) mặc **áo sơ mi xanh nhạt xắn tay**, quần ngắn, khăn xanh quàng cổ, đuôi buộc dải lụa xanh | **Thủy Miêu – Tinh Linh Sóng Xanh**: váy áo vảy cá xanh ngọc, dải lụa nước bay, vây nước quanh vai, tia nước sáng hơn | **Thủy Miêu – Long Nữ Biển Cả**: giáp vảy rồng băng, sừng rồng trên đầu (**không che mặt**), vòng nước quay quanh thân |
+| **Hỏa Miêu** | **Mèo Mỹ lông ngắn màu cam** (cơ bắp, mõm vuông rõ) mặc **áo da ngắn tay viền chỉ vàng**, khăn đỏ, ống quần quấn vải, bao tên sau lưng, chóp đuôi có búi lửa nhỏ | **Hỏa Miêu – Cung Thủ Lửa**: áo da + giáp ngực nhẹ, mũ trùm **hở tai & mặt**, cung lửa, mũi tên xanh lửa | **Hỏa Miêu – Phượng Hoàng Chiến Binh**: giáp lông vũ phượng, áo choàng lửa, cánh lửa sau lưng |
+| **Thổ Miêu** | **Mèo Munchkin nâu đất** (bốn chân ngắn, thân dài chắc) mặc **áo ghi-lê thợ mỏ nâu đất**, quần bảo hộ, khăn quấn cổ, balo đá nhỏ, đuôi đeo vòng đá | **Thổ Miêu – Thiết Giáp Sơn Thần**: giáp đá, lá chắn đá, áo choàng đất, mũ giáp **hở mặt** | **Thổ Miêu – Thái Sơn Thần**: áo giáp sơn thạch, nắm đấm đá khổng lồ, thân núi non sau lưng, mây núi quấn vai |
+
+> **Quy tắc mỹ thuật khi tiến hóa (v1.4):** tiến hóa chỉ **thay/thêm trang phục – giáp – phụ kiện – hào quang – vũ khí**; **không** chuyển sang dáng thú bốn chân, **không** che mặt hay giấu đuôi (quy tắc H3–H5, mục 22.3). Bảng mô tả chi tiết trang phục: mục 22.4.
+
+> **Giới tính qua tiến hóa (v1.5):** giới tính **giữ nguyên ở cả 3 hình thái** — **Mộc Miêu** (nữ): *Nữ Thần Rừng Xanh → Cổ Thụ Thần*; **Thủy Miêu** (nữ): *Tinh Linh Sóng Xanh → Long Nữ Biển Cả*; **Kim Miêu** (nam): *Xích Kim Chiến Miêu → Kim Cương Chiến Thần*; **Hỏa Miêu** (nam): *Cung Thủ Lửa → Phượng Hoàng Chiến Binh*; **Thổ Miêu** (nam): *Thiết Giáp Sơn Thần → Thái Sơn Thần*. Tên gọi hình thái đã khớp giới tính — không đổi tên.
 
 > **Ngoài màn (meta):** lần đầu đạt một hình thái tiến hóa ở bất kỳ màn nào sẽ mở khóa mục tương ứng trong **Hồ sơ Mèo** (sưu tầm, không cộng chỉ số). Tiến hóa trong màn vẫn phụ thuộc vào buff của màn đó.
 
@@ -629,11 +682,12 @@ onReachGate(sapper):
 |---|---|
 | Tên | **Chuột Tinh Anh — Thủy Tướng Thử** |
 | Hệ | **Thủy** → bị khắc chế bởi **Thổ Miêu** (×1.75) |
+| Ngoại hình (nhân hóa, v1.4) | Chuột xám **đứng thẳng, mặc giáp tướng Thủy**: giáp vảy cá xanh ngọc, áo choàng vải ướt rách mép, mũ tướng **hở hai tai & mặt**, tay cầm gậy san hô; **mặt chuột (râu, mũi) và đuôi dài luôn lộ ra** (mục 22.5) |
 | HP | **1500** |
 | WDM | 25 |
 | Nhịp đánh | 1.6s |
 | Tốc độ | 0.6 ô/s (chậm, nên bị bắt kịp dễ dàng) |
-| Điểm xuất quân | **Giữa cạnh trái → đi thẳng tới giữa tường (y = 5)** (hiển thị rõ trên tình báo) |
+| Điểm xuất quân | **Giữa cạnh phải (y = 5) → đi thẳng sang trái tới giữa tường (y = 5)** (hiển thị rõ trên tình báo — v1.7) |
 | Kích thước | 2× chuột thường (dễ nhận biết) |
 
 **Kỹ năng:**
@@ -645,7 +699,7 @@ onReachGate(sapper):
 | **Sóng Thủy Triều** | Chủ động (mỗi 10 giây) | Gây **15 sát thương lên tường** (bỏ qua giảm sát thương) và làm **1 tướng ngẫu nhiên bị chậm 30% tốc đánh trong 3 giây** |
 | **Thân Thủy** | Bị động | Miễn nhiễm hiệu ứng `Trói` và `Đóng Băng`; chỉ chịu `Choáng` (từ rối kim loại của Kim Miêu) |
 
-**Chiến thuật khuyến nghị:** đặt Thổ Miêu ở ụ ③/④ (gần giữa tường — nơi Tinh Anh đi vào), dùng **Địa Trấn** đẩy Tinh Anh rời cổng khi nó áp sát, kết hợp **Hồi Sinh Chi Lộ** / **Băng Hà** để giảm áp lực. Tinh Anh là lý do chính khiến Thổ Miêu được ưu tiên trong 4 tướng.
+**Chiến thuật khuyến nghị:** đặt Thổ Miêu ở **slot ② hoặc ③** (gần giữa tường — nơi Tinh Anh đi vào), dùng **Địa Trấn** đẩy Tinh Anh rời cổng khi nó áp sát, kết hợp **Hồi Sinh Chi Lộ** / **Băng Hà** để giảm áp lực. Tinh Anh là lý do chính khiến Thổ Miêu được ưu tiên trong 4 tướng.
 
 **Phần thưởng khi hạ:** 100% rớt **Rương Bạc (Rương Tinh Anh)**.
 
@@ -657,11 +711,12 @@ onReachGate(sapper):
 |---|---|
 | Tên | **Chuột Vương Kim Giáp** (Boss) |
 | Hệ | **Kim** → bị khắc chế bởi **Hỏa Miêu** (×1.75) |
+| Ngoại hình (nhân hóa, v1.4) | Chuột khổng lồ **đứng thẳng, mặc giáp vàng hoàng gia**: giáp Kim Giáp toàn thân, áo choàng đỏ rách tả tơi, vương miện lệch **có 2 lỗ cho tai**, đuôi to đeo nhẫn vàng, tay cầm quyền trượng; **mặt chuột (râu dài, mắt hí) lộ rõ** (mục 22.5) |
 | HP | **3200** |
 | WDM | 40 |
 | Nhịp đánh | 1.8s |
 | Tốc độ | 0.5 ô/s |
-| Điểm xuất quân | **Giữa cạnh trái → đi thẳng tới giữa tường (y = 5)** (hiển thị rõ trên tình báo) |
+| Điểm xuất quân | **Giữa cạnh phải (y = 5) → đi thẳng sang trái tới giữa tường (y = 5)** (hiển thị rõ trên tình báo — v1.7) |
 | Kích thước | 4× chuột thường; thanh HP riêng ở đầu màn hình |
 
 **Kỹ năng:**
@@ -675,7 +730,7 @@ onReachGate(sapper):
 | **Cuồng Nộ** | Kích hoạt ở mốc **25% HP** | +30% tốc độ đánh, +20% WDM trong suốt phần còn lại |
 | **Uy Áp** | Bị động | Miễn nhiễm `Trói`, `Choáng`; chỉ chịu `Đóng Băng` với thời gian giảm 50% (1.25 giây) |
 
-**Chiến thuật khuyến nghị:** Hỏa Miêu **bắt buộc** đặt ở ụ ③/④ (gần giữa tường — nơi Boss đi vào), dồn **Mưa Tên Lửa** vào các mốc triệu hồi để dọn chuột Kim. Mộc Miêu giữ tường, Thổ Miêu bật Địa Trấn (đẩy Boss rời cổng) khi Boss vào 25% HP.
+**Chiến thuật khuyến nghị:** Hỏa Miêu **bắt buộc** đặt ở **slot ② hoặc ③** (gần giữa tường — nơi Boss đi vào), dồn **Mưa Tên Lửa** vào các mốc triệu hồi để dọn chuột Kim. Mộc Miêu giữ tường, Thổ Miêu bật Địa Trấn (đẩy Boss rời cổng) khi Boss vào 25% HP.
 
 **Phần thưởng khi hạ:** 100% rớt **Rương Vàng (Rương Boss)**.
 
@@ -704,6 +759,38 @@ onReachGate(sapper):
 
 > Tinh Anh và Boss của từng màn được thiết kế riêng theo văn hóa địa phương — xem **mục 21** (mục 7.4 và 7.5 là Tinh Anh/Boss của **Màn 1**).
 
+### 7.8. Tạo hình nhân hóa quân chuột (v1.4)
+
+Toàn bộ quân chuột là **chuột zombie nhân hóa**: đứng/khom kiểu người bằng hai chân sau, **mặc quần áo người rách rưới, vá víu**, cầm đạo cụ bằng hai bàn tay; **đầu chuột (mặt, mũi nhọn, râu, hai tai) và đuôi dài luôn lộ ra ngoài** — không mũ trùm kín mặt, không bộ liền thân giấu đuôi (quy tắc H1–H7, mục 22.3). Mỗi loại mang **màu + dấu hiệu hệ** trên trang phục để người chơi đọc hệ từ xa.
+
+| Kẻ địch | Dáng nhân hóa & trang phục | Dấu hiệu hệ trên trang phục |
+|---|---|---|
+| **Chuột Xác Mộc** | Khom, gầy; áo vải rêu rách vai, quần đùi xé gấu, dây leo quấn cổ tay | Vai nhuộm xanh rêu, lá khô cài trên vai |
+| **Chuột Xác Thổ** | Đứng nặng nề, bè ngang; áo chẽn nâu đất dày, đeo đá vụn ở thắt lưng | Miếng đá bản to trên vai (như "Da Đá") |
+| **Chuột Xác Thủy** | Áo vải ướt xanh sẫm rách, quần vá, tai rũ | Vai ướt sáng bóng, bong bóng nước nhỏ quanh chân |
+| **Chuột Xác Hỏa** | Áo cam cháy sém viền đen, khăn đỏ quấn cổ, tay áo cháy dở | Mép áo còn than hồng |
+| **Chuột Xác Kim** | Áo gi-lê giáp thiếc, đệm vai đồng, mũ bảo hộ **hở mặt & tai** | Đinh tán đồng, ánh kim ở vai (như "Giáp Kim") |
+| **Thử Tặc** | Nhỏ, gầy, chạy khom; áo chẽn rách, mũ trộm **có 2 lỗ tai**, túi vải sau lưng | Mảnh vải xanh rêu buộc cổ tay |
+| **Chuột Đục Tường** | Áo phản quang rách, tạp dề thợ mỏ, đeo bao thuốc nổ/búa sau lưng | Quả nổ có dải đỏ – vàng |
+
+**Kẻ địch mở khóa theo màn (mục 7.7) — tạo hình cùng nguyên tắc:**
+
+| Kẻ địch | Trang phục nhân hóa |
+|---|---|
+| Trâu Thử (M2) | Chuột lực điền vai u, **yếm trâu** + giáp thừng, dây thừng quấn cổ tay |
+| Chuột Cấm Vệ (M3) | Lính cung đình: áo đỏ – vàng son rách, mũ quan **hở mặt**, tay cầm trống cung đình |
+| Rồng Thử (M4) | Áo vảy rồng đỏ – vàng, mấu cánh vải sau lưng, đuôi có vảy |
+| Chuột Sứa (M5) | Áo choàng mỏng xanh ngọc như dù sứa, tua vải rủ, đuôi dài trong suốt |
+| Chuột Thông (M6) | Áo choàng vỏ thông nâu, mũ len **hở tai**, gai thông trên vai |
+| Chuột Còng (M7) | Giáp mai cua, áo bện rơm, càng cua đeo như găng tay |
+| Chuột Xe Ôm (M8) | Áo khoác bomber rách, mũ bảo hiểm **hở mặt**, dải khăn bay sau lưng |
+| Chuột Ghe (M9) | Áo bà ba rách, khăn rằn buộc đầu, áo tơi lá sau lưng |
+| Chuột Vệ Sĩ Hoàng Thành (M10) | Giáp cấm quân xanh – đỏ vá víu, mũ giáp **hở mặt**, khiên gỗ nhỏ |
+
+**Tinh Anh & Boss (mục 7.4, 7.5):** mặc trang phục **tướng lĩnh / hoàng gia** đúng hệ (Thủy Tướng Thử: giáp vảy cá + mũ tướng hở tai; Chuột Vương Kim Giáp: giáp vàng + áo choàng đỏ rách + vương miện lệch có lỗ tai). Kích thước 2× / 4× chuột thường; **mặt và đuôi vẫn lộ** để giữ nhất quán thế giới nhân hóa.
+
+> Trang phục chuột **địa phương hóa theo từng màn** (áo the phố cổ, áo thủy thủ, áo dài ngũ thân, áo bà ba, áo khoác bomber…) xem cột mới ở **mục 21.13**.
+
 ---
 
 ## 8. Cấu trúc 20 turn (Tinh Anh turn 9, Boss turn 15)
@@ -712,7 +799,7 @@ onReachGate(sapper):
 
 > **Cách đọc:** mỗi turn **chỉ 1 đợt** (giãn cách 0,25–0,35 giây/con), trừ turn 9 và 15 có thêm đợt triệu hồi riêng của địch. **Vùng xuất quân** (Bắc / Giữa / Nam) chỉ là nơi chuột xuất hiện — **không phải làn**: chuột đi thẳng, có thể chéo, tới một điểm bất kỳ trên tường. `Tổng HP` gồm HP chuột thường, Tinh Anh/Boss và chuột triệu hồi.
 
-> **v1.2:** Đã bỏ cách chia làn; thời lượng turn rút gọn để cả màn còn **5–6 phút** (mục 3.4). **Tinh Anh/Boss xuất hiện ở giữa cạnh trái và đi thẳng tới giữa tường (y = 5)**. Các màn 2–10 dùng chung khung này, chỉ thay thành phần theo khúc (mục 21).
+> **v1.2 · cập nhật v1.7:** Đã bỏ cách chia làn; thời lượng turn rút gọn để cả màn còn **5–6 phút** (mục 3.4). **Tinh Anh/Boss xuất hiện ở giữa cạnh PHẢI (y = 5) và đi thẳng (sang trái) tới giữa tường (y = 5)**; chuột thường vào sân từ **mép phải**. Các màn 2–10 dùng chung khung này, chỉ thay thành phần theo khúc (mục 21).
 
 | Turn | Thành phần | Vùng xuất quân (Bắc / Giữa / Nam) | Tổng HP | Ghi chú |
 |---|---|---|---|---|
@@ -758,13 +845,13 @@ onReachGate(sapper):
 |---|---|
 | Số đợt / turn | **1 đợt** (turn 9 và 15 có thêm đợt địch riêng) |
 | Khoảng cách xuất hiện giữa 2 chuột | **0,25–0,35 giây** (cả turn xuất hiện xong trong ~2–4 giây) |
-| Vùng xuất quân | 3 vùng ở mép trái: **Bắc** (y 7–10) · **Giữa** (y 3,5–6,5) · **Nam** (y 0–3); mỗi chuột xuất hiện tại 1 điểm ngẫu nhiên trong vùng — ghi rõ ở bảng 8.1 |
-| Đường đi | Chọn ngẫu nhiên 1 **điểm trên tường (y ∈ [1, 9])** khi xuất hiện → đi **thẳng** tới đó (chéo tuỳ ý). **Không có làn cố định** |
-| Tinh Anh | Xuất hiện **đầu turn 9** tại **giữa cạnh trái (y = 5)**, đi thẳng tới **giữa tường** |
-| Boss | Xuất hiện ở **đợt 2 của turn 15 (sau 2 giây)** tại giữa cạnh trái (y = 5), cùng 4 Hỏa hộ vệ, đi thẳng tới giữa tường |
-| Triệu hồi của Boss | Kích hoạt theo mốc HP (66% / 33%): chuột triệu hồi xuất hiện tại giữa cạnh trái, đi thẳng tới giữa tường |
+| Vùng xuất quân | 3 vùng ở **mép phải** (v1.7): **Bắc** (y 7–10) · **Giữa** (y 3,5–6,5) · **Nam** (y 0–3); mỗi chuột xuất hiện tại 1 điểm ngẫu nhiên trong vùng — ghi rõ ở bảng 8.1 |
+| Đường đi | Chọn ngẫu nhiên 1 **điểm trên tường (y ∈ [1, 9])** khi xuất hiện → đi **thẳng sang trái** tới đó (chéo tuỳ ý). **Không có làn cố định** |
+| Tinh Anh | Xuất hiện **đầu turn 9** tại **giữa cạnh phải (y = 5)**, đi thẳng (sang trái) tới **giữa tường** |
+| Boss | Xuất hiện ở **đợt 2 của turn 15 (sau 2 giây)** tại **giữa cạnh phải (y = 5)**, cùng 4 Hỏa hộ vệ, đi thẳng tới giữa tường |
+| Triệu hồi của Boss | Kích hoạt theo mốc HP (66% / 33%): chuột triệu hồi xuất hiện tại **giữa cạnh phải**, đi thẳng tới giữa tường |
 | Khi chạm tường (x ≤ 0,5) | Dừng lại và tấn công tường theo nhịp đánh; nhiều chuột có thể đánh tường tại các điểm khác nhau |
-| Vì sao vẫn cần tình báo vùng? | Vùng xuất quân quyết định **hướng chuột đi** → chọn ụ và đặt tướng tầm ngắn cho đúng hướng |
+| Vì sao vẫn cần tình báo vùng? | Vùng xuất quân quyết định **hướng chuột đi** → chọn slot (①/④ cho vùng Bắc/Nam, ②/③ cho vùng Giữa) và đặt tướng tầm ngắn cho đúng hướng |
 
 ### 8.4. Tóm tắt nhịp độ theo khúc
 
@@ -846,8 +933,8 @@ Trong mỗi Phase Chuẩn Bị, khung tình báo thu gọn hiển thị **turn k
 └──────────────────────────────────────────────────┘
 ```
 
-- Khung này hiện trong **Phase Chuẩn Bị rút gọn (≤ 3 giây)** → người chơi có thể xoay tướng sang ụ khác nếu cần; không xoay thì turn tự bắt đầu.
-- Ở turn 9 và 15, khung hiển thị thêm thẻ **Tinh Anh / Boss** (HP, hệ, kỹ năng chính, **điểm xuất quân: giữa cạnh trái → giữa tường**).
+- Khung này hiện trong **Phase Chuẩn Bị rút gọn (≤ 3 giây)** → người chơi có thể xoay tướng sang **slot khác** nếu cần; không xoay thì turn tự bắt đầu.
+- Ở turn 9 và 15, khung hiển thị thêm thẻ **Tinh Anh / Boss** (HP, hệ, kỹ năng chính, **điểm xuất quân: giữa cạnh phải → giữa tường**).
 
 ---
 
@@ -880,7 +967,7 @@ Trong mỗi Phase Chuẩn Bị, khung tình báo thu gọn hiển thị **turn k
 | Vị trí trong rương | 1 trong 3 thẻ của rương — luôn là **thẻ số 2**; 2 thẻ còn lại là thẻ buff thường |
 | Giới hạn | Tối đa **1 Thẻ Triệu Hồi / rương**; tổng tướng cả màn **≤ 4** (không bao giờ vượt) |
 | Khi chọn Thẻ | Mở **modal chọn tướng**: hiện **tất cả tướng chưa có mặt** (1–3 thẻ tướng, đủ thông tin như mục 9.3) → chọn 1; **30 giây**, hết giờ hệ thống chọn ngẫu nhiên đều; **không hủy** |
-| Sau khi chọn | Tướng mới vào đội ngay; mặc định đặt vào **ụ trống đầu tiên theo thứ tự ③ → ④ → ② → ⑤ → ① → ⑥** ở Phase Chuẩn Bị turn kế; người chơi có thể kéo sang ụ khác |
+| Sau khi chọn | Tướng mới vào đội ngay; mặc định đặt vào **slot trống đầu tiên theo thứ tự ② → ③ → ① → ④** (gần giữa tường trước) ở Phase Chuẩn Bị turn kế; người chơi có thể kéo sang slot khác (v1.7) |
 | Tiến hóa | Thẻ Triệu Hồi **không** phải buff riêng → **không** cộng điểm tiến hóa; tướng mới bắt đầu với **0 điểm** |
 | Rương Chiêu Mộ (cũ) | **Đã hủy bỏ** — không còn modal cố định ở turn 8 |
 | Nếu bỏ qua Thẻ | Người chơi chọn 1 trong 2 thẻ buff → không triệu hồi; các Rương Gỗ sau đó vẫn có thể ra lại Thẻ Triệu Hồi theo tỉ lệ trên |
@@ -1123,14 +1210,14 @@ PHASE KẾT TOÁN (turn 7)
 | Buff unique đã nhận | Bị loại khỏi pool, không xuất hiện lại |
 | **Thẻ buff làm tướng chạm mốc tiến hóa (4 hoặc 9)** | Chọn thẻ → áp dụng buff → chạy luồng tiến hóa (phim + modal Buff Đặc Biệt 30s) → mới mở rương kế tiếp trong hàng đợi |
 | **Tướng đã 9/9 điểm rồi nhận thêm buff riêng** | Vẫn nhận buff bình thường; bộ đếm giữ ở 9/9, không có bậc 3 |
-| **Thẻ `gen_tien_hoa` (Cảm Hứng Tiến Hóa)** | +1 điểm cho **mỗi** tướng trong đội; tướng nào chạm mốc sẽ tiến hóa lần lượt theo thứ tự ụ trú |
+| **Thẻ `gen_tien_hoa` (Cảm Hứng Tiến Hóa)** | +1 điểm cho **mỗi** tướng trong đội; tướng nào chạm mốc sẽ tiến hóa lần lượt theo **thứ tự slot ① → ④** (v1.7) |
 | **Hết giờ ở modal Buff Đặc Biệt** | Chọn ngẫu nhiên đều 1 trong 3, áp dụng, toast "Hết giờ — Hệ thống đã chọn ngẫu nhiên: …" tương tự rương |
 | **Tiến hóa xảy ra ở turn 20 (rương cuối)** | Vẫn chạy đầy đủ phim + modal chọn buff đặc biệt trước khi tính sao kết quả |
 | **Đội đã đủ 4 tướng (v1.3)** | Không còn Thẻ Triệu Hồi; Rương Gỗ chỉ có 3 thẻ buff |
 | **Chọn Thẻ Triệu Hồi khi đội có 3 tướng (v1.3)** | Đội lên 4; từ rương kế tiếp Thẻ Triệu Hồi không còn xuất hiện |
 | **Thẻ Triệu Hồi có tính điểm tiến hóa không? (v1.3)** | **Không** — không phải buff riêng; tướng mới bắt đầu **0 điểm** |
 | **Hết giờ ở modal chọn tướng triệu hồi (v1.3)** | Chọn ngẫu nhiên đều 1 trong các tướng đang hiện, áp dụng, toast "Hết giờ — Hệ thống đã chọn ngẫu nhiên: …" |
-| **Chọn Thẻ Triệu Hồi nhưng chưa có ụ trống? (không xảy ra, v1.3)** | 6 ụ, tối đa 4 tướng → luôn còn ≥ 2 ụ trống; tướng mới đặt mặc định theo thứ tự ụ ③ → ④ → ② → ⑤ → ① → ⑥ |
+| **Chọn Thẻ Triệu Hồi nhưng chưa có slot trống? (không xảy ra, v1.3 · cập nhật v1.7)** | **4 slot ↔ tối đa 4 tướng** → hễ còn tướng để triệu hồi (đội < 4) là **luôn còn slot trống**; tướng mới đặt mặc định theo thứ tự slot **② → ③ → ① → ④** |
 
 ---
 
@@ -1168,7 +1255,7 @@ PHASE KẾT TOÁN (turn 7)
 |---|---|---|---|---|
 | `thuy_tia_nuoc` | Tia Nước Cường Hóa | Thường | +12% sát thương tia nước mỗi tầng | 3 |
 | `thuy_uot_lau` | Ướt Lâu | Thường | `Ướt`: chậm +5% và kéo dài +0.5 giây mỗi tầng (25% → 40%; 2.0 → 3.5s) | 3 |
-| `thuy_tam_xa` | Tia Xa | Thường | Bán kính tia nước +1 ô mỗi tầng (6 → 9 ô) | 3 |
+| `thuy_tia_nhanh` | **Tia Nhanh** (v1.8 — thay `thuy_tam_xa`) | Thường | Nhịp bắn tia nước **−0.15 giây** mỗi tầng (1.3 → 1.15 → 1.0 → 0.85 giây) | 3 |
 | `thuy_bang_ha` | Băng Hà Cường Hóa | Hiếm | +30% sát thương và +0.7 giây đóng băng mỗi tầng (2.5 → 3.2 → 3.9s) | 2 |
 | `thuy_han_khi` | Hàn Khí | Hiếm | Mục tiêu bị `Ướt`/`Đóng Băng` nhận **+25% sát thương** từ Thủy Miêu mỗi tầng | 2 |
 | `thuy_van_the` | **Vĩnh Đông Chi Ngục** (Biến thể) | Sử Thi | Mục tiêu bị đóng băng nhận **+30% sát thương khắc chế từ mọi tướng**; Băng Hà để lại vùng băng 3s gây 60% ATK/giây và làm chậm 30% | 1 (unique) |
@@ -1203,7 +1290,7 @@ PHASE KẾT TOÁN (turn 7)
 |---|---|---|---|---|
 | `gen_sat_y` | Sát Ý Nguyên Tố | Thường | Toàn đội **+8% ATK** | 5 |
 | `gen_than_toc` | Thần Tốc | Thường | Toàn đội **+8% tốc đánh** | 4 |
-| `gen_tam_xa` | Tầm Xa | Thường | Toàn đội **+0.5 ô tầm bắn** | 2 |
+| `gen_tam_xa` | Tầm Xa | Thường | Toàn đội **+0.5 ô tầm** (tối đa 7 ô = toàn bản đồ); **phần vượt trần chuyển thành +4% sát thương** cho tướng đó (v1.8 — Hỏa/Thủy/Kim nhận +4%/+8% sát thương thay vì tầm) | 2 |
 | `gen_tinh_thong` | Tinh Thông Ngũ Hành | Hiếm | **+12% sát thương** khi đòn đánh là khắc chế | 3 |
 | `gen_san_tinh_anh` | Săn Tinh Anh | Hiếm | **+15% sát thương** lên Tinh Anh và Boss | 3 |
 | `gen_bao_kich` | Bạo Kích Nguyên Tố | Sử Thi | **25% cơ hội gây ×2 sát thương** khi đòn đánh là khắc chế | 1 (unique) |
@@ -1241,7 +1328,7 @@ PHASE KẾT TOÁN (turn 7)
 - **Chiến lược build gợi ý** (màn hình gợi ý khi nhận buff lần đầu):
   - *Build Hỏa diệt Boss:* `hoa_mua_ten` + `hoa_ten_lua` + `hoa_thieu_dot` + `gen_tinh_thong` (9 tầng → tiến hóa bậc 2 Hỏa Miêu).
   - *Build Thủ thành:* `tho_thach_giap` + `tho_thanh_luy` + `wall_gach_da` + `moc_hoi_sinh` + `util_chuan_bi`.
-  - *Build Thủy khống chế:* `thuy_tia_nuoc` + `thuy_tam_xa` + `thuy_uot_lau` + `thuy_bang_ha` + `gen_than_toc`.
+  - *Build Thủy khống chế:* `thuy_tia_nuoc` + `thuy_tia_nhanh` + `thuy_uot_lau` + `thuy_bang_ha` + `gen_than_toc`.
 - **Nguyên tắc cân bằng:** mỗi tầng buff riêng ≈ +10–15% sức mạnh của một kỹ năng; buff Sử Thi phải *thay đổi lối chơi* chứ không chỉ cộng số; buff đặc biệt tiến hóa mạnh hơn buff Sử Thi (được thiết kế như "bản nâng cấp cuối").
 
 ### 12.10. Buff đặc biệt khi tiến hóa — Bậc 1 (15 buff: mỗi tướng 3 lựa chọn)
@@ -1258,7 +1345,7 @@ PHASE KẾT TOÁN (turn 7)
 | `evo_moc_1c` | **Mộc Sinh** | Mộc | Dây leo trói trúng từ 2 chuột trở lên → hồi 1% HP tối đa của tường |
 | `evo_thuy_1a` | **Tia Đôi** | Thủy | Tia nước bắn thêm 1 tia chéo ±30° (60% sát thương, không gây `Ướt`) |
 | `evo_thuy_1b` | **Băng Sương** | Thủy | Mục tiêu bị `Ướt` 2 lần liên tiếp → `Đóng Băng` 0.6 giây |
-| `evo_thuy_1c` | **Sóng Thần** | Thủy | Tầm tia nước +2 ô; tia nước không giảm sát thương khi xuyên nhiều mục tiêu |
+| `evo_thuy_1c` | **Sóng Thần** | Thủy | Tia nước **không giảm sát thương khi xuyên nhiều mục tiêu** và gây `Ướt` thêm 1 giây (v1.8 — Thủy Miêu đã toàn bản đồ nên bỏ phần +tầm) |
 | `evo_hoa_1a` | **Tên Xuyên** | Hỏa | Mũi tên lửa xuyên qua 2 mục tiêu phía sau (50% sát thương mỗi mục tiêu) |
 | `evo_hoa_1b` | **Tên Nổ** | Hỏa | Tên Lửa Lớn nổ lan 60% ATK bán kính 1 ô |
 | `evo_hoa_1c` | **Ngọn Lửa Bền Bỉ** | Hỏa | `Thiêu Đốt` cộng dồn tối đa 3 lần và không mất khi chuột vào cổng |
@@ -1276,7 +1363,7 @@ PHASE KẾT TOÁN (turn 7)
 | `evo_kim_2b` | **Rối Khổng Lồ** | Kim | Mỗi 10 giây triệu hồi 1 rối khổng lồ: 300% ATK, choáng 1.5s bán kính 2 ô |
 | `evo_kim_2c` | **Kim Thành** | Kim | Tường +200 HP tối đa; mỗi rối vỡ hồi 1% HP tối đa của tường |
 | `evo_moc_2a` | **Rừng Thiêng Bao Phủ** | Mộc | Hồi Sinh Chi Lộ hồi thêm 6% HP tường; sau khi dùng, toàn đội −20% hồi chiêu chủ động hiện có |
-| `evo_moc_2b` | **Dây Thần Hộ Mệnh** | Mộc | Mỗi 12 giây tự động trói toàn bộ chuột trong **bán kính 3 ô sát tường** (quanh ụ của Mộc Miêu) trong 1.5 giây |
+| `evo_moc_2b` | **Dây Thần Hộ Mệnh** | Mộc | Mỗi 12 giây tự động trói toàn bộ chuột trong **bán kính 3 ô sát tường** (quanh slot của Mộc Miêu) trong 1.5 giây |
 | `evo_moc_2c` | **Hoa Rừng** | Mộc | Mỗi chuột bị `Trói` chết: hồi 0.5% HP tường và −0.5s hồi chiêu Hồi Sinh Chi Lộ |
 | `evo_thuy_2a` | **Thủy Long** | Thủy | Băng Hà hồi chiêu −4 giây và đóng băng 3.5 giây |
 | `evo_thuy_2b` | **Xoáy Nước** | Thủy | Mỗi 10 giây tạo xoáy nước kéo toàn bộ chuột trong tầm bắn lùi lại 2 ô |
@@ -1284,7 +1371,7 @@ PHASE KẾT TOÁN (turn 7)
 | `evo_hoa_2a` | **Tên Lửa Đôi** | Hỏa | Mọi đòn bắn kèm 1 tên phụ 50% ATK vào mục tiêu kế tiếp |
 | `evo_hoa_2b` | **Biển Lửa** | Hỏa | Mưa Tên Lửa để lại biển lửa 4 giây gây 80% ATK/giây |
 | `evo_hoa_2c` | **Hóa Phượng** | Hỏa | Khi tường dưới 30% HP: Hỏa Miêu +60% tốc đánh; mỗi mũi tên trúng thêm 1 mục tiêu kế bên (50% ATK) |
-| `evo_tho_2a` | **Núi Lở** | Thổ | Mỗi 15 giây gây 150% ATK lên toàn bộ chuột trong **bán kính 3 ô quanh ụ** và đẩy lùi 1 ô |
+| `evo_tho_2a` | **Núi Lở** | Thổ | Mỗi 15 giây gây 150% ATK lên toàn bộ chuột trong **bán kính 3 ô quanh slot** và đẩy lùi 1 ô (sang phải) |
 | `evo_tho_2b` | **Thành Trì Vĩnh Cửu** | Thổ | Tường +300 HP tối đa; giảm thêm 10% sát thương lên tường |
 | `evo_tho_2c` | **Đá Sống** | Thổ | Đá nổ để lại bãi đá chông 3 giây: 40% ATK/giây và `Chậm` 30% |
 
@@ -1450,18 +1537,20 @@ WDM_thực = WDM_loại
 ┌───────────────────────────────────────────────────────────────────────────────────────┐
 │ TURN 13 / 20            TƯỜNG ████████████░░░░ 720 / 1000           [II] [1×]         │
 ├─────────────────────────┬─────────────────────────────────────────────────────────────┤
-│  TÌNH BÁO TURN 13       │   XUẤT QUÂN         SÂN (sâu 7 ô)              TƯỜNG          │
-│  Hỏa ×6 · Thủy ×6        │   Bắc  ● ● ●  ╲                                  ║ ①  🐱     │
-│  Vùng: Bắc ×4            │   Giữa ● ● ●  ──►  đi thẳng tới tường  ──►       ║ ②  🐱     │
-│  Giữa ×4 · Nam ×4        │   Nam  ● ● ●  ╱        (có thể chéo)            ║ ③         │
-│  ⚠️ Cần khắc chế: Thủy,Thổ│                                                ║ ④         │
-│  [Xem toàn bộ 20 turn]  │   (vòng tròn xanh = tầm bắn · tia vàng = rối)  ║ ⑤         │
-│                         │                                                 ║ ⑥         │
-│  TƯỚNG (2/4 đang đặt)   │  BUFF ĐÃ CÓ: 5        ┌───────────────────────────┐  │
-│  • Thủy Miêu → Ụ① ⚡3/4  │                        │  [ BẮT ĐẦU TURN (3s) ]   │  │
-│  • Hỏa Miêu  → Ụ② ⚡7/9  │  TIẾN HÓA: Hỏa Miêu 7/9 · Thủy Miêu 3/4        │  │
+│  TÌNH BÁO TURN 13       │  TƯỜNG          SÂN (sâu 7 ô)              XUẤT QUÂN (bên phải)│
+│  Hỏa ×6 · Thủy ×6        │  ║ ①  🐱       ◄──  đi thẳng sang trái  ◄──  ● ● ●  Bắc      │
+│  Vùng: Bắc ×4            │  ║ ②  🐱            (có thể chéo)             ● ● ●  Giữa     │
+│  Giữa ×4 · Nam ×4        │  ║ ③                                         ● ● ●  Nam      │
+│  ⚠️ Cần khắc chế: Thủy,Thổ│  ║ ④                                                    │
+│  [Xem toàn bộ 20 turn]  │  (dải xanh = tầm bắn theo chiều sâu · tia vàng = rối 7 ô, sang phải)  │
+│                         │                                                             │
+│  TƯỚNG (2/4 đang đặt)   │  BUFF ĐÃ CÓ: 5        ┌───────────────────────────┐         │
+│  • Thủy Miêu → SLOT① ⚡3/4│                      │  [ BẮT ĐẦU TURN (3s) ]   │         │
+│  • Hỏa Miêu  → SLOT② ⚡7/9│  TIẾN HÓA: Hỏa Miêu 7/9 · Thủy Miêu 3/4              │
 └─────────────────────────┴─────────────────────────────────────────────────────────────┘
 ```
+
+> **v1.7:** Tường thành vẽ ở **dải bên TRÁI** khung hình (4 slot ①–④ xếp 1 hàng dọc); vùng xuất quân & mũi tên chuột ở **bên PHẢI**, hướng sang trái. Khi kéo tướng, **cả 4 slot sáng lên** để người chơi thả vào 1 trong 4 vị trí; thả vào slot đã có tướng → hoán đổi.
 
 ### 14.4. Wireframe S6 — Phase Chiến Đấu
 
@@ -1470,10 +1559,10 @@ WDM_thực = WDM_loại
 │ TURN 9 / 20  ⚠️ TINH ANH      TƯỜNG ██████░░░░░░ 612 / 1000         [II] [1×][2×]     │
 │ ── Boss (chỉ turn 15) ──  CHUỘT VƯƠNG KIM GIÁP ██████████████████░░░░ 2.150/3.200     │
 ├───────────────────────────────────────────────────────────────────────────────────────┤
-│  TƯỜNG   🐱①   ·   🐱③ 🐱④   ·   🐱⑥            (ụ ②⑤ trống)                          │
-│  SÂN    ●🐭     ╲●🐭(TINH ANH)      ●🐭   ─────►  🐭 đang đánh tường (điểm bất kỳ)     │
-│         ●🐭      ╲ ●🐭                                                               │
-│         (mũi tên = đường đi chéo của chuột tới điểm ngẫu nhiên trên tường)             │
+│  TƯỜNG  🐱① · 🐱② · 🐱③            (slot ④ trống — 3/4 tướng đang đặt)                │
+│  SÂN    ◄── 🐭●    ◄── 🐭●(TINH ANH)    ◄── 🐭●    (đi vào từ cạnh PHẢI, sang TRÁI)   │
+│         ◄── 🐭●        ◄── 🐭●                                                       │
+│         (mũi tên ← = đường đi chéo của chuột từ phải sang trái tới điểm trên tường)    │
 ├───────────────────────────────────────────────────────────────────────────────────────┤
 │ [1 Kim Miêu ⚡3/4 ▓▓░] [2 Mộc Miêu ▓▓▓] [3 Thủy Miêu ⚡7/9 ▓▓░] [4 Hỏa Miêu ▓▓░]      │
 └───────────────────────────────────────────────────────────────────────────────────────┘
@@ -1488,7 +1577,7 @@ WDM_thực = WDM_loại
    ⚡ HỎA MIÊU TIẾN HÓA — BẬC 1 ⚡           (đoạn phim 1.2s · bấm để bỏ qua)
    ┌──────────────────────┐          ┌──────────────────────────┐
    │   Hình thái gốc      │  ───►    │  Hỏa Miêu – Cung Thủ Lửa │
-   │   Mèo cam, bờm lửa   │          │  Cung lửa, tên xanh lửa  │
+   │   Mỹ lông ngắn cam   │          │  Cung lửa, tên xanh lửa  │
    └──────────────────────┘          └──────────────────────────┘
 
 ╔══════════════════════════════════════════════════════════════════════════╗
@@ -1526,9 +1615,12 @@ WDM_thực = WDM_loại
 | Trúng đòn | Nhấp nháy sprite 0.1s, số sát thương bay lên, camera rung nhẹ khi khắc chế (tùy chọn tắt) |
 | Chỉ báo khắc chế | Biểu tượng ⚔ + màu vàng; mục tiêu bị khắc chế hiện vòng sáng đỏ quanh chân |
 | Tường bị đánh | Rung màn hình nhẹ + mảnh gạch vụn; dưới 25% HP: viền đỏ + âm thanh |
-| Hướng dẫn lần đầu | 4 tooltip: (1) Ngũ Hành ở màn chọn tướng, (2) đọc làn trên tình báo + xếp tướng lên ụ, (3) luật rương 30 giây, (4) tiến hóa khi chạm buff thứ 4 |
+| Hướng dẫn lần đầu | 4 tooltip: (1) Ngũ Hành ở màn chọn tướng, (2) đọc vùng xuất quân trên tình báo + **chọn 1 trong 4 slot** trên tường thành để đặt tướng (v1.7), (3) luật rương 30 giây, (4) tiến hóa khi chạm buff thứ 4 |
 | Khống chế (v1.1) | `Trói` = dây leo quấn chân; `Choáng` = vòng sao xoay trên đầu; `Đóng Băng` = lớp băng xanh; `Chậm` = vệt nước dưới chân |
 | Kỹ năng đặc trưng (v1.1) | Rối kim loại đi bộ có bóng đổ; tia nước là vệt sáng xuyên hàng; dây leo trồi từ đất kèm bụi; đá tảng có quỹ đạo parabol; tên lửa có đuôi lửa |
+| Phong cách hình ảnh (v1.4) | Nhân vật & đạo cụ = **nét mực vẽ tay** (viền nâu đen 2–3 px, bóng gạch chéo kiểu Don't Starve Together); hậu cảnh = **màu nước Ghibli** (trời, mây, cây, phố). Hiệu ứng kỹ năng dùng **cùng nét mực** với nhân vật — không neon, không particle 3D (mục 22.2) |
+| Tạo hình nhân hóa (v1.4) | Mọi mèo & chuột **đứng thẳng, mặc quần áo người**; **mặt + đuôi luôn hiện**. Đòn đánh/va chạm hiển thị ở thân người, không đổi sang dáng thú bốn chân; chuột chết ngã kiểu người, đuôi rũ (mục 22.3) |
+| Giới tính & xưng hô (v1.5) | Giới tính tướng: **Mộc Miêu, Thủy Miêu = nữ** · **Kim Miêu, Hỏa Miêu, Thổ Miêu = nam**; text UI xưng **"cô"** / **"chú"** tương ứng; có thể gắn ký hiệu ♀ / ♂ nhỏ cạnh tên trên thẻ tướng và chân dung (mục 6.x, 22.3 H8) |
 | Tiến hóa (v1.1) | Phim 1.2s (bỏ qua được) + nhạc hiệu riêng + đổi sprite; chân dung tướng đã tiến hóa có viền vàng |
 | Bộ đếm tiến hóa (v1.1) | Hiện `3/4 → Tiến hóa 1` trên chân dung & thẻ tướng; nhãn **⚡ Tiến hóa** trên thẻ buff sắp kích hoạt |
 | Mù màu | Mỗi hệ có **hình dạng biểu tượng riêng** (không chỉ màu): Kim ▲, Mộc ✿, Thủy ●, Hỏa ◆, Thổ ■ |
@@ -1709,7 +1801,7 @@ function chooseCard(card, bySystem = false):
         candidates = catsNotInTeam()                     // 1–3 tướng chưa có mặt
         openForcedChoiceModal(candidates, timer = 30, onPick = (cat) => {
             team.push(cat)                               // tổng đội ≤ 4
-            autoAssignSlot(cat)                          // ③ → ④ → ② → ⑤ → ① → ⑥
+            autoAssignSlot(cat)                          // ② → ③ → ① → ④ (v1.7 — 4 slot)
             toast("Đã triệu hồi: " + cat.name)
         })
         return
@@ -1745,15 +1837,15 @@ function checkEvolution(card, cat):
 
 ### 17.3. Quy tắc chọn mục tiêu (targeting)
 
-- **Phạm vi:** tướng chỉ chọn mục tiêu trong **hình tròn tầm bắn** quanh ụ của mình: `khoảng_cách_Euclid(ụ, chuột) ≤ tầm` (mục 4.2). Không còn khóa theo làn.
+- **Phạm vi (v1.8):** tướng chọn mục tiêu trong **dải tầm bắn theo chiều sâu**: `x_chuột ≤ tầm` (Hỏa/Thủy/Kim **7 ô** · Mộc **3,5 ô** · Thổ **≈2,3 ô** — mục 4.2), **không phụ thuộc y**. Không còn khóa theo làn.
 - **Ưu tiên (v1.2):** chọn chuột có **khoảng cách Euclid tới tướng nhỏ nhất**; nếu bằng nhau → chuột xuất hiện trước.
-- **Tia Nước (Thủy Miêu)**: dựng tia từ ụ xuyên qua mục tiêu gần nhất tới hết bán kính; trúng mọi chuột có khoảng cách tới **đoạn tia ≤ 0,5 ô**.
+- **Tia Nước (Thủy Miêu)**: dựng tia từ slot (hướng sang phải) xuyên qua mục tiêu gần nhất tới hết tầm (**7 ô — toàn sân**); trúng mọi chuột có khoảng cách tới **đoạn tia ≤ 0,5 ô**.
 - **Dây leo (Mộc Miêu)**: chọn mục tiêu gần tướng nhất; AoE bán kính 1 ô quanh mục tiêu; dây leo thứ 4 bán kính 1,5 ô.
 - **Đá Nổ (Thổ Miêu)**: AoE bán kính 1 ô quanh mục tiêu (mọi hướng).
 - **Mưa Tên Lửa (Hỏa Miêu)**: chọn tâm vùng bán kính 2 ô có nhiều chuột nhất trong tầm (hòa → vùng gần tướng hơn).
-- **Rối kim loại (Kim Miêu)**: xuất phát tại ụ, đi **thẳng vuông góc với tường** dài 6 ô; trúng chuột **đầu tiên** có khoảng cách tới đường tia ≤ 0,5 ô, **không đổi hướng**.
-- **Địa Trấn (Thổ Miêu)**: ảnh hưởng mọi chuột trong **bán kính 3 ô quanh ụ** (không cần nằm trong tầm bắn thường).
-- **Băng Hà (Thủy Miêu)**: ảnh hưởng mọi chuột trong **tầm bắn (bán kính 6 ô)** của Thủy Miêu.
+- **Rối kim loại (Kim Miêu)**: xuất phát tại **slot** của Kim Miêu, đi **thẳng vuông góc với tường** (hướng **sang phải, +x** — v1.7) dài **7 ô** (toàn bản đồ); trúng chuột **đầu tiên** có khoảng cách tới đường tia ≤ 0,5 ô, **không đổi hướng**.
+- **Địa Trấn (Thổ Miêu)**: ảnh hưởng mọi chuột trong **bán kính 3 ô quanh slot** (không cần nằm trong tầm bắn thường).
+- **Băng Hà (Thủy Miêu)**: ảnh hưởng mọi chuột trong **tầm bắn (7 ô — toàn sân)** của Thủy Miêu.
 
 ### 17.4. RNG & chống save-scum
 
@@ -1768,7 +1860,7 @@ function checkEvolution(card, cat):
 | Định danh | `stageId`, `difficulty`, `runSeed`, `rngState` |
 | Tiến độ | `turn`, `phase`, `gamePaused`, `modal` (cards + timer + warned) |
 | Tường | `hp`, `maxHp`, `shield`, danh sách hiệu ứng Thiêu Đốt đang cộng dồn |
-| Đội hình | Danh sách `catId`, vị trí `slotId` (①–⑥), `activeCooldown` |
+| Đội hình | Danh sách `catId`, vị trí `slotId` (①–④ — v1.7), `activeCooldown` |
 | Vị trí chuột (v1.2) | Danh sách `(x, y, targetPoint(x,y), targetY)` để khôi phục đúng đường đi chéo |
 | Buff | Danh sách `(buffId, stacks)` |
 | **Tiến hóa (v1.1)** | Danh sách `(catId, evoPoints, form, evoSpecialIds[], activeCooldown)` |
@@ -1788,13 +1880,15 @@ function checkEvolution(card, cat):
 {
   "id": "cat_fire",
   "name": "Lôi Hỏa Miêu",
+  "breed": { "id": "american_shorthair", "name": "Mỹ lông ngắn" },   // v1.6 — giống mèo cảnh phổ biến (mục 6.1, H9)
   "element": "FIRE",
   "atk": 52,
   "attackInterval": 1.4,
-  "range": 8,
+  "range": 7,                                 // v1.8 — tầm theo chiều sâu sân (ô): 7 = toàn bản đồ · Mộc 3.5 · Thổ 2.3
   "form": "FIRE_ARROW",                      // hình thức tấn công (cung tên lửa)
   "targeting": "nearestInRange",              // v1.2 — mục tiêu gần nhất trong tầm
-  "rangeType": "radius",                      // v1.2 — tầm hình tròn quanh ụ
+  "rangeType": "depthBand",                   // v1.8 — dải theo chiều sâu: x ≤ tầm, không phụ thuộc y (v1.2 trước là "radius")
+  "defaultSlot": 2,                           // v1.7 — slot ưu tiên khi triệu hồi (② → ③ → ① → ④)
   "attack": { "id": "cung_ten_lua", "projectile": "fireArrow", "multiplier": 1.0 },
   "passive": {
     "id": "mui_ten_ruc_lua",
@@ -1814,7 +1908,11 @@ function checkEvolution(card, cat):
       "1": ["evo_hoa_1a", "evo_hoa_1b", "evo_hoa_1c"],
       "2": ["evo_hoa_2a", "evo_hoa_2b", "evo_hoa_2c"]
     },
-    "forms": { "0": "sprite_cat_fire", "1": "sprite_cat_fire_evo1", "2": "sprite_cat_fire_evo2" }
+    "forms": { "0": "sprite_cat_fire", "1": "sprite_cat_fire_evo1", "2": "sprite_cat_fire_evo2" },
+    "looks": {                                  // v1.4 — trang phục nhân hóa theo bậc (mục 22.4)
+      "0": "outfit_cat_fire_base", "1": "outfit_cat_fire_evo1", "2": "outfit_cat_fire_evo2",
+      "faceVisible": true, "tailVisible": true
+    }
   }
 }
 ```
@@ -1827,10 +1925,10 @@ function checkEvolution(card, cat):
   "owner": "cat_metal",
   "element": "METAL",
   "speed": 2.5,
-  "direction": "STRAIGHT_PERPENDICULAR_TO_WALL",   // v1.2 — ngoại lệ: chỉ đi thẳng
-  "lineLength": 6.0,
+  "direction": "STRAIGHT_PERPENDICULAR_TO_WALL",   // v1.2/v1.7 — ngoại lệ: chỉ đi thẳng vuông góc tường, hướng sang phải (+x)
+  "lineLength": 7.0,                              // v1.8 — tia rối dài 7 ô (toàn bản đồ)
   "hitRadius": 0.5,
-  "lifetime": 2.4,
+  "lifetime": 2.8,                                // v1.8 — 7 ô ÷ 2,5 ô/s
   "maxActive": 3,
   "onContact": { "damagePctAtk": 1.0, "stunSec": 0.6, "destroyOnHit": true },
   "everyNth": { "n": 3, "id": "puppet_gold", "damagePctAtk": 1.6, "stunSec": 1.2, "splashPct": 0.5, "splashTargets": 2 }
@@ -1965,7 +2063,7 @@ function checkEvolution(card, cat):
   "chance": { "teamBelow3": 1.0, "teamEquals3": 0.5, "teamEquals4": 0.0 },
   "maxTeamSize": 4,
   "countsTowardEvolution": false,
-  "pickModal": { "candidates": "catsNotInTeam", "timer": 30, "autoRandomUniform": true, "defaultSlotOrder": [3, 4, 2, 5, 1, 6] }
+  "pickModal": { "candidates": "catsNotInTeam", "timer": 30, "autoRandomUniform": true, "defaultSlotOrder": [2, 3, 1, 4] }
 }
 ```
 
@@ -2004,16 +2102,16 @@ function checkEvolution(card, cat):
 | TC-16 | **Chọn 2 tướng khởi đầu (v1.3)** | Chọn 2 tướng → vào trận | Hợp lệ (không chặn); Rương Gỗ đầu tiên **chắc chắn** có Thẻ Triệu Hồi (đội < 3) → đội 3; các rương sau 50% để lên 4 |
 | TC-17 | Thua giữa turn | Để HP tường về 0 khi đang có rương trong hàng đợi | Hiện màn hình thua ngay; không mở rương |
 | TC-18 | Tính sao | Thắng với HP tường 700 / 400 / 50 | 3★ / 2★ / 1★ tương ứng |
-| TC-19 | Xếp lại tướng | Kéo tướng sang ụ khác (①–⑥) trong Phase Chuẩn Bị (≤ 3s) | Cho phép, miễn phí; vòng tròn tầm bắn cập nhật theo ụ mới |
+| TC-19 | Xếp lại tướng | Kéo tướng sang slot khác (①–④ — v1.7) trong Phase Chuẩn Bị (≤ 3s) | Cho phép, miễn phí; vòng tròn tầm bắn cập nhật theo slot mới |
 | TC-20 | Giới hạn buff | Nhận một buff đến tầng tối đa | Buff đó không còn xuất hiện trong pool; nếu là unique thì biến mất ngay sau lần nhận đầu |
 | TC-21 | **Thứ tự Phase Kết Toán (v1.3)** | Kết thúc turn có 1 rương Gỗ | Mở rương Gỗ (chọn thẻ; nếu chọn Thẻ Triệu Hồi → modal chọn tướng) → tiến hóa nếu chạm mốc → hồi 2% HP tường → tự chuyển turn kế |
 | TC-22 | Lưu/tải giữa modal | Đóng app khi modal còn 12,4s → mở lại | Modal hiện lại với đúng 3 thẻ cũ và thời gian còn 12,4s |
-| TC-23 | Ưu tiên mục tiêu | Nhiều chuột trong hình tròn tầm bắn | Tướng luôn nhắm chuột có khoảng cách Euclid tới tướng nhỏ nhất (hòa → xuất hiện trước) |
+| TC-23 | Ưu tiên mục tiêu | Nhiều chuột trong dải tầm bắn | Tướng luôn nhắm chuột có khoảng cách Euclid tới tướng nhỏ nhất (hòa → xuất hiện trước) |
 | TC-24 | Boss triệu hồi | Đưa Boss xuống 66% rồi 33% HP | Mỗi mốc triệu hồi đúng 4 Chuột Xác Kim tại **giữa tường (y = 5)** |
 | TC-25 | Kết thúc turn 20 | Dọn sạch chuột turn 20 | Mở rương (nếu có) → tính sao → màn hình thắng |
-| **TC-26** | **5 hình thức tấn công** | Đặt mỗi tướng ở 1 ụ, có chuột trong tầm | Hỏa: tên lửa đơn mục tiêu · Mộc: dây leo trồi + trói · Thủy: tia nước xuyên qua mục tiêu · Thổ: đá nổ AoE 1 ô · Kim: rối đi thẳng gây choáng |
-| **TC-27** | **Rối kim loại** | Kim Miêu đặt ở ụ giữa, chuột đi qua hàng của ụ | Mỗi 2.0s gọi 1 rối tại ụ, đi **thẳng vuông góc với tường** 6 ô (2,5 ô/s, tối đa 3); trúng chuột: 40 sát thương + choáng 0,6s rồi vỡ; rối thứ 3 là Rối Vàng (160%, choáng 1,2s, lan 50%) |
-| **TC-28** | **Tầm bắn hình tròn** | Chuột cách ụ Hỏa Miêu 6,5 ô; chuột cách ụ Mộc Miêu 4,5 ô | Hỏa Miêu (bán kính 7) bắn tới; Mộc Miêu (bán kính 4) không bắn tới; mọi tướng bắn được chuột sát tường (cách 1 ô) |
+| **TC-26** | **5 hình thức tấn công** | Đặt mỗi tướng ở 1 **slot** (①–④), có chuột trong tầm | Hỏa: tên lửa đơn mục tiêu · Mộc: dây leo trồi + trói · Thủy: tia nước xuyên qua mục tiêu · Thổ: đá nổ AoE 1 ô · Kim: rối đi thẳng gây choáng |
+| **TC-27** | **Rối kim loại** | Kim Miêu đặt ở **slot ②/③** (gần giữa tường), chuột đi qua hàng của slot | Mỗi 2.0s gọi 1 rối tại slot, đi **thẳng vuông góc với tường** (sang phải) **7 ô** (2,5 ô/s, tối đa 3); trúng chuột: 40 sát thương + choáng 0,6s rồi vỡ; rối thứ 3 là Rối Vàng (160%, choáng 1,2s, lan 50%) |
+| **TC-28** | **Tầm bắn theo chiều sâu (v1.8)** | Đặt Hỏa Miêu (7 ô) và Thổ Miêu (≈2,3 ô) ở slot ②; chuột lần lượt ở x = 6,5 · x = 4 · x = 3 · x = 2 | Hỏa bắn tới **cả 4 vị trí** (toàn bản đồ); Mộc (3,5 ô) bắn tới chuột x = 3 nhưng **không** bắn chuột x = 4; Thổ chỉ bắn chuột x = 2 (≤ 2,3 ô), **không** bắn chuột x = 3; tầm **không phụ thuộc y** (cùng x, khác y → vẫn bị đánh như nhau) |
 | **TC-29** | **Tiến hóa bậc 1** | Cho 1 tướng nhận buff riêng thứ 4 | Phim 1.2s + đổi sprite (hình thái 1) + modal 3 buff đặc biệt; chọn 1 → áp dụng; HUD hiện `4/9 → Tiến hóa 2` |
 | **TC-30** | **Tiến hóa bậc 2** | Cho cùng tướng nhận buff riêng thứ 9 | Đổi hình thái 2 + modal 3 buff đặc biệt bậc 2; sau đó bộ đếm giữ 9/9, không tăng tiếp |
 | **TC-31** | **Buff chung không tính tiến hóa** | Nhận 3 buff chung + 3 buff riêng của 1 tướng | Bộ đếm tiến hóa của tướng = **3** (buff chung không tính) |
@@ -2024,12 +2122,15 @@ function checkEvolution(card, cat):
 | **TC-36** | **Kẻ địch nặng (Trâu Thử)** | Màn 2, Trâu Thử vào tầm | HP 320, WDM 24, `Da Đá` −20%, tốc 0.55 ô/s, nhịp đánh 1.8s |
 | **TC-37** | **Thời lượng màn 5–6 phút** | Chơi Màn 1 với nhịp bình thường (chọn rương ~3s) | Từ "Bắt Đầu Turn 1" đến màn kết quả: 200–260 giây; cả màn (gồm Bảng Tình Báo + chọn tướng) ≈ **5–6 phút** |
 | **TC-38** | **Quy tắc mục tiêu gần nhất** | Đặt 1 chuột cách tướng 2 ô và 1 chuột cách 5 ô (cùng trong tầm) | Tướng luôn bắn chuột **gần hơn** (2 ô) trước, bất kể hướng |
-| **TC-39** | **Rối đi thẳng (ngoại lệ)** | Cho chuột đi chéo lệch 1 ô so với hàng của ụ Kim Miêu | Rối đi thẳng vuông góc tường và **không trúng** chuột lệch > 0,5 ô; chuột lệch ≤ 0,5 ô bị trúng + choáng |
+| **TC-39** | **Rối đi thẳng (ngoại lệ)** | Cho chuột đi chéo lệch 1 ô so với hàng của slot Kim Miêu | Rối đi thẳng vuông góc tường (sang phải) và **không trúng** chuột lệch > 0,5 ô; chuột lệch ≤ 0,5 ô bị trúng + choáng |
 | **TC-40** | **Đường đi tự do, không làn** | Theo dõi 10 chuột thường trong 1 turn | Mỗi chuột xuất hiện trong vùng của nó và đi **thẳng** tới một điểm ngẫu nhiên trên tường; không chuột nào bị giới hạn trong "làn" |
 | **TC-41** | **Chọn 1 tướng khởi đầu (v1.3)** | Chọn đúng 1 tướng → vào trận | Hợp lệ; 2 Rương Gỗ đầu tiên **chắc chắn** có Thẻ Triệu Hồi (đội < 3) → đội lên 2 rồi 3; tổng không quá 4 |
 | **TC-42** | **Không vượt quá 4 tướng (v1.3)** | Đội đã 4 tướng, mở thêm nhiều Rương Gỗ | Không còn Thẻ Triệu Hồi xuất hiện — rương chỉ có 3 thẻ buff |
 | **TC-43** | **Thẻ Triệu Hồi không cộng tiến hóa (v1.3)** | Nhận Thẻ Triệu Hồi khi tướng A đang 3/4 điểm | Tướng A vẫn 3/4; tướng mới bắt đầu 0 điểm |
 | **TC-44** | **Bỏ qua Thẻ Triệu Hồi (v1.3)** | Chọn thẻ buff thay vì Thẻ Triệu Hồi | Không triệu hồi; các Rương Gỗ sau vẫn có thể ra lại Thẻ Triệu Hồi theo tỉ lệ (100% khi đội < 3 · 50% khi đội = 3) |
+| **TC-45** | **Chọn 1 trong 4 slot (v1.7)** | Lần lượt kéo 4 tướng vào slot ①–④; thử thả tướng vào slot đã có tướng | Mỗi slot chứa tối đa 1 tướng; đủ 4 tướng → cả 4 slot kín; thả vào slot có tướng → **tự hoán đổi**; vòng tròn tầm bắn + tia rối cập nhật theo slot mới |
+| **TC-46** | **Hướng sân đảo (v1.7)** | Vào bất kỳ màn nào, quan sát hướng chuột | Tường thành + **4 slot xếp 1 hàng ở bên TRÁI**; chuột thường, Tinh Anh và Boss xuất hiện ở **mép/cạnh PHẢI** rồi đi **sang trái**; rối kim loại đi vuông góc tường hướng sang phải; chuột tấn công tường khi `x ≤ 0,5` |
+| **TC-47** | **3 nấc tầm & trần 7 ô (v1.8)** | (a) Kéo từng tướng xem dải tầm bắn; (b) nhận `gen_tam_xa` khi đội có Thổ (2,3 ô) và Hỏa (7 ô) | (a) Hỏa/Thủy/Kim = dải **7 ô (toàn sân)** · Mộc **3,5 ô** · Thổ **≈2,3 ô**; Kim vẽ thêm tia rối 7 ô; (b) Thổ 2,3 → **2,8 ô**; Hỏa vẫn 7 ô nhưng nhận **+4% sát thương** (phần vượt trần quy đổi) |
 
 ---
 
@@ -2053,6 +2154,10 @@ function checkEvolution(card, cat):
 | **R12** | **Bỏ làn cố định + rối Kim Miêu chỉ đi thẳng có thể khiến rối trượt nhiều** | Kim Miêu yếu đi rõ rệt | Hiển thị tia rối khi kéo tướng (mục 4.2); bán kính trúng 0,5 ô; `kim_toc_do`/`kim_hoi_gap` giúp nhiều rối hơn; buff đặc biệt `Rối Phân Thân`, `Rối Tự Nổ`, `Thiên La Kim Võng` bù lại |
 | **R13** | **Chọn 1–2 tướng khởi đầu có thể quá khó cho người mới / dễ chết turn 1–4** | Người chơi mới thua sớm | Không chặn nhưng có gợi ý nhẹ + nút "Đội hình gợi ý" (mặc định 3 tướng); đội < 3 → **100%** Thẻ Triệu Hồi trong Rương Gỗ đầu tiên; telemetry theo dõi tỉ lệ thắng theo số tướng khởi đầu |
 | **R14** | **Tỉ lệ 50% Thẻ Triệu Hồi khi đội = 3 có thể gây bực vì "ra thẻ triệu hồi khi đã 3 tướng"** | Người chơi cảm thấy rương bị phí | Thẻ Triệu Hồi **thay thế thẻ số 2** chứ không mất thẻ (vẫn còn 2 thẻ buff); người chơi có quyền chọn buff để bỏ qua; cân nhắc giảm còn 35–40% sau playtest |
+| **R15** | **Khối lượng mỹ thuật tăng vì nhân vật nhân hóa (5 tướng × 3 bộ trang phục + 16 kẻ địch + 20 Tinh Anh/Boss, kèm animation) — v1.4** | Trễ tiến độ, chất lượng không đều, chi phí vẽ tay cao | Dùng **rig xương 2D dùng chung** (`com.unity.2d.animation` đã cài), trang phục là layer gắn vào rig; đổi bậc tiến hóa = thêm giáp/phụ kiện/hào quang thay vì vẽ lại toàn bộ; 1 atlas/hệ; ưu tiên M1–M3 trước (22.7, 21.14) |
+| **R16** | **Nhân vật mặc quần áo có thể khó đọc hệ / khó phân biệt phe ở màn nhỏ (mobile) — v1.4** | Người chơi nhầm hệ, chọn sai tướng | Quy tắc H6 "đọc trong 1 giây" (22.3): màu hệ + biểu tượng ▲✿●◆■ + đạo cụ; mèo nét mực gọn – chuột xám khom rách; test đọc ở cỡ 0,75× (22.8) |
+| **R17** | **Đảo hướng sân (tường TRÁI, chuột vào từ PHẢI) + giảm 6 ụ → 4 slot dễ gây nhầm với bản v1.2–v1.6 khi triển khai — v1.7** | Đội code/art vẽ sai hướng, đặt tướng sai vị trí | Đánh dấu v1.7 ở đầu tài liệu, mục 4.1–4.2, wireframe 14.3–14.4, TC-45/TC-46; đưa `wallSide = LEFT`, `spawnSide = RIGHT`, `slots = [8.75, 6.25, 3.75, 1.25]` thành **hằng số cấu hình**; rà lại toàn bộ text UI nhắc "bên trái/bên phải" |
+| **R18** | **Thổ Miêu chỉ có tầm 1/3 bản đồ (≈2,3 ô) và Mộc Miêu 3,5 ô — có thể bị cảm giác "vô dụng" khi chuột chưa vào tầm, trong khi 3 tướng còn lại bắn toàn bản đồ (v1.8)** | Người chơi bỏ Thổ/Mộc, đội hình lệch về tầm xa | Bù bằng vai trò khác: Thổ có AoE 1 ô, Thành Lũy/Thạch Giáp, `Địa Trấn` (bán kính 3 ô quanh slot, **không phụ thuộc tầm**); Mộc có hồi tường 8% + `Trói`; `gen_tam_xa` cộng tầm thật cho Mộc/Thổ; theo dõi telemetry tỉ lệ chọn Thổ/Mộc; nếu cần nới Thổ lên 2,5–2,8 ô (Q22) |
 
 ### 19.2. Câu hỏi mở cần chốt trước khi triển khai
 
@@ -2075,6 +2180,11 @@ function checkEvolution(card, cat):
 | **Q15** | **5–6 phút có tính cả thời gian đọc Bảng Tình Báo không?** | **Có** (25–35 giây) theo mục 3.4; người chơi có thể bấm "Đội hình gợi ý" để nhanh hơn |
 | **Q16** | **Thẻ Triệu Hồi cho người chơi chọn tướng hay triệu hồi ngẫu nhiên?** | **Cho chọn** (hiện tất cả tướng chưa có mặt, 30 giây, hết giờ ngẫu nhiên) — giữ được chiến lược "chọn hệ khắc chế"; phương án ngẫu nhiên đơn giản hơn nhưng giảm chiều sâu |
 | **Q17** | **Có nên cho phép chọn 0 tướng khởi đầu (vào trận tay trắng)?** | Không — tối thiểu **1** tướng (mục 9.3); 0 tướng sẽ không thể thủ turn 1 |
+| **Q18** | **Trang phục nhân vật có đổi theo thành phố/màn không? (v1.4)** | **Tướng mèo: KHÔNG** — giữ trang phục cố định theo hệ (22.4) để đọc hệ tức thì. **Chuột: CÓ** — trang phục địa phương theo màn (21.13, 7.8). Địa phương hóa còn nằm ở hậu cảnh màu nước, đạo cụ và ốp tường |
+| **Q19** | **Tiến hóa có cho phép hình thái dạng thú (bốn chân) không? (v1.4)** | **Không** — cả 3 hình thái đều nhân hóa, **mặt + đuôi luôn lộ**; tiến hóa chỉ thêm giáp, phụ kiện, hào quang, vũ khí (quy tắc H3–H5, mục 22.3) |
+| **Q20** | **Vì sao chọn 5 giống mèo này? Có được đổi giống khác không? (v1.6)** | Tiêu chí: (1) **phổ biến trong nhóm mèo cảnh được nuôi tại Việt Nam**, (2) **dễ nhận diện** qua tai – mõm – lông – đuôi, (3) **khớp màu/dáng của hệ** (bảng 6.1). Khi sản xuất có thể đổi giống tương đương (vd. Anh lông dài thay Ba Tư, Scotland tai cụp thay Anh lông ngắn) **miễn giữ quy tắc H9** (đặc trưng giống đọc được, giữ nguyên qua tiến hóa, không ảnh hưởng chỉ số) |
+| **Q21** | **Có giữ 6 "ụ trú" cũ không? Vì sao chỉ 4 slot? (v1.7)** | **Không giữ 6 ụ** — thay bằng **4 slot xếp 1 hàng dọc trên tường thành bên trái** (① y 8,75 · ② y 6,25 · ③ y 3,75 · ④ y 1,25), **đúng bằng số tướng tối đa (4)**; người chơi **chọn 1 trong 4 slot** cho mỗi tướng. Hệ quả thiết kế: không còn slot dư → mỗi lần xếp tướng là một quyết định; muốn nới 5–6 slot ở bản mở rộng chỉ cần đổi hằng số `slots` và thêm tướng tối đa tương ứng |
+| **Q22** | **Có nên nới tầm Thổ Miêu / Mộc Miêu không? (v1.8)** | Giữ đúng yêu cầu: **Thổ ≈2,3 ô (1/3 bản đồ)** · **Mộc 3,5 ô (từ giữa bản đồ)** · Hỏa/Thủy/Kim **7 ô (toàn bản đồ)** — chỉnh bằng hằng số `range` trong schema (2.3 · 3.5 · 7). Nếu playtest thấy Thổ quá yếu → nâng lên 2,5–2,8 ô hoặc cho `Đá nổ`/`Địa Trấn` mạnh hơn thay vì tăng tầm |
 
 ---
 
@@ -2086,6 +2196,11 @@ function checkEvolution(card, cat):
 | **v1.1** | 22/12/2026 | **Bổ sung theo yêu cầu mới:** (1) 5 tướng **đứng trên tường thành** (6 ụ trú, 2 ụ/làn, tầm bắn tính từ chân tường) với **5 hình thức tấn công riêng** — Hỏa: cung tên lửa; Mộc: dây leo trói chân; Thủy: tia nước; Thổ: ném đá nổ; Kim: rối kim loại đi thẳng gây choáng; (2) **tiến hóa 2 bậc**: buff riêng thứ **4** → bậc 1, thứ **9** → bậc 2, đổi ngoại hình + chọn 1 trong 3 **buff đặc biệt** (30 buff mới), buff riêng mở rộng lên 6 buff/14 tầng, ngân sách rương 8–14/màn; (3) **10 màn chơi theo 9 thành phố lớn Việt Nam** (Màn 1 hướng dẫn tại Hà Nội – Hồ Gươm; M2 Hải Phòng, M3 Huế, M4 Đà Nẵng, M5 Nha Trang, M6 Đà Lạt, M7 Vũng Tàu, M8 TP. Hồ Chí Minh, M9 Cần Thơ; M10 Hà Nội – Hoàng thành), mỗi màn có luật sân, Tinh Anh/Boss, kẻ địch mới và bộ văn hóa riêng; test case lên 36 |
 | **v1.2** | 22/12/2026 | **Bổ sung theo yêu cầu mới:** (1) **thời lượng mỗi màn rút gọn còn 5–6 phút** (mục 3.4): sân sâu 7 ô, mỗi turn 1 đợt, Chuẩn Bị ≤ 3 giây tự động, Kết Toán tự chuyển turn, mục tiêu thời lượng từng nhóm turn và bảng DPS/thời gian cập nhật (13.4); (2) **bỏ làn cố định** — sân mở 7×10 ô, chuột xuất hiện theo 3 **vùng** (Bắc/Giữa/Nam) rồi **đi thẳng** tới điểm ngẫu nhiên trên tường (mục 4.1, 8.3); (3) **tướng tự bắn theo mục tiêu gần nhất** trong **tầm bắn hình tròn** (bán kính: Hỏa 7 · Thủy 6 · Thổ 5 · Mộc 4 ô) — **riêng rối của Kim Miêu chỉ đi thẳng** vuông góc với tường (mục 4.2, 6.2); cập nhật buff, ví dụ sát thương, wireframe, schema, test case (lên 40) |
 | **v1.3** | 22/12/2026 | **Bổ sung theo yêu cầu mới:** (1) **chọn 1, 2 hoặc 3 tướng khởi đầu** — không bắt buộc đủ 3 (mục 9.3, 10.2), có bảng đánh đổi 1/2/3 tướng; (2) **hủy bỏ hoàn toàn Rương Chiêu Mộ** (bỏ modal cố định cuối turn 8, bỏ `MODAL_RECRUIT`); (3) **Thẻ Triệu Hồi Tướng** xuất hiện trong **Rương Gỗ** (đội < 3: 100% · đội = 3: 50% · đội = 4: 0%) → mở modal chọn 1 trong các tướng chưa có mặt (30 giây, hết giờ ngẫu nhiên), tổng tướng vẫn ≤ 4, không cộng điểm tiến hóa; cập nhật mục 10 (viết lại), 11, 14, 17 (state machine, pseudocode, schema JSON `card_summon`), 18 (TC-15/16/21 + TC-41→44), 19 (R13–R14, Q2/Q4/Q16–Q17), 21 (Màn 1: dạy triệu hồi ở rương turn 4) |
+| **v1.4** | 23/12/2026 | **Bổ sung theo yêu cầu mới (mỹ thuật – tạo hình nhân hóa):** (1) **định hướng mỹ thuật hoạt hình 2D lai Don't Starve Together × hoạt hình Ghibli** (mục 22.1–22.2, 22.8): nét mực vẽ tay gai góc + bảng màu trầm + gạch bóng chéo cho nhân vật, trên hậu cảnh màu nước ấm kiểu Ghibli; tỉ lệ pha trộn 70/30 (nhân vật) – 20/80 (bối cảnh), bảng màu hệ, nét mực 2–3 px, hiệu ứng cùng ngôn ngữ nét mực; (2) **tạo hình nhân hóa** (mục 22.3–22.5): mèo & chuột **đứng thẳng, mặc quần áo như con người, để lộ mặt và đuôi** (quy tắc H1–H7); trang phục 5 tướng mèo × 3 bậc tiến hóa (22.4; cập nhật 6.2–6.6 thêm dòng "Ngoại hình", 6.8 bảng hình thái); **bảng trang phục chuột nhân hóa** (mục mới 7.8) + ngoại hình Tinh Anh (7.4) & Boss (7.5) + cột "trang phục chuột địa phương" cho 10 màn (21.13); (3) **thông số sản xuất** (22.7: khung sprite, atlas, animation 12 fps, rig 2D), schema `looks` (17.6), 14.7 (phong cách hiệu ứng + tạo hình), 19 (R15–R16, Q18–Q19), phụ lục A.5; cập nhật bảng đầu tài liệu, mục 1, P8 (2.1), 20, README |
+| **v1.5** | 23/12/2026 | **Bổ sung theo yêu cầu mới (giới tính tướng):** **Thủy Miêu** và **Mộc Miêu** là **giới tính nữ**; **Kim Miêu, Hỏa Miêu, Thổ Miêu** là **giới tính nam** (2 nữ – 3 nam). Cập nhật: bảng đầu tài liệu (v1.5), mục 1 (bullet giới tính), 6.1 (ghi chú "Giới tính đội hình"), 6.2–6.6 (thêm dòng **"Giới tính"** kèm gợi ý dáng/trang phục & xưng hô "chú/cô"), 6.8 (ghi chú giới tính giữ nguyên qua 3 hình thái — tên gọi đã khớp giới tính), 14.7 (dòng "Giới tính & xưng hô"), 22.3 (quy tắc **H8 — Giới tính rõ ràng**), 22.4 (bảng trang phục ghi rõ (nam)/(nữ) + lưu ý triển khai giới tính), Phụ lục A.6, 20, README; **không đổi chỉ số/cơ chế** |
+| **v1.6** | 23/12/2026 | **Bổ sung theo yêu cầu mới (5 giống mèo phổ biến):** gán **mỗi tướng = 1 giống mèo cảnh phổ biến tại Việt Nam** — **Kim Miêu = Anh lông ngắn** (British Shorthair) · **Mộc Miêu = mèo ta/mướp Việt Nam** · **Thủy Miêu = Ba Tư** (Persian) · **Hỏa Miêu = Mỹ lông ngắn** (American Shorthair) · **Thổ Miêu = Munchkin** (chân ngắn). Cập nhật: bảng đầu tài liệu (v1.6), 1 (bullet giống mèo), 6.1 (bảng "Giống mèo của 5 tướng" + nguyên tắc), 6.2–6.6 (thêm dòng **"Giống mèo"** + cập nhật dòng "Ngoại hình"), 6.8 (bảng hình thái ghi rõ giống ở hình thái gốc), 17.6 (schema `breed`), 19.2 (Q20), 22.3 (quy tắc **H9 — Đặc trưng giống mèo**), 22.4 (bảng trang phục ghi rõ giống + lưu ý triển khai giống), Phụ lục A.7, 20, README; **không đổi chỉ số/cơ chế** |
+| **v1.7** | 23/12/2026 | **Bổ sung theo yêu cầu mới (bố cục sân & 4 slot tướng):** (1) **đảo hướng chiến trường** — **tường thành ở bên TRÁI** (x = 0), **mép xuất quân ở bên PHẢI** (x = 7), chuột & Tinh Anh/Boss **di chuyển từ phải sang trái** (Tinh Anh/Boss từ giữa cạnh phải y = 5 → giữa tường); (2) **4 slot tướng xếp 1 hàng dọc trên tường bên trái**, cách đều 2,5 ô: ① y 8,75 · ② y 6,25 · ③ y 3,75 · ④ y 1,25 *(thay cho 6 "ụ trú" v1.2)*; **người chơi chọn 1 trong 4 slot cho mỗi tướng** (kéo–thả miễn phí, hoán đổi khi thả vào slot có tướng; mặc định khi triệu hồi: ② → ③ → ① → ④); (3) cập nhật toàn bộ tham chiếu: bảng đầu (v1.7), mục lục 4, 1, 3.2, **4.1–4.2 (viết lại sơ đồ + bảng)**, 6.1–6.6 (rối đi sang phải, gợi ý slot), 7.4–7.5, 8.1 & 8.3, 9.5, 10.3, 10.x FAQ, **14.3–14.4 (vẽ lại wireframe: tường trái – 4 slot – chuột từ phải)**, 14.7, 17.2/17.3/17.5/17.6 (`defaultSlot`, `defaultSlotOrder [2,3,1,4]`), **18 (TC-19/26/27/28/39 + TC-45 chọn slot + TC-46 hướng sân)**, 19 (R17, Q21), 21.1/21.2/21.5, 22.6 (bố cục khung hình), Phụ lục A/A.2/A.8, 20, README; **không đổi chỉ số/cơ chế** |
+| **v1.8** | 23/12/2026 | **Bổ sung theo yêu cầu mới (tầm bắn theo chiều sâu sân):** thay **"tầm bắn hình tròn quanh slot"** (v1.2) bằng **dải tầm bắn theo chiều sâu** (`x_chuột ≤ tầm`, không phụ thuộc y) với **3 nấc**: (1) **Hỏa Miêu, Thủy Miêu, Kim Miêu = 7 ô — TOÀN BẢN ĐỒ** (Kim: tia rối dài 7 ô, 2,8 giây); (2) **Mộc Miêu = 3,5 ô — TỪ GIỮA BẢN ĐỒ**; (3) **Thổ Miêu = ≈2,3 ô — 1/3 BẢN ĐỒ (ngắn nhất)**. Cập nhật: bảng đầu (v1.8), mục lục 4, mục 1, **4.1–4.2 (bảng tầm + lý do đổi + trần tầm 7 ô)**, **6.1 (bảng tổng quan: cột tầm)**, 6.2–6.6 (dòng ATK/Nhịp/Tầm + mô tả tia/rối/Băng Hà), 6.7 (so sánh tầm), **12.3 (`thuy_tam_xa` → `thuy_tia_nhanh`)**, 12.6 (`gen_tam_xa` quy đổi phần vượt trần thành +4% sát thương), 12.10 (`evo_thuy_1c` bỏ phần +tầm), 12.12 (build Thủy), 14.3 (ghi chú hiển thị dải tầm bắn), 17.3 & 17.6 (`range`, `rangeType: "depthBand"`, `lineLength 7.0`, `lifetime 2.8`), **18 (TC-23/27/28 + TC-47)**, 19 (R18, Q22), **21.3a/21.8/21.9 (luật sân Sương Mù & Đèn Hải Đăng quy đổi theo 3 nấc)**, Phụ lục A/A.3/A.9, 20, README; **không đổi ATK/nhịp đánh/hệ số Ngũ Hành** |
 
 ---
 
@@ -2097,7 +2212,7 @@ function checkEvolution(card, cat):
 - **Hành trình Bắc → Nam → về lại Thủ đô:**
   `Hà Nội (M1) → Hải Phòng (M2) → Huế (M3) → Đà Nẵng (M4) → Nha Trang (M5) → Đà Lạt (M6) → Vũng Tàu (M7) → TP. Hồ Chí Minh (M8) → Cần Thơ (M9) → Hà Nội (M10)`
 - **Khung chung mọi màn** (không đổi): 20 turn · Tinh Anh ở turn 9 · Boss ở turn 15 · tối đa 4 tướng (1–3 khởi đầu + triệu hồi qua **Thẻ Triệu Hồi** trong Rương Gỗ — v1.3, **không còn Rương Chiêu Mộ**) · 1 rương/… theo ngân sách (11.2).
-- **v1.2 — mọi màn dùng sân mở (mục 4.1):** chuột xuất hiện theo 3 vùng (Bắc/Giữa/Nam) rồi đi thẳng tới điểm ngẫu nhiên trên tường; tướng tự bắn **mục tiêu gần nhất** trong tầm hình tròn; **mỗi màn 5–6 phút** (mục 3.4). Tinh Anh/Boss vào từ **giữa cạnh trái** và đi thẳng tới **giữa tường** — người chơi nên đặt tướng chủ lực ở ụ ③/④.
+- **v1.2 — mọi màn dùng sân mở (mục 4.1):** chuột xuất hiện theo 3 vùng (Bắc/Giữa/Nam) rồi đi thẳng tới điểm ngẫu nhiên trên tường; tướng tự bắn **mục tiêu gần nhất** trong tầm hình tròn; **mỗi màn 5–6 phút** (mục 3.4). **v1.7 — đảo hướng & 4 slot:** tường thành ở **bên trái** với **4 slot ①–④** (người chơi chọn 1 trong 4 slot cho mỗi tướng); chuột và Tinh Anh/Boss vào từ **bên phải** (Tinh Anh/Boss: giữa cạnh phải y = 5 → giữa tường) — người chơi nên đặt tướng chủ lực ở **slot ② hoặc ③**. **v1.8 — tầm bắn theo chiều sâu sân:** **Hỏa/Thủy/Kim = 7 ô (toàn bản đồ)** · **Mộc = 3,5 ô (từ giữa bản đồ)** · **Thổ ≈2,3 ô (1/3 bản đồ)** — không phụ thuộc hàng (y).
 - **Mỗi màn có 1 "hồ sơ thành phố"** gồm: **văn hóa** (hình ảnh, màu sắc, âm thanh, tên gọi bản địa), **1 luật sân** riêng, **đường đi của hệ** theo khúc, **Tinh Anh/Boss riêng**, **1 kẻ địch mới** (từ M2) và **đội hình gợi ý** (hệ nên bỏ).
 - **Luật sân** hiển thị trên Bảng Tình Báo (mục 9.2) và là yếu tố người chơi phải tính **trước khi chọn 3 tướng khởi đầu**.
 - **Scale tuyến tính cho lộ trình 10 màn** (thay cho công thức 13.6 khi chơi liên tục): hệ số HP `1.00 → 1.05 → 1.10 → 1.15 → 1.20 → 1.25 → 1.30 → 1.35 → 1.40 → 1.50`; WDM `1.00 → 1.00 → 1.05 → 1.05 → 1.10 → 1.10 → 1.15 → 1.15 → 1.20 → 1.25`; HP tường giữ 1000. Các con số trong mục 21 là **số cuối cùng** của màn.
@@ -2125,7 +2240,7 @@ function checkEvolution(card, cat):
 | 1 | Stage Intro | Mục tiêu: giữ tường 20 turn, Tinh Anh turn 9, Boss turn 15 | Thẻ giới thiệu + mũi tên chỉ vào mốc |
 | 2 | Bảng Tình Báo | Đọc 20 turn, nhận diện hệ và **vùng xuất quân (Bắc/Giữa/Nam)** | Highlight từng ô; bắt buộc mở thẻ ④ một lần |
 | 3 | Chọn tướng | Bảng khắc chế 5×5 và "Điểm khắc chế" | Thẻ tướng có nhãn ✓; nút "Đội hình gợi ý" tô sáng 3 tướng |
-| 4 | Chuẩn Bị turn 1 | Xếp tướng lên ụ thành, vùng bắn, bấm **Bắt Đầu Turn** | Kéo–thả mẫu; 1 tướng được đặt sẵn làm ví dụ |
+| 4 | Chuẩn Bị turn 1 | **Chọn 1 trong 4 slot** trên tường thành để đặt tướng, xem vùng bắn, bấm **Bắt Đầu Turn** | Kéo–thả mẫu vào slot (v1.7); 1 tướng được đặt sẵn làm ví dụ; chuột minh họa đi từ **bên phải** sang |
 | 5 | Chiến Đấu turn 2 | Kích hoạt chiêu chủ động (phím 1–4) | Nhắc bấm phím 2 khi chiêu nạp sẵn |
 | 6 | Kết Toán turn 4 | **Rương đầu tiên được đảm bảo rơi ở turn 4** và (nếu đội < 4) **đảm bảo có 1 Thẻ Triệu Hồi** → dạy luật chọn 1/3, đồng hồ 30 giây và triệu hồi tướng | Làm chậm đồng hồ 45 giây ở lần đầu (tutorial); sau đó về 30 giây; modal chọn tướng được minh họa |
 | 7 | Turn 10–12 | **Tiến hóa bậc 1** | "Thẻ Chủ Lực" dồn vào tướng đầu tiên để chắc chắn chạm mốc 4 trước turn 12; phim tiến hóa + modal buff đặc biệt |
@@ -2144,8 +2259,8 @@ function checkEvolution(card, cat):
 | 3 | Huế | Cố Đô Trầm Mặc | **Nhã Nhạc Cung Đình**: turn 5/10/15/20, toàn đội +20% tốc đánh | Mộc Tướng Cấm Vệ (Mộc) | Chuột Vương Thành Quách (Thổ) | Thủy |
 | 4 | Đà Nẵng | Ngũ Hành Sơn Hội Tụ | **Rồng Lửa Cầu Rồng**: turn 5/10/15/20, phun lửa 1 dải ngang | Thổ Tướng Ngũ Hành Sơn (Thổ) | Chuột Vương Hỏa Long (Hỏa) | Kim |
 | 5 | Nha Trang | Xứ Trầm Hương Biển Gọi | **Yến Sào**: cuối turn 5/10/15/20, hồi 30 HP tường | Hỏa Tướng Tháp Chàm (Hỏa) | Chuột Vương Biển Ngọc (Thủy) | Kim |
-| 6 | Đà Lạt | Thành Phố Ngàn Hoa Trong Sương | **Sương Mù Ngàn Hoa**: tầm −1 ô; chuột −10% tốc | Thủy Tướng Sương Mù (Thủy) | Chuột Vương Ngàn Hoa (Mộc) | Thủy |
-| 7 | Vũng Tàu | Hải Đăng & Nắng Biển | **Đèn Hải Đăng**: đầu turn 5/10/15/20, toàn đội +1 ô tầm | Kim Tướng Hải Đăng (Kim) | Chuột Vương Nắng Cháy (Hỏa) | Mộc |
+| 6 | Đà Lạt | Thành Phố Ngàn Hoa Trong Sương | **Sương Mù Ngàn Hoa**: tầm −1 ô (Hỏa/Thủy/Kim 7→6 · Mộc 3,5→2,5 · Thổ 2,3→1,3); chuột −10% tốc | Thủy Tướng Sương Mù (Thủy) | Chuột Vương Ngàn Hoa (Mộc) | Thủy |
+| 7 | Vũng Tàu | Hải Đăng & Nắng Biển | **Đèn Hải Đăng**: đầu turn 5/10/15/20, toàn đội +1 ô tầm (tối đa 7 ô; tướng đã toàn bản đồ +8% sát thương thay thế) | Kim Tướng Hải Đăng (Kim) | Chuột Vương Nắng Cháy (Hỏa) | Mộc |
 | 8 | TP. Hồ Chí Minh | Sài Gòn Hoa Lệ | **Thành Phố Không Ngủ**: +3% rớt Gỗ, +1 rương Gỗ; HP chuột thường +10% | Thủy Tướng Bến Bạch Đằng (Thủy) | Chuột Vương Đô Thị (Kim) | Kim |
 | 9 | Cần Thơ | Tây Đô Sông Nước | **Nước Lớn Miền Tây**: mỗi turn 1 dải ngập (chuột −25% tốc, trừ Thủy) | Thủy Tướng Chợ Nổi (Thủy) | Chuột Vương Lúa Vàng (Mộc) | Thủy |
 | 10 | Hà Nội | Hoàng Thành Thăng Long — Hội Quân 9 Thành Phố | **Ngũ Hành Luân Chuyển** + **Cột Cờ Thiêng** (turn 10 & 15: nạp lại chiêu chủ động) | Thủy Tinh Tướng Quân (Thủy) | Chuột Vương Ngũ Hành (luân chuyển 5 hệ) | Không cố định |
@@ -2194,7 +2309,7 @@ function checkEvolution(card, cat):
 | **Kẻ địch mới** | **Chuột Cấm Vệ** (Mộc; HP 130; WDM 7; tốc 0.9; `Trống Cung Đình`: mỗi 8s làm 1 tướng ngẫu nhiên −25% tốc đánh trong 3s; từ T5) |
 | **Rương** | 7 Gỗ + 1 Bạc (T9) + 1 Vàng (T15) = **9** |
 | **Đội hình gợi ý** | **Mộc · Kim · Thổ · Hỏa** — **bỏ Thủy** (không có chuột Hỏa đáng kể: chỉ Hỏa×2 ở T20) |
-| **Ghi chú thiết kế** | Màn đầu tiên **bắt buộc dùng Kim Miêu** (khắc Tinh Anh Mộc) → tướng "dễ bỏ" ở Màn 1 trở thành chìa khóa. Chuột Cấm Vệ dạy người chơi chọn ụ/tầm bắn để canh mục tiêu hỗ trợ |
+| **Ghi chú thiết kế** | Màn đầu tiên **bắt buộc dùng Kim Miêu** (khắc Tinh Anh Mộc) → tướng "dễ bỏ" ở Màn 1 trở thành chìa khóa. Chuột Cấm Vệ dạy người chơi chọn slot/tầm bắn để canh mục tiêu hỗ trợ |
 | **Chiến thuật** | `Địa Trấn` đẩy lùi cụm chuột Thủy khi tới cổng; `Đội Rối` của Kim Miêu khóa Chuột Cấm Vệ/Tinh Anh Mộc; Mộc Miêu hồi tường và `Trói` giữ chân |
 
 ### 21.6. Màn 4 — ĐÀ NẴNG: "Ngũ Hành Sơn Hội Tụ" ★★★
@@ -2234,7 +2349,7 @@ function checkEvolution(card, cat):
 | Hạng mục | Nội dung |
 |---|---|
 | **Văn hóa Đà Lạt** | "Thành phố ngàn hoa trong sương": hồ Xuân Hương; ga Đà Lạt – xe lửa cổ; nhà thờ Con Gà; chợ đêm; vườn dâu; đồi chè Cầu Đất; rừng thông; kiến trúc Pháp; gam màu **trắng sương – hồng hoa – xanh thông**; nhạc nền: tiếng thông reo, nhạc nhẹ |
-| **Luật sân** | **Sương Mù Ngàn Hoa** — sương mờ: **tầm bắn của tất cả tướng −1 ô** (tối thiểu 1), đổi lại chuột bị **−10% tốc độ** (đường trơn). Hiển thị hệ số trên HUD |
+| **Luật sân** | **Sương Mù Ngàn Hoa** — sương mờ: **tầm bắn của tất cả tướng −1 ô** (tối thiểu 1): Hỏa/Thủy/Kim 7→6 · Mộc 3,5→2,5 · Thổ 2,3→1,3; đổi lại chuột bị **−10% tốc độ** (đường trơn). Hiển thị hệ số trên HUD |
 | **Đường đi của hệ** | T1–3 Mộc (6/8/8) · T4–8 Thủy (9/10/11/12/13) · **T9 Tinh Anh Thủy** (+Thủy×6, Mộc×4) · T10–14 Mộc + Thổ (9/10/11/12/13) · **T12 Tinh Anh Mộc** (+Mộc×4) · **T15 Boss Mộc** (+Mộc×6, Thủy×4, 6 Mộc triệu hồi) · T16–19 Thổ (9/10/11/12) · T20 hỗn hợp: Mộc×6, Thủy×4, Thổ×4, Kim×4 (nhẹ) |
 | **Tinh Anh T9** | **Thủy Tướng Sương Mù** (Thủy — khắc chế bởi Thổ), HP 1875: `Xác Sống` (Thổ), `Sương Giá` (mỗi 10s: làm chậm 1 tướng 30%/3s + 14 sát thương tường), `Tái Sinh` |
 | **Tinh Anh T12** | **Mộc Tướng Đồi Thông** (Mộc — khắc chế bởi Kim), HP 1500: `Xác Sống` (Kim), `Vỏ Thông` (miễn `Thiêu Đốt`), `Rễ Thông` (mỗi 10s hồi 4% HP cho chuột quanh 3 ô) |
@@ -2242,15 +2357,15 @@ function checkEvolution(card, cat):
 | **Kẻ địch mới** | **Chuột Thông** (Mộc; HP 260; WDM 14; tốc 0.7; `Vỏ Thông`: giảm 15% sát thương Hỏa, miễn `Thiêu Đốt`; từ T5) |
 | **Rương** | 8 Gỗ + 2 Bạc (T9, T12) + 1 Vàng (T15) = **11** |
 | **Đội hình gợi ý** | **Kim · Thổ · Mộc · Hỏa** — **bỏ Thủy** (không có chuột Hỏa; Hỏa Miêu chỉ dùng cho Kim×4 ở T20) |
-| **Ghi chú thiết kế** | Luật sân "Sương Mù" làm tướng tầm xa mất lợi thế → khuyến khích buff `gen_tam_xa`/`thuy_tam_xa`; Chuột Thông kháng Hỏa dạy "không phải lúc nào Hỏa cũng là vua" |
-| **Chiến thuật** | Kim Miêu khắc chuột Mộc/Chuột Thông; Thổ Miêu canh vùng xuất quân Thủy; nhớ tầm −1 ô → Hỏa Miêu còn 6 ô, Mộc Miêu còn 3 ô |
+| **Ghi chú thiết kế** | Luật sân "Sương Mù" làm tướng tầm xa mất lợi thế → khuyến khích buff `gen_tam_xa` (kéo 3 tướng toàn bản đồ trở lại 7 ô, hoặc cộng tầm thật cho Mộc/Thổ); Chuột Thông kháng Hỏa dạy "không phải lúc nào Hỏa cũng là vua" |
+| **Chiến thuật** | Kim Miêu khắc chuột Mộc/Chuột Thông; Thổ Miêu canh vùng xuất quân Thủy; nhớ tầm −1 ô → Hỏa/Thủy/Kim còn **6 ô** · Mộc **2,5 ô** · Thổ **1,3 ô** |
 
 ### 21.9. Màn 7 — VŨNG TÀU: "Hải Đăng & Nắng Biển" ★★★★
 
 | Hạng mục | Nội dung |
 |---|---|
 | **Văn hóa Vũng Tàu** | "Thành phố biển": tượng Chúa Kitô Vua trên núi Nhỏ; hải đăng Vũng Tàu; Bạch Dinh; bãi Sau – bãi Trước; bánh khọt, nước mắm; hoa sứ; suối nước nóng Bình Châu; gam màu **xanh biển – trắng hải đăng – vàng nắng**; nhạc nền: tiếng hải âu, nhạc biển |
-| **Luật sân** | **Đèn Hải Đăng** — đầu các turn **5, 10, 15, 20**, đèn quét sáng: toàn đội **+1 ô tầm bắn** trong turn đó |
+| **Luật sân** | **Đèn Hải Đăng** — đầu các turn **5, 10, 15, 20**, đèn quét sáng: toàn đội **+1 ô tầm bắn** (tối đa 7 ô) trong turn đó; tướng đã ở tầm tối đa (Hỏa/Thủy/Kim) nhận **+8% sát thương** thay thế |
 | **Đường đi của hệ** | T1–3 Hỏa (6/8/8) · T4–8 Thủy (9/10/11/12/13) · **T9 Tinh Anh Kim** (+Kim×6, Hỏa×4) · T10–14 Hỏa + Thổ (9/10/11/12/13) · **T12 Tinh Anh Hỏa** (+Hỏa×4) · **T15 Boss Hỏa** (+Hỏa×6, Kim×4, 6 Hỏa triệu hồi) · T16–19 Thổ (9/10/11/12) · T20 hỗn hợp: Hỏa×6, Thổ×6, Thủy×4, Mộc×2 |
 | **Tinh Anh T9** | **Kim Tướng Hải Đăng** (Kim — khắc chế bởi Hỏa), HP 1950: `Giáp Kim` (−25% trừ Hỏa), `Xác Sống` (Hỏa), `Tia Sáng` (mỗi 10s choáng 1 tướng 1.2s) |
 | **Tinh Anh T12** | **Hỏa Tướng Mặt Trời** (Hỏa — khắc chế bởi Thủy), HP 1560: `Xác Sống` (Thủy), `Nắng Gắt` (chuột quanh 3 ô +20% tốc), `Hỏa Vũ` (mỗi 8s: 12 sát thương tường + Thiêu Đốt 3/giây trong 3s) |
@@ -2312,18 +2427,20 @@ function checkEvolution(card, cat):
 
 ### 21.13. Bộ nhận diện văn hóa (art – audio) cho 10 màn
 
-| Màn | Bảng màu chủ đạo | Âm thanh / nhạc cụ | Chi tiết trang trí trên tường thành |
-|---|---|---|---|
-| M1 Hà Nội | đỏ gạch – vàng son – xanh hồ | đàn bầu, chuông đền | Tháp Rùa, cầu Thê Húc |
-| M2 Hải Phòng | đỏ phượng – xanh biển – xám thép | còi tàu, hò biển | hoa phượng, mỏ neo, container |
-| M3 Huế | tím – vàng son – xanh sông Hương | nhã nhạc, chuông chùa | Ngọ Môn, nón lá, hoa sen |
-| M4 Đà Nẵng | vàng cầu Rồng – xanh biển – trắng đá | sóng biển, pháo hoa | đầu rồng, Cầu Vàng, 5 núi Ngũ Hành |
-| M5 Nha Trang | xanh ngọc – đỏ gạch Chăm – vàng nắng | trống Bà, sóng biển | tháp Chăm, tổ yến, san hô |
-| M6 Đà Lạt | trắng sương – hồng hoa – xanh thông | tiếng thông reo, nhạc nhẹ | rừng thông, hoa, đầu máy xe lửa cổ |
-| M7 Vũng Tàu | xanh biển – trắng hải đăng – vàng nắng | hải âu, nhạc biển | hải đăng, hoa sứ |
-| M8 TP.HCM | neon vàng – đỏ – xanh đô thị | cải lương – bolero phối hiện đại | đồng hồ Bến Thành, đèn neon, bánh mì |
-| M9 Cần Thơ | xanh lúa – vàng trái cây – nâu ghe | đờn ca tài tử, tiếng ghe | ghe chợ nổi, lúa, cầu Cần Thơ |
-| M10 Hà Nội | đỏ gạch – vàng son – xanh Hồ Gươm | hào hùng, phối 9 vùng miền | Cột cờ, rồng thời Lý, 9 biểu tượng thành phố |
+| Màn | Bảng màu chủ đạo | Âm thanh / nhạc cụ | Chi tiết trang trí trên tường thành | Trang phục chuột địa phương (nhân hóa, v1.4) |
+|---|---|---|---|---|
+| M1 Hà Nội | đỏ gạch – vàng son – xanh hồ | đàn bầu, chuông đền | Tháp Rùa, cầu Thê Húc | áo the rách, khăn quàng phố cổ, guốc mộc gãy |
+| M2 Hải Phòng | đỏ phượng – xanh biển – xám thép | còi tàu, hò biển | hoa phượng, mỏ neo, container | áo thủy thủ sọc rách, mũ sắt hở mặt kiểu công nhân cảng |
+| M3 Huế | tím – vàng son – xanh sông Hương | nhã nhạc, chuông chùa | Ngọ Môn, nón lá, hoa sen | áo dài ngũ thân rách, khăn đóng lệch, dép lốp |
+| M4 Đà Nẵng | vàng cầu Rồng – xanh biển – trắng đá | sóng biển, pháo hoa | đầu rồng, Cầu Vàng, 5 núi Ngũ Hành | áo vải thô miền biển rách vai, mũ vải cùn, dải vải đỏ – vàng |
+| M5 Nha Trang | xanh ngọc – đỏ gạch Chăm – vàng nắng | trống Bà, sóng biển | tháp Chăm, tổ yến, san hô | áo bà ba mỏng rách, khăn rằn, vỏ sò/san hô cài tai |
+| M6 Đà Lạt | trắng sương – hồng hoa – xanh thông | tiếng thông reo, nhạc nhẹ | rừng thông, hoa, đầu máy xe lửa cổ | áo len rách, mũ len lệch hở tai, áo choàng dạ |
+| M7 Vũng Tàu | xanh biển – trắng hải đăng – vàng nắng | hải âu, nhạc biển | hải đăng, hoa sứ | áo ngư phủ rách, nón lá mòn, chân đất |
+| M8 TP.HCM | neon vàng – đỏ – xanh đô thị | cải lương – bolero phối hiện đại | đồng hồ Bến Thành, đèn neon, bánh mì | áo khoác bomber rách, mũ bảo hiểm hở mặt, quần jeans xé gối |
+| M9 Cần Thơ | xanh lúa – vàng trái cây – nâu ghe | đờn ca tài tử, tiếng ghe | ghe chợ nổi, lúa, cầu Cần Thơ | áo bà ba rách, khăn rằn buộc đầu, áo tơi lá |
+| M10 Hà Nội | đỏ gạch – vàng son – xanh Hồ Gươm | hào hùng, phối 9 vùng miền | Cột cờ, rồng thời Lý, 9 biểu tượng thành phố | áo lính cấm quân rách, giáp đồng vá víu, khăn đỏ hoàng thành |
+
+> **v1.4:** cột cuối là **địa phương hóa trang phục chuột** theo màn (mục 22.6). Trang phục **tướng mèo giữ cố định theo hệ** (22.4) để nhận diện tức thì; bối cảnh & đạo cụ mỗi màn vẽ màu nước Ghibli theo bảng màu ở trên.
 
 ### 21.14. Ghi chú cân bằng cho chiến dịch 10 màn
 
@@ -2334,11 +2451,116 @@ function checkEvolution(card, cat):
 - **Kiểm soát phạm vi:** nếu đội sản xuất mỏng, làm theo thứ tự **M1 (hướng dẫn) → M2 → M3 → M4 → …**; có thể phát hành đợt 1 với 5 màn (Hà Nội, Hải Phòng, Huế, Đà Nẵng, Nha Trang) và các màn còn lại ở đợt sau.
 
 
+---
+
+## 22. Định hướng mỹ thuật & tạo hình nhân hóa (v1.4)
+
+> **Tóm tắt:** Toàn bộ game vẽ theo phong cách **hoạt hình 2D thủ công (hand-drawn cartoon)**: *nhân vật & đạo cụ* mang nét mực gai góc, trầm, dị biệt của **Don't Starve Together**; *khung cảnh* mang màu nước ấm, trong trẻo, giàu chất thơ của **hoạt hình Ghibli**. Mèo giữ thành và chuột zombie đều **được nhân hóa**: đứng thẳng bằng hai chân, **mặc quần áo như con người, để lộ mặt và đuôi**.
+
+### 22.1. Công thức pha trộn hai phong cách
+
+| Thành phần | Lấy từ **Don't Starve Together** | Lấy từ **hoạt hình Ghibli** | Kết quả trong game |
+|---|---|---|---|
+| Nét vẽ | Viền mực nâu đen đậm, **rung tay**, chồng nét, **gạch bóng chéo** (cross-hatch) | — | Nhân vật, vũ khí, đạo cụ, cây cối tiền cảnh |
+| Màu | Bảng màu **trầm, bạc màu**, đất; tương phản giá trị cao | Màu nước trong, ấm; nắng vàng dịu; xanh lá non, xanh trời ngọc | Nhân vật "trầm & bẩn" ở tiền cảnh — nền sáng & mơ phía sau |
+| Dáng | Phóng đại, chi tiết lệch, tay chân mảnh khẳng khiu, mắt to biểu cảm | Mềm mại, tròn trịa đáng yêu, chuyển động nhẹ nhàng | **Mèo:** dáng người gọn, tay chân mảnh, mắt to. **Chuột:** khom, lệch, gầy |
+| Chuyển động | Nhịp nhún, giật cục **12 fps** kiểu stop-motion | Nhịp mềm, giữ nhịp 2–3 frame (follow-through) | Nhân vật 12 fps; gió, mây, cỏ, lá, diều bay 8–12 fps rất mềm |
+| Bối cảnh | Chi tiết rác, cỏ khô, tường nứt kiểu gothic | Đồng quê, phố cổ, sông nước, trời mây, nắng xiên (chất *Hàng xóm của tôi là Totoro*, *Thành phố với biển*) | Hậu cảnh 9 thành phố VN (21.13) vẽ như **tranh màu nước** |
+| Ánh sáng | Bóng đổ mảng cứng + viền sáng nhẹ | Ngược sáng ấm, mây trôi, cột sáng qua tán cây | Bóng mảng cứng cho nhân vật — ánh ấm cho bầu trời |
+
+**Tỉ lệ pha trộn:** *Nhân vật & vật thể tương tác = 70% Don't Starve / 30% Ghibli*; *bối cảnh & bầu trời = 20% Don't Starve (chỉ ở nứt, rêu, rác) / 80% Ghibli*. Nguyên tắc: chi tiết nào "quá nhân vật" thì kéo về DST, chi tiết nào "quá tranh phong cảnh" thì kéo về Ghibli — **hai lớp không trộn lẫn trong cùng một sprite**.
+
+### 22.2. Bảng màu, nét mực & vật liệu
+
+| Hạng mục | Quy định |
+|---|---|
+| Màu viền (ink) | Nâu đen `#241C1A` — **không dùng đen tuyệt đối**; viền 2–3 px (ở hệ số phóng 2×), nét trong 1 px |
+| Màu thân/da | Xám ấm, kem đục cho lông mèo/chuột — **không** dùng xanh/tím cho da |
+| Màu hệ (nhận diện) | Kim `#C9A227` · Mộc `#4F7A3A` · Thủy `#2E7F9B` · Hỏa `#C8452B` · Thổ `#7B5233` — luôn đi kèm biểu tượng ▲ ✿ ● ◆ ■ (mục 14.7 "Mù màu") |
+| Bóng đổ | Mảng cứng một hướng + gạch chéo 2–4 nét ở vùng tối sâu; **không** gradient mịn kiểu 3D |
+| Hậu cảnh | Màu nước/gouache: trời, mây, đồi, phố, sông; mép hòa tan (wet-edge); lớp sương mờ ngăn hậu cảnh với sân đấu |
+| Hiệu ứng kỹ năng | Cùng ngôn ngữ nét mực với nhân vật: tia nước = vệt mực xanh có giọt; tên lửa = đuôi than hồng; đá vỡ = mảng gạch chéo; **không** neon, **không** particle mịn kiểu 3D |
+| Chữ & UI | Font viết tay nét mực mềm; khung giấy ngà; đồng hồ 30 giây vẽ như mặt đồng hồ cũ |
+
+### 22.3. Quy tắc "nhân hóa" (bắt buộc)
+
+| Mã | Quy tắc | Diễn giải |
+|---|---|---|
+| **H1** | **Dáng người** | Mèo & chuột **đứng thẳng bằng hai chân sau**, đi lại bằng hai chân, có bàn tay 4 ngón để cầm vũ khí/đạo cụ |
+| **H2** | **Mặc quần áo như con người** | Áo, quần/váy/dải, tạp dề, giáp, khăn, mũ — cắt may kiểu người, có đường may, nút, vá |
+| **H3** | **Mặt luôn lộ** | Đầu mèo/chuột để nguyên: mắt, mũi, râu, hai tai; **không** mũ trùm kín, không mặt nạ che mắt/mũi, không đồ liền thân. Mũ (nếu có) luôn **hở mặt & tai** |
+| **H4** | **Đuôi luôn lộ** | Đuôi chui ra qua **lỗ đuôi** ở quần/váy/giáp hoặc vắt ra ngoài áo choàng; đuôi là **bộ phận biểu cảm** (vui vươn, sợ cúp, giận phồng) và **không bao giờ bị che khuất** |
+| **H5** | **Không biến về thú** | Cả 3 hình thái tiến hóa vẫn nhân hóa; tiến hóa chỉ **thêm giáp, phụ kiện, hào quang, vũ khí** |
+| **H6** | **Đọc được trong 1 giây** | Phân biệt hệ bằng 3 lớp: **màu trang phục + biểu tượng hệ (▲✿●◆■) + đạo cụ/vũ khí**; 5 tướng có 5 dáng đứng khác nhau (22.4) |
+| **H7** | **Cỡ trong game** | Chuột thường cao ≈ **1 ô**; Tinh Anh **2×**; Boss **4×** (đúng 7.4/7.5). Mèo trên tường cao ≈ 1,2 ô để thấy rõ trang phục |
+| **H8** | **Giới tính rõ ràng (v1.5)** | **Mộc Miêu & Thủy Miêu = nữ**; **Kim Miêu, Hỏa Miêu, Thổ Miêu = nam**. Thể hiện bằng **dáng người + trang phục + phụ kiện** (nữ: dáng mảnh, đường nét mềm, váy/dải lụa/hoa; nam: vai rộng, thân vuông, áo gi-lê/giáp) — **không** dùng màu hồng/xanh sáo rỗng làm dấu hiệu giới tính; vẫn tuân thủ H3 (mặt lộ) và H4 (đuôi lộ). Giới tính **không đổi** qua tiến hóa và **không ảnh hưởng chỉ số** |
+| **H9** | **Đặc trưng giống mèo (v1.6)** | Mỗi tướng là **1 giống mèo cảnh phổ biến**: Anh lông ngắn · mèo ta (mướp VN) · Ba Tư · Mỹ lông ngắn · Munchkin. **Đặc trưng giống phải đọc được** qua **tai – mõm – bộ lông – đuôi** (kể cả khi mặc giáp/mũ: mũ luôn hở tai, mõm, đuôi) và **giữ nguyên qua cả 3 bậc tiến hóa**. Không đổi giống theo màn; giống chỉ là cảm hứng tạo hình, **không ảnh hưởng chỉ số** |
+
+> **Ghi chú (v1.4):** rối kim loại, dây leo, tảng đá, tia nước, mũi tên là **đạo cụ/kỹ năng** nên **KHÔNG nhân hóa** — chúng giữ ngôn ngữ nét mực nhưng không mặc quần áo, không có mặt/đuôi.
+
+### 22.4. Tướng mèo — trang phục nhân hóa theo hệ & bậc tiến hóa
+
+| Tướng | Dáng người & trang phục gốc | Tiến hóa bậc 1 | Tiến hóa bậc 2 |
+|---|---|---|---|
+| **Kim Miêu** (nam) | **Mèo Anh lông ngắn** xám xanh (má bầu, tai nhỏ, lông dày, mắt đồng), vai rộng, đứng nghiêng kiểu **thợ rèn**: áo gi-lê da nâu, tạp dề da, giáp vai đồng, găng hở ngón, khăn quấn cổ; đuôi quấn vòng xích đồng | **Xích Kim Chiến Miêu**: giáp đồng toàn thân, áo choàng đỏ ngắn, mũ trụ hở mặt & hai tai, mắt ánh kim | **Kim Cương Chiến Thần**: giáp pha lê kim cương, áo choàng dài thêu chỉ vàng, vương miện mở, hào quang kim cương |
+| **Mộc Miêu** (nữ) | **Mèo mướp ta** (lông vằn xanh rêu, tai nhỏ dựng, đuôi dài thon), dáng mềm kiểu **dân dã**: áo bà ba vải thô màu rêu, quần ống rộng, khăn rằn quấn cổ, giỏ lá sau lưng; đuôi buộc dây leo có lá | **Nữ Thần Rừng Xanh**: áo dài lá xanh, hoa nở quanh tai, chân đất mọc hoa, dây leo phát sáng | **Cổ Thụ Thần**: áo choàng vỏ cây, tán lá lớn sau lưng, rễ quấn cổ chân, dây leo khổng lồ |
+| **Thủy Miêu** (nữ) | **Mèo Ba Tư trắng** (lông dài, mũi tẹt, mắt xanh ngọc, đuôi xù), dáng thanh kiểu **ngư dân**: áo sơ mi xanh nhạt xắn tay, quần ngắn, khăn xanh quàng cổ, ủng nước thấp; đuôi trắng buộc dải lụa xanh | **Tinh Linh Sóng Xanh**: váy áo vảy cá xanh ngọc, dải lụa nước bay, vây nước quanh vai | **Long Nữ Biển Cả**: giáp vảy rồng băng, sừng rồng trên đầu (**không che mặt**), vòng nước quay quanh thân |
+| **Hỏa Miêu** (nam) | **Mèo Mỹ lông ngắn màu cam** (cơ bắp, mõm vuông rõ, mắt vàng), dáng vươn kiểu **cung thủ du mục**: áo da ngắn tay viền chỉ vàng, khăn đỏ, ống quần quấn vải, bao tên sau lưng; chóp đuôi có búi lửa nhỏ | **Cung Thủ Lửa**: áo da + giáp ngực nhẹ, mũ trùm **hở tai & mặt**, cung lửa, mũi tên xanh lửa | **Phượng Hoàng Chiến Binh**: giáp lông vũ phượng, áo choàng lửa, cánh lửa sau lưng |
+| **Thổ Miêu** (nam) | **Mèo Munchkin nâu đất** (bốn chân ngắn, thân dài chắc, mắt tròn), dáng chắc kiểu **thợ mỏ**: áo ghi-lê nâu đất, quần bảo hộ, khăn quấn cổ, balo đá nhỏ; đuôi đeo vòng đá | **Thiết Giáp Sơn Thần**: giáp đá, khiên đá, áo choàng đất, mũ giáp hở mặt | **Thái Sơn Thần**: áo giáp sơn thạch, nắm đấm đá khổng lồ, thân núi non sau lưng, mây núi quấn vai |
+
+**Lưu ý triển khai:**
+
+- **Trang phục gốc** = bộ đồ "nghề nghiệp" dân gian Việt Nam gợi gần gũi (thợ rèn, dân dã, ngư dân, cung thủ, thợ mỏ); **màu chủ đạo của trang phục luôn là màu hệ** (22.2) để nhận diện tức thì.
+- **Tiến hóa = mặc thêm giáp/phụ kiện** lên cùng cơ thể nhân hóa; khuôn mặt, hai tai và đuôi **không đổi vị trí, không bị che**.
+- **Chân dung & Hồ sơ Mèo (S13):** vẽ bán thân 3/4, luôn thấy **mặt + ít nhất một đoạn đuôi** trong khung; viền vàng khi đã tiến hóa (giữ luật 14.7).
+- **Giới tính (v1.5, H8):** **Mộc Miêu & Thủy Miêu = nữ** — dáng mảnh, tay chân thon, mắt to, phụ kiện hoa/lụa/váy (tiến hóa: *Nữ Thần Rừng Xanh, Tinh Linh Sóng Xanh, Long Nữ Biển Cả*); **Kim Miêu, Hỏa Miêu, Thổ Miêu = nam** — vai rộng, thân vuông, áo gi-lê/giáp, tay chân gân hơn (tiến hóa: *Chiến Miêu, Chiến Thần, Cung Thủ, Phượng Hoàng, Sơn Thần*). Text UI xưng **"cô"** với Mộc/Thủy và **"chú"** với Kim/Hỏa/Thổ. Giới tính **không đổi qua tiến hóa** và **không ảnh hưởng chỉ số**.
+- **Giống mèo (v1.6, H9):** 5 giống mèo cảnh phổ biến — **Anh lông ngắn** (Kim) · **mướp ta** (Mộc) · **Ba Tư** (Thủy) · **Mỹ lông ngắn** (Hỏa) · **Munchkin** (Thổ). Vẽ đúng **tai – mõm – bộ lông – đuôi** đặc trưng của giống: Anh lông ngắn (má bầu, tai nhỏ, lông dày, mắt đồng), mướp ta (tai nhỏ dựng, lông vằn, đuôi dài thon), Ba Tư (mũi tẹt, lông dài, đuôi xù), Mỹ lông ngắn (mõm vuông, cơ bắp), Munchkin (bốn chân ngắn, thân dài chắc). Giáp/mũ **không được che tai, mõm, đuôi**; đặc trưng giống **giữ nguyên ở cả 3 bậc tiến hóa**.
+
+### 22.5. Quân chuột — tạo hình nhân hóa
+
+(Bảng trang phục đầy đủ ở **mục 7.8**; ngoại hình Tinh Anh ở **7.4**, Boss ở **7.5**.)
+
+- Chuột zombie **khom lưng, tay dài hơn chân**, mặc **áo quần người rách rưới vá víu**, ống quần sộc sệch, có **lỗ đuôi** phía sau.
+- **Đầu chuột lộ nguyên**: mặt, mũi nhọn, râu, hai tai — mũ nếu có (mũ trộm, mũ công nhân, mũ tướng, vương miện) đều **hở mặt & tai**.
+- **Đuôi dài luôn lộ** phía sau, dùng để biểu cảm: vung khi chạy, xoắn lại khi trúng đòn khắc chế, rũ xuống khi choáng/chết.
+- Trang phục mang **màu + dấu hiệu của hệ** để đọc hệ từ xa; trang phục **địa phương hóa theo màn** (21.13).
+
+### 22.6. Bối cảnh 10 thành phố & địa phương hóa
+
+- **Hậu cảnh** vẽ màu nước Ghibli theo bảng màu ở 21.13: trời mây, sông hồ, phố cổ, đồi thông, cầu, chợ nổi…; **tường thành (dải bên TRÁI) & 4 slot tướng** vẽ nét mực DST kèm chi tiết địa danh (Tháp Rùa, cầu Thê Húc, Ngọ Môn, Cầu Rồng, tháp Chăm, hải đăng, đồng hồ Bến Thành, ghe chợ nổi, Cột cờ…).
+- **Bố cục khung hình (v1.7):** tường thành chiếm **dải trái** khung hình (4 slot xếp 1 hàng dọc), sân mở ở giữa, **mép xuất quân + hậu cảnh thành phố ở bên phải**; hướng đọc mắt đi từ **phải sang trái** theo đà lao của đàn chuột về phía tường.
+- **Trang phục tướng mèo cố định theo hệ** (22.4) — không đổi theo màn, để nhận diện tướng tức thì.
+- **Địa phương hóa** thể hiện ở: (1) **trang phục chuột địa phương** theo màn (cột mới ở 21.13), (2) đạo cụ & ốp trang trí trên tường thành, (3) màu trời – nắng – sương của hậu cảnh.
+- **Ánh sáng theo giờ trong ngày** gợi ý: M1 sáng sớm Hồ Gươm, M6 sương chiều Đà Lạt, M8 đêm neon Sài Gòn (neon vẫn vẽ nét mực, không dùng glow 3D), M10 hoàng hôn Hoàng thành.
+
+### 22.7. Thông số kỹ thuật sản xuất (đề xuất — chốt khi dựng camera)
+
+| Hạng mục | Đề xuất |
+|---|---|
+| Tỉ lệ sân | 1 ô = 128 px ở hệ số 1× (sân 7×10 ô = 896×1280 px, camera cuộn ngang nếu cần); xuất sprite @2× |
+| Khung sprite | Chuột thường 256×256 · Tinh Anh 384×384 · Boss 512×512 · Mèo 320×320 (đủ chỗ cho đuôi, vũ khí, hào quang) |
+| Atlas | 1 atlas/hệ (5 atlas nhân vật) + 1 atlas hậu cảnh/màn; dùng Sprite Atlas v2 của Unity |
+| Animation | Idle 6–8 frame · Đi/bay 8 frame · Đòn đánh 6–8 frame · Trúng đòn 2 frame · Chết/tan 6–8 frame · Chủ động 8–12 frame (tất cả **12 fps**) |
+| Rig | **Rig xương 2D dùng chung** (gói `com.unity.2d.animation` đã cài) cho thân – tay – chân – đuôi; **trang phục là layer sprite gắn vào rig** để tái sử dụng giữa 3 bậc |
+| Chân dung | 512×640 px, nền trong suốt; viền vàng cho bậc đã tiến hóa |
+| Số lượng sprite cần | 5 mèo × 3 bậc = **15 bộ**; 7 kẻ thường + 9 kẻ theo màn = **16 bộ**; Tinh Anh 10 màn + Boss 10 màn = **20 bộ** (dùng lại rig, đổi trang phục + màu + đạo cụ) |
+| Thứ tự làm | **M1 (Hà Nội) trước** — đủ 5 mèo gốc, 7 chuột thường, Tinh Anh & Boss M1; sau đó M2 → M10 theo lộ trình phát hành (21.14) |
+
+### 22.8. Vì sao chọn phong cách này (liên kết thiết kế & kiểm thử đọc hình)
+
+- **Không nhầm phe:** mèo = nét mực gọn, màu hệ tươi trên nền trầm, đứng thẳng hiên ngang; chuột = xám bẩn, khom, áo rách; hậu cảnh = màu nước sáng, **ít chi tiết ở vùng sân chiến đấu** để không "đấu tranh thị giác" với nhân vật. **Giống mèo (v1.6):** 5 giống cũng cho **5 silhouette khác nhau** (má bầu – tai dựng – mũi tẹt – mõm vuông – chân ngắn) — đọc được ngay cả ở cỡ nhỏ (H9).
+- **Nhân hóa tăng biểu cảm:** mặt + đuôi + tay cầm vũ khí cho phép kể chuyện không lời (mèo kiêu hãnh khi tiến hóa, chuột hoảng loạn khi bị khắc chế) — khớp tinh thần "đổi hình ăn mừng" của P6.
+- **Bản sắc Việt Nam:** hậu cảnh Ghibli + trang phục người Việt (áo bà ba, khăn rằn, áo dài, nón lá, giáp cấm quân) đưa 9 thành phố vào game mà không cần chữ.
+- **Kiểm thử đọc hình (bổ sung cho mục 18):** ở thu nhỏ **0,75×** (mô phỏng mobile), người chơi phải phân biệt đúng **≥ 4/5 hệ** tướng và **phân biệt mèo/chuột** trong 1 giây; nếu không đạt → tăng tương phản màu hệ, phóng to biểu tượng hệ, đơn giản hóa hoa văn trang phục.
+- **Không sao chép:** chỉ học *ngôn ngữ thị giác* (nét mực, gạch bóng, màu nước, dáng nhân vật); mọi thiết kế nhân vật – trang phục – bối cảnh là **sáng tạo gốc**, lấy cảm hứng từ văn hóa Việt Nam — **không** dùng lại nhân vật/hình ảnh cụ thể của Don't Starve Together hay Ghibli.
+
+---
+
 ## Phụ lục A — Đối chiếu yêu cầu gốc
 
 | Yêu cầu | Vị trí trong tài liệu |
 |---|---|
-| Cơ chế thủ thành | Mục 3 (vòng lặp, ngân sách thời lượng), 4 (sân mở, 6 ụ trú, tường thành, tầm bắn hình tròn, hồi tường), 7, 13 |
+| Cơ chế thủ thành | Mục 3 (vòng lặp, ngân sách thời lượng), 4 (sân mở, **tường bên trái + 4 slot tướng — v1.7**, chuột vào từ bên phải, **tầm bắn theo chiều sâu sân — v1.8**), 7, 13 |
 | Phe người chơi: 5 chú mèo có sức mạnh nguyên tố ngũ hành tương khắc | Mục 5 (bảng hệ số 5×5), 6 (5 tướng chi tiết) |
 | Phe địch: đàn chuột zombie, có khả năng tấn công tường thành | Mục 4.3, 7.1–7.3 |
 | Chuột bị khắc chế bởi sát thương nguyên tố | Mục 5.3 (hiệu ứng Khắc Chế), 7.2 (đặc tính), 13.1 |
@@ -2356,7 +2578,7 @@ function checkEvolution(card, cat):
 
 | Yêu cầu (v1.1) | Vị trí trong tài liệu |
 |---|---|
-| 5 tướng đứng trên tường thành và sử dụng kỹ năng | Mục 4.1 (6 ụ trú trên tường), 4.2 (tầm bắn từ chân tường), 6.1–6.6 |
+| 5 tướng đứng trên tường thành và sử dụng kỹ năng | Mục 4.1 (**4 slot xếp 1 hàng trên tường bên trái — v1.7**), 4.2 (tầm bắn từ chân tường), 6.1–6.6 |
 | Hỏa Miêu — cung tên lửa, sát thương Hỏa | Mục 6.5 |
 | Mộc Miêu — dây leo trói chân, sát thương Mộc | Mục 6.3, 4.7 (`Trói`) |
 | Thủy Miêu — tia nước, sát thương Thủy | Mục 6.4 |
@@ -2383,9 +2605,47 @@ function checkEvolution(card, cat):
 |---|---|
 | Mỗi màn chơi chỉ kéo dài 5–6 phút | Mục 3.4 (ngân sách thời lượng + nguyên tắc rút gọn), 3.2 (Phase rút gọn), 8.1/8.3 (1 đợt/turn, giãn cách 0,25–0,35s), 13.4 (bảng DPS/thời gian), TC-37 |
 | Không cố định làn di chuyển | Mục 4.1 (sân mở, 3 vùng xuất quân, đường đi thẳng tới điểm ngẫu nhiên trên tường), 8.3, 4.2 (không khóa làn), TC-40 |
-| Tướng mèo bắn theo đối tượng gần nhất | Mục 4.2 (quy tắc mục tiêu gần nhất trong tầm hình tròn), 6.1–6.6, 17.3, TC-23, TC-38 |
-| Trừ Kim Miêu — rối chỉ có thể đi thẳng | Mục 4.2 (tia vuông góc 6 ô, hit radius 0,5 ô), 6.2, 17.3, 17.6 (`STRAIGHT_PERPENDICULAR_TO_WALL`), TC-27, TC-39 |
+| Tướng mèo bắn theo đối tượng gần nhất | Mục 4.2 (quy tắc mục tiêu gần nhất trong tầm bắn — v1.8: dải theo chiều sâu), 6.1–6.6, 17.3, TC-23, TC-38 |
+| Trừ Kim Miêu — rối chỉ có thể đi thẳng | Mục 4.2 (tia vuông góc **7 ô** — v1.8, hit radius 0,5 ô), 6.2, 17.3, 17.6 (`STRAIGHT_PERPENDICULAR_TO_WALL`), TC-27, TC-39 |
+
+### Phụ lục A.5 — Đối chiếu yêu cầu bổ sung v1.4 (mỹ thuật – tạo hình nhân hóa)
+
+| Yêu cầu (v1.4) | Vị trí trong tài liệu |
+|---|---|
+| Đồ họa theo kiểu hoạt hình **Don't Starve Together + hoạt hình Ghibli** | Mục 22.1 (công thức pha trộn, tỉ lệ 70/30 – 20/80), 22.2 (bảng màu, nét mực, gạch bóng, hiệu ứng), 22.8 (liên kết thiết kế & kiểm thử đọc hình), 14.7 (phong cách hình ảnh), bảng thông tin đầu tài liệu, mục 1 (tóm tắt + điểm khác biệt 7), 2.1 (trụ cột P8), 20 (v1.4), README |
+| Tướng mèo **nhân hóa: mặc quần áo như con người, lộ mặt và đuôi** | Mục 22.3 (quy tắc H1–H7: H2 mặc quần áo người, H3 mặt luôn lộ, H4 đuôi luôn lộ), 22.4 (trang phục 5 tướng × 3 bậc), 6.1 (lưu ý tạo hình), 6.2–6.6 (dòng "Ngoại hình (nhân hóa)"), 6.8 (bảng hình thái + quy tắc tiến hóa), 14.7 (hiển thị), 17.6 (`looks`), S13 (chân dung) |
+| Quân lính chuột **nhân hóa tương tự** | Mục 22.3 (áp dụng cho chuột), 22.5, 7.8 (bảng trang phục chuột nhân hóa + 9 kẻ địch theo màn), 7.4 (Tinh Anh), 7.5 (Boss), 7.7 + 21.13 (cột trang phục chuột địa phương theo màn), 14.7 |
+
+### Phụ lục A.6 — Đối chiếu yêu cầu bổ sung v1.5 (giới tính tướng)
+
+| Yêu cầu (v1.5) | Vị trí trong tài liệu |
+|---|---|
+| **Thủy Miêu** và **Mộc Miêu** là giới tính **nữ** | Mục 6.1 (ghi chú "Giới tính đội hình"), 6.3 (Mộc Miêu — dòng "Giới tính"), 6.4 (Thủy Miêu — dòng "Giới tính"), 6.8 (bảng hình thái + ghi chú giới tính qua tiến hóa), 22.3 (quy tắc H8), 22.4 (bảng trang phục ghi (nữ) + lưu ý triển khai), 14.7 (giới tính & xưng hô), 1 (tóm tắt), 20 (v1.5), README |
+| **Kim Miêu, Hỏa Miêu, Thổ Miêu** là giới tính **nam** | Mục 6.1, 6.2 (Kim Miêu), 6.5 (Hỏa Miêu), 6.6 (Thổ Miêu) — dòng "Giới tính"; 6.8, 22.3 (H8), 22.4, 14.7, 1, 20 (v1.5), README |
+
+### Phụ lục A.7 — Đối chiếu yêu cầu bổ sung v1.6 (5 giống mèo phổ biến)
+
+| Yêu cầu (v1.6) | Vị trí trong tài liệu |
+|---|---|
+| 5 tướng tương ứng **5 giống mèo được nuôi phổ biến** | Mục 6.1 (bảng "Giống mèo của 5 tướng" + nguyên tắc), 6.2–6.6 (dòng "Giống mèo (v1.6)" + dòng "Ngoại hình" cập nhật theo giống), 6.8 (bảng hình thái ghi rõ giống), 22.3 (quy tắc **H9 — Đặc trưng giống mèo**), 22.4 (bảng trang phục + lưu ý triển khai giống), 17.6 (schema `breed`), 19.2 (Q20 — tiêu chí chọn & phương án đổi giống tương đương), 1 (tóm tắt), 20 (v1.6), README |
+
+### Phụ lục A.8 — Đối chiếu yêu cầu bổ sung v1.7 (bố cục sân & 4 slot tướng)
+
+| Yêu cầu (v1.7) | Vị trí trong tài liệu |
+|---|---|
+| Tướng mèo **xếp 1 hàng trên tường thành, bên trái, gồm 4 slot** | Mục 4.1 (sơ đồ + bảng: **Slot tướng** ① y 8,75 · ② 6,25 · ③ 3,75 · ④ 1,25; **Đặt tướng**), 4.2 (hệ tọa độ & ảnh hưởng chọn slot), 6.1 (lưu ý thiết kế v1.7), 14.3–14.4 (wireframe tường trái, 4 slot), 17.5–17.6 (`slotId` ①–④, `defaultSlot`, `defaultSlotOrder [2,3,1,4]`), 18 (TC-19, TC-45), 19.2 (Q21), 22.6 (bố cục khung hình), 20 (v1.7), README |
+| Người chơi **chọn 1 trong 4 vị trí** để đặt tướng mèo | Mục 4.1 (bảng "Đặt tướng": chọn 1 trong 4 slot, mỗi slot 1 tướng, hoán đổi), 4.2 (di chuyển miễn phí giữa 4 slot; gợi ý hiển thị vòng tròn tầm bắn/tia rối), 14.7 (tooltip hướng dẫn), 18 (TC-19, TC-45), 21.2 (bước 4 tutorial) |
+| **Zombie di chuyển từ phía bên phải** | Mục 4.1 (bảng: Xuất quân ở mép phải, Đường đi **sang trái**, Tường thành ở mép trái), 4.2 (chuột giảm x), 7.4–7.5 (điểm xuất quân: giữa cạnh phải → giữa tường), 8.1 & 8.3 (vùng xuất quân mép phải; Tinh Anh/Boss/chuột triệu hồi từ cạnh phải), 9.5, 14.3–14.4 (wireframe), 18 (TC-46), 22.6 |
+
+### Phụ lục A.9 — Đối chiếu yêu cầu bổ sung v1.8 (tầm bắn theo chiều sâu)
+
+| Yêu cầu (v1.8) | Vị trí trong tài liệu |
+|---|---|
+| **Thủy Miêu** và **Hỏa Miêu** có tầm xa nhất — **toàn bản đồ** | Mục 4.2 (bảng tầm: **7 ô — TOÀN BẢN ĐỒ** + giải thích 3 nấc), 6.1 (bảng tổng quan + lưu ý thiết kế), 6.4 (Thủy: ATK/Nhịp/Tầm, Tia Nước, Băng Hà), 6.5 (Hỏa: ATK/Nhịp/Tầm, vai trò), 6.7 (so sánh tầm), 12.3 (`thuy_tia_nhanh` thay `thuy_tam_xa`), 12.10 (`evo_thuy_1c`), 17.3–17.6 (`rangeType: "depthBand"`, `range: 7`), 18 (TC-28, TC-47), 21.3a/21.8–21.9 (luật sân tầm −1 / +1), 20 (v1.8), README |
+| **Mộc Miêu** có **tầm kích hoạt từ giữa bản đồ** | Mục 4.2 (bảng: **3,5 ô — TỪ GIỮA BẢN ĐỒ**), 6.1, 6.3 (ATK/Nhịp/Tầm + gợi ý "chốt thứ hai"), 6.7, 17.3, 18 (TC-28), 19.2 (Q22), 21.3a/21.8 (2,5 ô khi Sương Mù) |
+| **Kim Miêu** cũng **toàn bản đồ** | Mục 4.2 (bảng: **7 ô — TOÀN BẢN ĐỒ**, tia rối **7 ô**), 6.1, 6.2 (ATK/Nhịp/Tầm, Đòn đánh, thời gian vỡ 2,8 giây), 6.7, 17.3, 17.6 (`lineLength 7.0`, `lifetime 2.8`), 18 (TC-27, TC-39, TC-47), 21.3a/21.8 (6 ô khi Sương Mù) |
+| **Thổ Miêu** ngắn nhất — **1/3 bản đồ** | Mục 4.2 (bảng: **≈2,3 ô — 1/3 BẢN ĐỒ**), 6.1, 6.6 (ATK/Nhịp/Tầm + gợi ý: Địa Trấn không phụ thuộc tầm), 6.7, 17.3, 18 (TC-28, TC-47), 19 (R18, Q22), 21.3a/21.8 (1,3 ô khi Sương Mù) |
 
 ---
 
-*Hết tài liệu — GDD Mèo Ngũ Hành Thủ Thành v1.2*
+*Hết tài liệu — GDD Mèo Ngũ Hành Thủ Thành v1.8*
