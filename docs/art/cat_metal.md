@@ -1,85 +1,75 @@
-# Kim Miêu — Thiết Trảo Kim Miêu — `cat_metal`
+# Kim Miêu — `cat_metal` (CHIBI · 3 cấp độ)
+
+> **Vẽ lại theo ảnh tham chiếu chibi fantasy** — cột 4 trong ảnh: mèo xám-vàng kim cầm **kiếm & khiên**.
+> Vũ khí đổi so với GDD 6.2 (rối kim loại) → **cần `game-design` chốt & vá GDD 6.2 / 22.4** (mục 8).
+> Concept: `ArtSource/Concepts/cat_metal_form0|1|2.svg` · Preview: `ArtSource/Concepts/preview/cat_metal_form0|1|2.png`
 
 | Hạng mục | Nội dung |
 |---|---|
 | Loại | Tướng mèo (5 tướng gốc) |
 | Hệ + biểu tượng | Kim `#C9A227` + `▲` |
-| Giới tính (H8) | **Nam** — vai rộng, thân vuông, gi-lê da + tạp dề + găng hở ngón + giáp vai đồng; UI xưng *"chú"* |
-| Giống mèo (H9) | **Anh lông ngắn** (British Shorthair) — má bầu, tai nhỏ đầu tròn, lông ngắn dày xám xanh, mắt tròn màu đồng, đuôi dày chóp tròn |
-| Bậc (GDD 6.8) | form 0 *Thiết Trảo Kim Miêu* · form 1 *Xích Kim Chiến Miêu* · form 2 *Kim Cương Chiến Thần* |
-| Xuất hiện | Mọi màn — làm M1 (Hà Nội) trước |
-| GDD tham chiếu | 6.2, 6.8, 22.2, 22.3 (H1–H9), 22.4, 22.7, 22.8 |
-| Concept SVG | `ArtSource/Concepts/cat_metal_form0.svg` · `_form1.svg` · `_form2.svg` |
-| Preview PNG | `ArtSource/Concepts/preview/cat_metal_form0.png` · `_form1.png` · `_form2.png` |
+| Giới tính (H8) | **Nam** — vai rộng, giáp vai dày; UI xưng *"chú"* |
+| Giống mèo (H9) | **Anh lông ngắn** — tai nhỏ **tròn**, má bầu, lông xám xanh `#A9B4BC`, mắt đồng `#D98A2E`, đuôi dày chóp tròn |
+| Vũ khí 3 cấp | kiếm gỗ + khiên gỗ tròn → kiếm thép + khiên diện thép → **kiếm ánh sáng + khiên vàng** |
+| GDD tham chiếu | 6.2, 6.8, 22.2–22.3 (H1–H9), 22.7, 22.8 |
 
 ## 1. Ba lớp đọc hình (H6)
-1. **Màu hệ:** vàng kim `#C9A227` + đồng `#A9743A` phủ kín trang phục–giáp; lông nền xám xanh trung tính để màu hệ nổi rõ.
-2. **Biểu tượng:** `▲` trên **bảng đồng trước ngực** (form 0), **bảng đồng giáp ngực** (form 1), **bảng vàng lớn** (form 2); thêm `▲` nhỏ trên con rối.
-3. **Đạo cụ/vũ khí:** **rối kim loại** — thanh điều khiển chữ thập (gỗ) trong bàn tay phải, dây mực mảnh nối xuống con rối kim loại đi thẳng sang phải (đạo cụ **không nhân hóa**: không mặt người, không quần áo — GDD 22.3).
+1. **Màu hệ:** vàng kim `#C9A227` / `#E8C24A` trên nền lông xám xanh → nổi bật tức thì.
+2. **Biểu tượng:** `▲` trên **khiên** (cả 3 cấp) + **bảng giáp ngực** vàng.
+3. **Đạo cụ:** **kiếm + khiên** (gỗ → thép → vàng phát sáng).
 
-## 2. Silhouette
-- Dáng thợ rèn/chiến binh: thân vuông, vai rộng, hai chân sau chắc, bàn tay 4 ngón giơ ngang hông phải cầm thanh điều khiển.
-- **Khác biệt 5 giống (22.8):** Kim = **má bầu + tai tròn nhỏ + đuôi dày chóp tròn** (đuôi cuộn cao ngang vai, chiếm nửa trái khung).
-- Đuôi (H4): dày, vắt sang trái, **quấn 1 vòng xích đồng**; luôn lộ, không bị áo choàng che.
+## 2. Dáng chibi & silhouette (H9)
+- Tỉ lệ chibi: **đầu ≈ 50% chiều cao** (đầu 126×132, tổng cao ≈ 240 đơn vị trong khung 320), thân nhỏ, tay chân ngắn, mắt to có 2 đốm highlight, má hồng.
+- **Khác biệt 5 giống:** Kim = **tai tròn nhỏ + má bầu + đuôi dày chóp tròn**; tay phải giơ kiếm chéo lên, **khiên che nửa thân trái** (khối tròn/khiên diện).
+- Đuôi (H4): dày, vắt sang trái, luôn lộ.
 
-## 3. Trang phục theo 3 bậc (H2, H3, H5)
-| Bậc | Trang phục / giáp | Mũ | Nhận diện |
+## 3. Trang phục theo 3 cấp (H2, H3, H5 — không che mặt/tai/đuôi)
+| Cấp | Trang phục | Giáp / phụ kiện | Vũ khí |
 |---|---|---|---|
-| **0 — Thiết Trảo Kim Miêu** | Sơ mi nền `#D9CFBA`, gi-lê da nâu `#6B4A2F`, tạp dề da `#8E6E49` (dây yếm + khóa đồng), găng hở ngón `#4E3521`, khăn quàng cổ **vàng kim** `#C9A227`, giáp vai đồng 1 bên `#A9743A` | Không mũ | Rối kim loại **nhỏ** (≈2/3 tầm tay) |
-| **1 — Xích Kim Chiến Miêu** | **Giáp đồng toàn thân** `#A9743A` (ngực, cổ, che chân, ống chân, tay), **áo choàng đỏ ngắn** `#A3302A`, mắt **ánh kim** `#C9A227` | **Mũ trụ đồng hở mặt & hai tai** (tai mèo lộ nguyên, mặt lộ từ chân mày xuống) | Rối **to hơn** (~1,25×), mắt rối vàng kim |
-| **2 — Kim Cương Chiến Thần** | **Giáp pha lê kim cương** `#D7E2E0` + mặt cắt `#A9BEBB`, viền vàng `#C9A227`; **áo choàng dài** `#A3302A` thêu chỉ vàng tới gót; **hào quang kim cương** (vòng vàng nét đứt + 5 viên kim cương `#E6EEE9` sau đầu) | **Vương miện mở** 3 chỏm vàng kim — tai lộ hai bên | Rối **khổng lồ** (≈1,6×), mắt kim cương |
+| **1 — Tân thủ** | Áo vải kem `#D9CDB2` + gi-lê da 2 vạt `#8A5A32`, dây lưng da + khóa vàng | — | Khiên gỗ tròn viền đậm, kiếm gỗ ngắn |
+| **2 — Trung cấp** | Giáp thép `#C9D2D8`, khóa vàng, áo choàng kem viền vàng `#F0E3C8` | Giáp vai đồng `#C98A3A`, vòng đầu thép + đá vàng | Khiên diện thép viền vàng, kiếm thép |
+| **3 — Tiến hoá tối thượng** | Giáp vàng hoàng kim `#E8C24A` + tấm ngực `#FFF3C0`, áo choàng trắng viền vàng `#F5EFE0` | Giáp vai vàng, **vương miện mở 3 chỏm**, **hào quang** vòng vàng nét đứt | Khiên vàng lớn (`▲` đen), **kiếm ánh sáng** |
 
 ## 4. Màu (hex)
 | Vùng | Hex |
 |---|---|
-| Ink | `#241C1A` |
-| Màu hệ Kim | `#C9A227` (đậm `#8A6E1B`) |
-| Lông | `#8E99A0` (sáng `#A9B3B9`, rãnh `#6B767E`) |
-| Mõm / bàn tay / tai trong | `#DED5C0` · `#DED5C0` · `#B58E7F` |
-| Mắt | tròng `#F2EAD8`, đồng `#B5762E`, form 1–2 `#C9A227` |
-| Đồng (giáp/rối) | `#A9743A` (sáng `#D9A94E`, tối `#8A5B2E`) |
-| Da / vải nền | `#6B4A2F` · `#8E6E49` · `#D9CFBA` |
-| Kim cương (form 2) | `#D7E2E0` · `#E6EEE9` · mặt cắt `#A9BEBB` |
-| Rối kim loại | `#9AA3A6` (tối `#6E777B`) |
+| Ink (viền + mắt) | `#2A211C` |
+| Màu hệ Kim | `#C9A227` · nhấn `#E8C24A` · sáng `#FFF3C0` · hào quang `#FFE8A0` |
+| Lông Anh lông ngắn | `#A9B4BC` (bóng `#8A97A0`) |
+| Mõm / bàn tay / tai trong | `#F0E9D8` · `#F0E9D8` · `#C99A9A` |
+| Mắt | tròng `#FFFDF6`, mắt đồng `#D98A2E`, highlight `#FFFFFF` |
+| Cấp 1 | vải `#D9CDB2` · da `#8A5A32` · khiên `#C99A54` |
+| Cấp 2 | thép `#C9D2D8` · đồng `#C98A3A` · choàng `#F0E3C8` |
+| Cấp 3 | vàng `#E8C24A` · trắng `#F5EFE0` · khiên `#E8C24A` |
 
-> Gạch bóng chéo `url(#hatch)` (nét 45°, opacity 0,55) ở: dưới cằm, sườn trái thân, gấu tạp dề/giáp che chân, mặt dưới đuôi, thân rối. **Không gradient, không neon.**
+## 5. Prompt sinh ảnh (EN)
+**Cấp 1:**
+```
+chibi 2D hand-drawn game character, cute anthropomorphic British Shorthair cat knight, big head (50% of body),
+dense blue-grey fur (#A9B4BC), big round amber eyes (#D98A2E), small round ears, thick tail with round tip,
+standing upright, tiny body, short legs, wearing a cream tunic (#D9CDB2) and a brown leather vest (#8A5A32),
+round wooden shield with a black triangle symbol, short wooden sword,
+soft ink outline #2A211C (thin, rounded), flat cel colors with one soft shadow, highlight dots in the eyes,
+soft cheeks, clean plain background, no 3D, no photorealism, no text --ar 1:1 --style raw
+```
+**Cấp 2:** thay trang phục bằng *"steel plate armor (#C9D2D8), bronze pauldrons (#C98A3A), cream cape with gold trim, steel kite shield with a black triangle, steel sword, steel circlet with a gold gem"*.
+**Cấp 3:** thay bằng *"shining gold paladin armor (#E8C24A), white cape with gold trim, open three-point gold crown, glowing light sword (#FFF3C0), big gold shield with a black triangle, dashed golden halo ring behind the head, sparkles"*.
+**Negative:** `3D render, photoreal, glossy plastic, dark gothic, covered face, hooded face, hidden tail, harsh neon, text, watermark, copy of an existing copyrighted character`
 
-## 5. Thông số Unity (GDD 22.7)
+## 6. Thông số Unity (GDD 22.7)
 | Hạng mục | Giá trị |
 |---|---|
-| Khung sprite | **320×320** @1× → xuất **@2× = 640×640**, PNG nền trong suốt |
-| Pivot | Chân — giữa 2 bàn chân (chạm đất, y ≈ 302/320) |
-| Chân dung | `portrait_cat_metal_form<0|1|2>.png` 512×640, bán thân 3/4, luôn thấy mặt + đoạn đuôi; **viền vàng** cho form 1–2 |
-| Animation | 12 fps — Idle 6–8 · Đòn đánh 6–8 (giật dây rối) · Trúng đòn 2 · Chết/tan 6–8 · Chủ động 8–12 (Đội Rối Kim Loại) |
-| Rig | `com.unity.2d.animation` dùng chung thân–tay–chân–đuôi; **giáp/mũ/áo choàng = layer sprite** gắn rig để tái dùng giữa 3 bậc |
-| Atlas | `Assets/Art/Atlases/Atlas_Kim.spriteatlas` (1 atlas/hệ) |
-| Tên file | `char_cat_metal_form<0|1|2>_<anim>_<NN>.png` — ví dụ `char_cat_metal_form1_idle_00.png` |
-| Layer trang phục | `body_fur` → `outfit_base` → `armor` → `head_fur` → `helmet/crown` → `prop_puppet` → `fx_aura` |
-
-## 6. Prompt sinh ảnh (EN)
-**Form 0:**
-```
-2D hand-drawn cartoon character, anthropomorphic British Shorthair cat blacksmith, round chubby cheeks,
-small round ears, dense blue-grey fur (#8E99A0), big round copper eyes (#B5762E), thick tail with round tip
-wrapped in a bronze chain ring, standing upright on two hind legs, four-fingered hands,
-wearing brown leather vest, leather apron with bronze buckle, bronze shoulder guard, fingerless gloves,
-mustard-gold scarf (#C9A227), triangular element symbol on a bronze chest plate,
-holding a wooden cross marionette bar with thin strings to a small metal puppet (#9AA3A6) walking right,
-face and tail clearly visible, style: Don't Starve Together gritty ink outline #241C1A, hand-wobbled strokes,
-diagonal cross-hatching in shadows, muted palette, flat hard shadows, 12 fps stop-motion feel,
-clean plain background, no 3D, no neon, no soft gradients --ar 1:1 --style raw
-```
-**Form 1:** thay trang phục bằng *"full bronze plate armor (#A9743A), short red cloak, open bronze helmet leaving the cat face and both ears visible, metallic gold eyes, larger metal puppet"* — giữ nguyên giống mèo, lông, đuôi.
-**Form 2:** thay bằng *"pale diamond-crystal armor (#D7E2E0) with gold trim, long red cloak embroidered with gold thread, open three-point crown, halo ring of floating diamond crystals behind the head, giant platinum puppet"*.
-
-**Negative:** `3D render, smooth gradients, neon glow, glossy plastic, photoreal, covered face, hooded face, hidden tail, human skin tone, text, watermark, copy of an existing copyrighted character`
+| Khung sprite | **320×320** @1× → xuất **@2× 640×640**, PNG nền trong suốt; mèo cao ≈ 1,2 ô; pivot giữa 2 bàn chân (y ≈ 300/320) |
+| Animation | 12 fps — Idle 6–8 · Đòn đánh 6–8 (vung kiếm) · Trúng đòn 2 · Chết/tan 6–8 · Chủ động 8–12 |
+| Chân dung | `portrait_cat_metal_form<0|1|2>.png` 512×640, bán thân 3/4, thấy mặt + đuôi; **viền vàng** khi tiến hoá |
+| Rig / layer | `com.unity.2d.animation`; layer: `tail` → `cape` → `body` → `outfit` → `pauldron` → `head+face` → `crown/circlet` → `shield` → `sword` → `fx_aura` |
+| Atlas | `Assets/Art/Atlases/Atlas_Kim.spriteatlas` |
+| Tên file | `char_cat_metal_form<0|1|2>_<anim>_<NN>.png` |
 
 ## 7. Kiểm thử đọc hình 0,75× (22.8)
-- Vàng kim + `▲` + rối kim loại đọc được ở ~0,7× (contact sheet): **đạt**.
-- Phân biệt mèo (đứng thẳng, màu hệ tươi, nét gọn) với chuột (xám bẩn, khom): **đạt**.
-- Ở 0,7× con rối nhỏ (form 0) chỉ còn khối xám + `▲` → giữ `▲` trên ngực rối để đọc hệ.
+- Vàng kim + `▲` trên khiên + kiếm đọc rõ ở 0,7×: **đạt**; phân biệt Hỏa (cam, cung) & Thổ (nâu, búa): **đạt**.
 
 ## 8. Ghi chú & câu hỏi mở
-- Rối kim loại vẽ **không nhân hóa** (không mặt người, không quần áo) đúng 22.3.
-- **Cần chốt:** con rối tách thành sprite riêng (`prop_puppet_metal_*` 128×128, bay thẳng 7 ô theo GDD 6.2, dây vẽ bằng `LineRenderer`) hay vẽ chung khung 320×320? *Đề xuất: tách sprite riêng.*
-
+- ⚠️ **Lệch GDD:** bản chibi dùng **kiếm + khiên** thay cho **rối kim loại** (GDD 6.2, 22.4). Cần `game-design` chốt (a) đổi vũ khí Kim thành kiếm+khiên và vá 6.2/22.4, hay (b) giữ rối và vẽ lại theo phong cách chibi này.
+- Phong cách chibi (viền mảnh, mảng phẳng + 1 lớp bóng mềm, highlight mắt, hào quang) **khác GDD 22.1/22.2** (70% Don't Starve, gạch bóng chéo, không glow) → đề xuất cập nhật mục 22 theo hướng ảnh tham chiếu.
+- **Không dùng gradient**: "phát sáng/hào quang" mô phỏng bằng mảng phẳng + opacity (vòng nét đứt, sparkle).

@@ -2,54 +2,74 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Contact sheet — 5 tuong Meo Ngu Hanh x 3 bac tien hoa</title>
+<title>Mèo Ngũ Hành — 5 tướng × 3 cấp độ (chibi)</title>
 <style>
-  html, body { margin: 0; padding: 0; background: #E7DDC6; font-family: "Segoe UI", Arial, sans-serif; color: #241C1A; }
-  .sheet { width: 980px; padding: 14px 16px; box-sizing: border-box; }
-  h1 { font-size: 18px; margin: 0 0 8px 0; letter-spacing: .2px; }
-  .grid { display: grid; grid-template-columns: 208px 236px 236px 236px; }
-  .head { font-size: 12px; font-weight: 700; padding: 4px 6px; border-bottom: 2px solid #241C1A; }
-  .name { font-size: 13px; font-weight: 700; padding: 8px 6px; border-bottom: 1px solid #B9AE96; line-height: 1.25; }
-  .name small { display: block; font-weight: 400; font-size: 11px; opacity: .8; margin-top: 2px; }
-  .cell { padding: 4px; border-bottom: 1px solid #B9AE96; }
+  html, body { margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; color: #2A211C; }
+  body {
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 0%, rgba(226, 240, 178, 0.55), rgba(0, 0, 0, 0) 70%),
+      radial-gradient(ellipse 60% 35% at 50% 100%, rgba(120, 150, 96, 0.45), rgba(0, 0, 0, 0) 70%),
+      linear-gradient(180deg, #5E7C4C 0%, #4F6E41 42%, #3F5A35 100%);
+  }
+  .sheet { width: 1400px; padding: 10px 20px 14px 20px; box-sizing: border-box; }
+  h1 {
+    font-size: 21px; margin: 0 0 6px 0; text-align: center; letter-spacing: 1px;
+    color: #FFF6D8; text-shadow: 0 2px 0 #2A211C, 0 0 10px rgba(0, 0, 0, .35);
+  }
+  .grid { display: grid; grid-template-columns: 206px repeat(5, 230px); align-items: stretch; }
+  .head {
+    font-size: 13px; font-weight: 700; text-align: center; padding: 4px 4px 6px 4px;
+    color: #FFF3D0; border-bottom: 2px solid rgba(255, 243, 208, .55);
+  }
+  .head small { display: block; font-weight: 400; font-size: 11px; opacity: .9; }
+  .sw { display: inline-block; width: 12px; height: 12px; border: 1.5px solid #2A211C; vertical-align: -1px; margin-right: 5px; }
+  .tier {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 6px 6px; margin: 8px 10px 8px 0; border: 2.5px solid #6B4A2F; border-radius: 8px;
+    background: linear-gradient(180deg, #F6E7C4 0%, #E7D2A6 100%);
+    box-shadow: 0 2px 0 #2A211C; text-align: center;
+  }
+  .tier b { font-size: 15px; letter-spacing: .5px; }
+  .tier span { font-size: 12px; font-weight: 700; margin-top: 2px; }
+  .tier em { font-size: 13px; font-style: normal; color: #C98A2A; margin-top: 3px; letter-spacing: 2px; }
+  .cell { padding: 6px 3px; display: flex; align-items: center; justify-content: center; }
   .cell img { display: block; width: 224px; height: 224px; }
-  .sw { display: inline-block; width: 11px; height: 11px; border: 1.5px solid #241C1A; vertical-align: -1px; margin-right: 4px; }
+  .foot { margin-top: 6px; text-align: center; font-size: 11px; color: #EAF0D4; opacity: .95; }
 </style>
 </head>
 <body>
 <div class="sheet">
-  <h1>Mèo Ngũ Hành Thủ Thành — 5 tướng × 3 bậc tiến hóa (concept SVG, tỉ lệ 0,7× để kiểm thử đọc hình GDD 22.8)</h1>
+  <h1>MÈO NGŨ HÀNH THỦ THÀNH — 5 TƯỚNG MÈO × 3 CẤP ĐỘ (CHIBI FANTASY)</h1>
   <div class="grid">
-    <div class="head">Tướng / Hệ / Giống mèo</div>
-    <div class="head">Form 0 — Cơ bản</div>
-    <div class="head">Form 1 — Tiến hóa 1</div>
-    <div class="head">Form 2 — Tiến hóa 2</div>
+    <div class="head">Tướng · Hệ · Vũ khí</div>
+    <div class="head"><span class="sw" style="background:#F0A046"></span>HỎA MIÊU ◆<small>cung tên lửa</small></div>
+    <div class="head"><span class="sw" style="background:#F6F1E6"></span>THỦY MIÊU ●<small>trượng băng</small></div>
+    <div class="head"><span class="sw" style="background:#B7B07A"></span>MỘC MIÊU ✿<small>trượng lá</small></div>
+    <div class="head"><span class="sw" style="background:#A9B4BC"></span>KIM MIÊU ▲<small>kiếm &amp; khiên</small></div>
+    <div class="head"><span class="sw" style="background:#A77F52"></span>THỔ MIÊU ■<small>búa đá</small></div>
 
-    <div class="name"><span class="sw" style="background:#C9A227"></span>KIM MIÊU ▲<small>Nam · Anh lông ngắn · rối kim loại</small></div>
-    <div class="cell"><img src="../cat_metal_form0.svg" alt="Kim form 0"></div>
-    <div class="cell"><img src="../cat_metal_form1.svg" alt="Kim form 1"></div>
-    <div class="cell"><img src="../cat_metal_form2.svg" alt="Kim form 2"></div>
+    <div class="tier"><b>CẤP ĐỘ 1</b><span>TÂN THỦ (CHIBI)</span><em>★</em></div>
+    <div class="cell"><img src="../cat_fire_form0.svg" alt="Hoa cap 1"></div>
+    <div class="cell"><img src="../cat_water_form0.svg" alt="Thuy cap 1"></div>
+    <div class="cell"><img src="../cat_wood_form0.svg" alt="Moc cap 1"></div>
+    <div class="cell"><img src="../cat_metal_form0.svg" alt="Kim cap 1"></div>
+    <div class="cell"><img src="../cat_earth_form0.svg" alt="Tho cap 1"></div>
 
-    <div class="name"><span class="sw" style="background:#4F7A3A"></span>MỘC MIÊU ✿<small>Nữ · mướp ta · dây leo</small></div>
-    <div class="cell"><img src="../cat_wood_form0.svg" alt="Moc form 0"></div>
-    <div class="cell"><img src="../cat_wood_form1.svg" alt="Moc form 1"></div>
-    <div class="cell"><img src="../cat_wood_form2.svg" alt="Moc form 2"></div>
+    <div class="tier"><b>CẤP ĐỘ 2</b><span>TRUNG CẤP</span><em>★★</em></div>
+    <div class="cell"><img src="../cat_fire_form1.svg" alt="Hoa cap 2"></div>
+    <div class="cell"><img src="../cat_water_form1.svg" alt="Thuy cap 2"></div>
+    <div class="cell"><img src="../cat_wood_form1.svg" alt="Moc cap 2"></div>
+    <div class="cell"><img src="../cat_metal_form1.svg" alt="Kim cap 2"></div>
+    <div class="cell"><img src="../cat_earth_form1.svg" alt="Tho cap 2"></div>
 
-    <div class="name"><span class="sw" style="background:#2E7F9B"></span>THỦY MIÊU ●<small>Nữ · Ba Tư · tia nước</small></div>
-    <div class="cell"><img src="../cat_water_form0.svg" alt="Thuy form 0"></div>
-    <div class="cell"><img src="../cat_water_form1.svg" alt="Thuy form 1"></div>
-    <div class="cell"><img src="../cat_water_form2.svg" alt="Thuy form 2"></div>
-
-    <div class="name"><span class="sw" style="background:#C8452B"></span>HỎA MIÊU ◆<small>Nam · Mỹ lông ngắn · cung tên lửa</small></div>
-    <div class="cell"><img src="../cat_fire_form0.svg" alt="Hoa form 0"></div>
-    <div class="cell"><img src="../cat_fire_form1.svg" alt="Hoa form 1"></div>
-    <div class="cell"><img src="../cat_fire_form2.svg" alt="Hoa form 2"></div>
-
-    <div class="name"><span class="sw" style="background:#7B5233"></span>THỔ MIÊU ■<small>Nam · Munchkin · ném đá</small></div>
-    <div class="cell"><img src="../cat_earth_form0.svg" alt="Tho form 0"></div>
-    <div class="cell"><img src="../cat_earth_form1.svg" alt="Tho form 1"></div>
-    <div class="cell"><img src="../cat_earth_form2.svg" alt="Tho form 2"></div>
+    <div class="tier"><b>CẤP ĐỘ 3</b><span>TIẾN HOÁ TỐI THƯỢNG</span><em>★★★</em></div>
+    <div class="cell"><img src="../cat_fire_form2.svg" alt="Hoa cap 3"></div>
+    <div class="cell"><img src="../cat_water_form2.svg" alt="Thuy cap 3"></div>
+    <div class="cell"><img src="../cat_wood_form2.svg" alt="Moc cap 3"></div>
+    <div class="cell"><img src="../cat_metal_form2.svg" alt="Kim cap 3"></div>
+    <div class="cell"><img src="../cat_earth_form2.svg" alt="Tho cap 3"></div>
   </div>
+  <div class="foot">Concept SVG 320×320 (xuất 640×640 @2×) · bố cục theo ảnh tham chiếu: 3 cấp độ × 5 tướng, thứ tự HỎA → THỦY → MỘC → KIM → THỔ</div>
 </div>
 </body>
 </html>

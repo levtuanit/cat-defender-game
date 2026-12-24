@@ -70,7 +70,7 @@ $sheet = Join-Path $conceptDir '_tools\contact_sheet.html'
 if (-not $Only -and (Test-Path -LiteralPath $sheet)) {
     $out = Join-Path $outDir 'contact_sheet_5cats_3forms.png'
     $url = 'file:///' + ($sheet -replace '\\', '/')
-    if (Take-Shot -Url $url -Png $out -W 980 -H 1370) { $log += 'OK   contact_sheet_5cats_3forms.png' }
+    if (Take-Shot -Url $url -Png $out -W 1400 -H 900) { $log += 'OK   contact_sheet_5cats_3forms.png' }
     else { $log += 'FAIL contact_sheet_5cats_3forms.png' }
 }
 $log | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'render_log.txt') -Encoding UTF8

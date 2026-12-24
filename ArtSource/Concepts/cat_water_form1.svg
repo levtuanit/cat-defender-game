@@ -1,124 +1,98 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 320 320">
-  <title>Thuy Mieu — Tinh Linh Song Xanh — form 1 (tien hoa 1): vay ao vay ca xanh ngoc, dai lua nuoc bay, vay nuoc quanh vai</title>
+  <title>Thuy Mieu (cat_water) â€” Cap 2 Trung cap (chibi): ao choang xanh, vong dau, truong bang</title>
   <defs>
     <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="6" stroke="#241C1A" stroke-width="1" opacity="0.55"/>
-    </pattern>
-    <pattern id="scale" width="12" height="10" patternUnits="userSpaceOnUse">
-      <path d="M 0,10 A 6,6 0 0 1 12,10" fill="none" stroke="#17505F" stroke-width="1.6"/>
-      <path d="M -6,5 A 6,6 0 0 1 6,5" fill="none" stroke="#17505F" stroke-width="1.6"/>
-      <path d="M 6,5 A 6,6 0 0 1 18,5" fill="none" stroke="#17505F" stroke-width="1.6"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#2A211C" stroke-width="1" opacity="0.30"/>
     </pattern>
   </defs>
 
-  <!-- ===== BACK: dai lua nuoc bay + duoi ===== -->
   <g id="back">
-    <path d="M 120,140 C 96,122 78,152 58,132 C 46,122 34,130 34,146" fill="none" stroke="#241C1A" stroke-width="14" stroke-linecap="round"/>
-    <path d="M 120,140 C 96,122 78,152 58,132 C 46,122 34,130 34,146" fill="none" stroke="#7FC4C9" stroke-width="8" stroke-linecap="round"/>
-    <path d="M 184,136 C 206,118 226,148 246,130 C 258,120 270,128 270,142" fill="none" stroke="#241C1A" stroke-width="14" stroke-linecap="round"/>
-    <path d="M 184,136 C 206,118 226,148 246,130 C 258,120 270,128 270,142" fill="none" stroke="#7FC4C9" stroke-width="8" stroke-linecap="round"/>
-    <circle cx="46" cy="118" r="4" fill="#7FC4C9" stroke="#241C1A" stroke-width="1.8"/>
-    <circle cx="258" cy="112" r="4" fill="#7FC4C9" stroke="#241C1A" stroke-width="1.8"/>
-    <path d="M 126,212 C 96,246 58,234 42,198 C 32,176 38,150 54,140" fill="none" stroke="#241C1A" stroke-width="27" stroke-linecap="round"/>
-    <path d="M 126,212 C 96,246 58,234 42,198 C 32,176 38,150 54,140" fill="none" stroke="#EFE9DB" stroke-width="20" stroke-linecap="round"/>
-    <path d="M 78,192 C 90,196 100,204 104,214 C 92,214 82,206 78,192 Z" fill="#2E7F9B" stroke="#241C1A" stroke-width="2.5"/>
-    <circle cx="78" cy="191" r="5" fill="#7FC4C9" stroke="#241C1A" stroke-width="2"/>
+    <path d="M 120,206 C 100,234 96,258 100,274 L 214,274 C 218,256 212,228 194,204 Z" fill="#4E86BE" stroke="#2A211C" stroke-width="3"/>
+    <path d="M 124,254 C 100,284 60,276 50,244 C 44,222 56,204 74,200" fill="none" stroke="#2A211C" stroke-width="29" stroke-linecap="round"/>
+    <path d="M 124,254 C 100,284 60,276 50,244 C 44,222 56,204 74,200" fill="none" stroke="#F6F1E6" stroke-width="22" stroke-linecap="round"/>
+    <path d="M 46,234 C 34,240 30,252 34,260 C 42,250 46,244 50,240 Z" fill="#F6F1E6" stroke="#2A211C" stroke-width="2"/>
+    <path d="M 58,206 C 46,200 36,204 34,214 C 44,216 52,214 58,206 Z" fill="#F6F1E6" stroke="#2A211C" stroke-width="2"/>
+    <path d="M 78,208 C 90,214 102,224 106,236 C 94,234 82,224 78,208 Z" fill="#9FC4DE" stroke="#2A211C" stroke-width="2.2"/>
+    <path d="M 78,208 C 68,212 60,220 58,230 C 68,230 76,222 78,208 Z" fill="#9FC4DE" stroke="#2A211C" stroke-width="2.2"/>
+    <circle cx="79" cy="207" r="5" fill="#8FD3E8" stroke="#2A211C" stroke-width="2"/>
+    <path d="M 212,112 L 220,126 L 212,140 L 204,126 Z" fill="#CFEAF6" stroke="#2A211C" stroke-width="2"/>
   </g>
 
-  <!-- ===== FLAT ===== -->
   <g id="flat">
-    <!-- ung nuoc thap -->
-    <path d="M 132,268 L 130,292" fill="none" stroke="#241C1A" stroke-width="24" stroke-linecap="round"/>
-    <path d="M 132,268 L 130,292" fill="none" stroke="#3D5D6A" stroke-width="17" stroke-linecap="round"/>
-    <path d="M 172,268 L 174,292" fill="none" stroke="#241C1A" stroke-width="24" stroke-linecap="round"/>
-    <path d="M 172,268 L 174,292" fill="none" stroke="#3D5D6A" stroke-width="17" stroke-linecap="round"/>
-    <ellipse cx="127" cy="294" rx="17" ry="9" fill="#3D5D6A" stroke="#241C1A" stroke-width="3"/>
-    <ellipse cx="177" cy="294" rx="18" ry="9" fill="#3D5D6A" stroke="#241C1A" stroke-width="3"/>
+    <path d="M 138,256 L 136,286" fill="none" stroke="#2A211C" stroke-width="24" stroke-linecap="round"/>
+    <path d="M 138,256 L 136,286" fill="none" stroke="#F6F1E6" stroke-width="17" stroke-linecap="round"/>
+    <path d="M 172,256 L 174,286" fill="none" stroke="#2A211C" stroke-width="24" stroke-linecap="round"/>
+    <path d="M 172,256 L 174,286" fill="none" stroke="#F6F1E6" stroke-width="17" stroke-linecap="round"/>
+    <ellipse cx="132" cy="292" rx="18" ry="9" fill="#F6F1E6" stroke="#2A211C" stroke-width="3"/>
+    <ellipse cx="176" cy="292" rx="18" ry="9" fill="#F6F1E6" stroke="#2A211C" stroke-width="3"/>
+    <path d="M 124,296 L 122,299" stroke="#2A211C" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 132,297 L 132,300" stroke="#2A211C" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 168,296 L 167,299" stroke="#2A211C" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 176,297 L 176,300" stroke="#2A211C" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 126,198 C 114,214 114,250 120,268 L 190,268 C 196,250 196,214 184,198 Z" fill="#4E86BE" stroke="#2A211C" stroke-width="3"/>
+    <path d="M 130,204 C 142,216 170,216 182,204 C 178,224 144,224 130,204 Z" fill="#DDEEF8"/>
+    <path d="M 126,208 C 114,206 104,212 100,224 C 108,234 122,236 130,228 Z" fill="#C8D8E6" stroke="#2A211C" stroke-width="3"/>
+    <path d="M 186,208 C 198,206 208,212 212,224 C 204,234 190,236 182,228 Z" fill="#C8D8E6" stroke="#2A211C" stroke-width="3"/>
+    <path d="M 120,260 L 190,260" fill="none" stroke="#DDEEF8" stroke-width="4"/>
+    <rect x="116" y="244" width="78" height="12" rx="4" fill="#2F5F92" stroke="#2A211C" stroke-width="2.5"/>
+    <path d="M 126,214 C 114,228 106,238 102,246" fill="none" stroke="#2A211C" stroke-width="22" stroke-linecap="round"/>
+    <path d="M 126,214 C 114,228 106,238 102,246" fill="none" stroke="#F6F1E6" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="100" cy="251" r="10" fill="#FFFCF2" stroke="#2A211C" stroke-width="2.6"/>
+    <path d="M 186,210 C 214,214 240,222 254,230" fill="none" stroke="#2A211C" stroke-width="22" stroke-linecap="round"/>
+    <path d="M 186,210 C 214,214 240,222 254,230" fill="none" stroke="#F6F1E6" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="259" cy="232" r="10" fill="#FFFCF2" stroke="#2A211C" stroke-width="2.6"/>
+    <path d="M 104,98 C 98,72 118,56 138,66 C 146,71 150,84 152,96 Z" fill="#F6F1E6" stroke="#2A211C" stroke-width="3"/>
+    <path d="M 114,92 C 110,78 120,70 130,74 C 136,78 140,86 142,92 Z" fill="#F0B9B4"/>
+    <path d="M 162,96 C 164,84 168,72 178,66 C 198,58 216,74 210,98 Z" fill="#F6F1E6" stroke="#2A211C" stroke-width="3"/>
+    <path d="M 172,92 C 174,84 178,76 184,74 C 194,70 204,78 200,92 Z" fill="#F0B9B4"/>
+    <path d="M 94,152 L 72,160 L 96,170 Z" fill="#F6F1E6" stroke="#2A211C" stroke-width="2.4"/>
+    <path d="M 218,152 L 240,160 L 216,170 Z" fill="#F6F1E6" stroke="#2A211C" stroke-width="2.4"/>
+    <path d="M 144,76 C 146,58 168,54 174,70 C 164,76 152,78 144,76 Z" fill="#F6F1E6" stroke="#2A211C" stroke-width="2.4"/>
+    <path d="M 155,72 C 196,72 218,98 218,138 C 218,178 196,204 155,204 C 114,204 92,178 92,138 C 92,98 114,72 155,72 Z" fill="#F6F1E6" stroke="#2A211C" stroke-width="3"/>
 
-    <!-- vay vay ca xanh ngoc + vien sang -->
-    <path d="M 126,194 C 116,222 112,258 114,282 L 190,282 C 192,258 186,220 174,194 Z" fill="#2E7F9B" stroke="#241C1A" stroke-width="3"/>
-    <path d="M 126,194 C 116,222 112,258 114,282 L 190,282 C 192,258 186,220 174,194 Z" fill="url(#scale)"/>
-    <path d="M 114,274 L 190,274" fill="none" stroke="#7FC4C9" stroke-width="4"/>
-
-    <!-- than ao vay ca -->
-    <path d="M 128,126 C 122,148 122,180 126,198 L 174,198 C 180,180 180,148 172,124 Z" fill="#2E7F9B" stroke="#241C1A" stroke-width="3"/>
-    <path d="M 128,126 C 122,148 122,180 126,198 L 174,198 C 180,180 180,148 172,124 Z" fill="url(#scale)"/>
-    <path d="M 140,126 L 150,148 L 160,126" fill="none" stroke="#7FC4C9" stroke-width="3"/>
-
-    <!-- vay nuoc quanh vai (2 ben) -->
-    <path d="M 122,140 C 102,124 86,130 84,146 C 84,162 102,168 120,158 Z" fill="#7FC4C9" stroke="#241C1A" stroke-width="3"/>
-    <path d="M 96,138 C 104,146 112,152 118,154" fill="none" stroke="#241C1A" stroke-width="1.6"/>
-    <path d="M 92,150 C 102,154 110,156 116,156" fill="none" stroke="#241C1A" stroke-width="1.6"/>
-    <path d="M 178,140 C 198,124 214,130 216,146 C 216,162 198,168 180,158 Z" fill="#7FC4C9" stroke="#241C1A" stroke-width="3"/>
-    <path d="M 204,138 C 196,146 188,152 182,154" fill="none" stroke="#241C1A" stroke-width="1.6"/>
-    <path d="M 208,150 C 198,154 190,156 184,156" fill="none" stroke="#241C1A" stroke-width="1.6"/>
-
-    <!-- tay truoc + ban tay -->
-    <path d="M 174,152 C 186,160 196,166 202,172" fill="none" stroke="#241C1A" stroke-width="15" stroke-linecap="round"/>
-    <path d="M 174,152 C 186,160 196,166 202,172" fill="none" stroke="#EFE9DB" stroke-width="9" stroke-linecap="round"/>
-    <circle cx="206" cy="175" r="8" fill="#F2EBDD" stroke="#241C1A" stroke-width="3"/>
-    <!-- dau: meo Ba Tu (giu nguyen giong H9) + chuoi ngoc nho -->
-    <path d="M 110,62 C 106,42 122,36 134,52 Z" fill="#EFE9DB" stroke="#241C1A" stroke-width="3"/>
-    <path d="M 116,58 C 115,48 124,45 130,52 Z" fill="#C9BFB0"/>
-    <path d="M 166,50 C 180,36 194,46 190,66 Z" fill="#EFE9DB" stroke="#241C1A" stroke-width="3"/>
-    <path d="M 174,52 C 181,45 188,48 187,58 Z" fill="#C9BFB0"/>
-    <path d="M 104,108 L 92,116 L 104,126 Z" fill="#EFE9DB" stroke="#241C1A" stroke-width="2.5"/>
-    <path d="M 196,106 L 208,114 L 196,124 Z" fill="#EFE9DB" stroke="#241C1A" stroke-width="2.5"/>
-    <path d="M 106,98 C 104,64 122,46 150,46 C 178,46 196,64 194,98 C 196,124 182,142 150,142 C 118,142 104,124 106,98 Z" fill="#EFE9DB" stroke="#241C1A" stroke-width="3.5"/>
-    <ellipse cx="174" cy="112" rx="17" ry="12" fill="#F7F1E6" stroke="#241C1A" stroke-width="2.5"/>
-    <circle cx="136" cy="92" r="13" fill="#F7F1E6" stroke="#241C1A" stroke-width="2.5"/>
-    <circle cx="139" cy="92" r="9.5" fill="#3FA8A0" stroke="#241C1A" stroke-width="1.5"/>
-    <ellipse cx="140" cy="92" rx="3" ry="6.5" fill="#241C1A"/>
-    <circle cx="134" cy="87" r="2.4" fill="#F7F1E6"/>
-    <circle cx="176" cy="90" r="13" fill="#F7F1E6" stroke="#241C1A" stroke-width="2.5"/>
-    <circle cx="179" cy="90" r="9.5" fill="#3FA8A0" stroke="#241C1A" stroke-width="1.5"/>
-    <ellipse cx="180" cy="90" rx="3" ry="6.5" fill="#241C1A"/>
-    <circle cx="174" cy="85" r="2.4" fill="#F7F1E6"/>
-    <path d="M 178,104 L 188,104 L 183,109 Z" fill="#C08E86" stroke="#241C1A" stroke-width="1.8"/>
-    <path d="M 183,109 C 181,114 176,115 174,112" fill="none" stroke="#241C1A" stroke-width="1.8"/>
-    <path d="M 183,109 C 185,114 189,115 192,112" fill="none" stroke="#241C1A" stroke-width="1.8"/>
-    <circle cx="136" cy="50" r="4" fill="#7FC4C9" stroke="#241C1A" stroke-width="1.8"/>
-    <circle cx="148" cy="46" r="4" fill="#7FC4C9" stroke="#241C1A" stroke-width="1.8"/>
-    <circle cx="160" cy="50" r="4" fill="#7FC4C9" stroke="#241C1A" stroke-width="1.8"/>
-
-    <!-- tia nuoc sang + giot -->
-    <path d="M 214,170 C 234,158 250,178 266,166 C 282,154 296,168 310,158" fill="none" stroke="#241C1A" stroke-width="14" stroke-linecap="round"/>
-    <path d="M 214,170 C 234,158 250,178 266,166 C 282,154 296,168 310,158" fill="none" stroke="#3FA8C8" stroke-width="8" stroke-linecap="round"/>
-    <path d="M 222,182 C 238,176 250,190 264,182" fill="none" stroke="#241C1A" stroke-width="10" stroke-linecap="round"/>
-    <path d="M 222,182 C 238,176 250,190 264,182" fill="none" stroke="#7FC4C9" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="294" cy="142" r="4.5" fill="#7FC4C9" stroke="#241C1A" stroke-width="2"/>
-    <circle cx="278" cy="192" r="4" fill="#7FC4C9" stroke="#241C1A" stroke-width="2"/>
-    <circle cx="306" cy="180" r="3.4" fill="#7FC4C9" stroke="#241C1A" stroke-width="2"/>
-
-    <!-- huy hieu THUY: ● -->
-    <rect x="138" y="156" width="24" height="24" rx="4" fill="#2E7F9B" stroke="#241C1A" stroke-width="2"/>
-    <circle cx="150" cy="168" r="6" fill="#241C1A"/>
+    <ellipse cx="156" cy="172" rx="27" ry="19" fill="#FFFCF2"/>
+    <ellipse cx="132" cy="148" rx="16" ry="19" fill="#FFFDF6" stroke="#2A211C" stroke-width="2.2"/>
+    <circle cx="134" cy="150" r="13" fill="#35A8B8"/>
+    <ellipse cx="136" cy="150" rx="5.6" ry="9" fill="#2A211C"/>
+    <circle cx="127" cy="141" r="4.6" fill="#FFFFFF"/>
+    <circle cx="141" cy="159" r="2.2" fill="#FFFFFF"/>
+    <ellipse cx="180" cy="148" rx="16" ry="19" fill="#FFFDF6" stroke="#2A211C" stroke-width="2.2"/>
+    <circle cx="182" cy="150" r="13" fill="#35A8B8"/>
+    <ellipse cx="184" cy="150" rx="5.6" ry="9" fill="#2A211C"/>
+    <circle cx="175" cy="141" r="4.6" fill="#FFFFFF"/>
+    <circle cx="189" cy="159" r="2.2" fill="#FFFFFF"/>
+    <ellipse cx="110" cy="180" rx="13" ry="7" fill="#F2A79A" opacity="0.5"/>
+    <ellipse cx="202" cy="180" rx="13" ry="7" fill="#F2A79A" opacity="0.5"/>
+    <path d="M 151,168 L 161,168 L 156,174 Z" fill="#E08E84" stroke="#2A211C" stroke-width="1.6"/>
+    <path d="M 156,174 C 154,180 148,181 145,178" fill="none" stroke="#2A211C" stroke-width="2"/>
+    <path d="M 156,174 C 158,180 164,181 167,178" fill="none" stroke="#2A211C" stroke-width="2"/>
+    <path d="M 128,86 C 142,78 170,78 184,86" fill="none" stroke="#C8D8E6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="156" cy="84" r="6" fill="#8FD3E8" stroke="#2A211C" stroke-width="1.8"/>
+    <path d="M 246,276 L 246,144" fill="none" stroke="#2A211C" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 246,276 L 246,144" fill="none" stroke="#9FC4DE" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 246,90 L 263,124 L 246,158 L 229,124 Z" fill="#A8E0F0" stroke="#2A211C" stroke-width="2.6"/>
+    <path d="M 246,100 L 246,148" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.85"/>
+    <path d="M 239,124 L 253,124" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.7"/>
+    <path d="M 280,116 L 288,130 L 280,144 L 272,130 Z" fill="#CFEAF6" stroke="#2A211C" stroke-width="2"/>
+    <path d="M 214,148 L 220,160 L 214,172 L 208,160 Z" fill="#CFEAF6" stroke="#2A211C" stroke-width="2"/>
+    <rect x="144" y="212" width="24" height="24" rx="6" fill="#2E7F9B" stroke="#2A211C" stroke-width="2"/>
+    <circle cx="156" cy="224" r="6" fill="#2A211C"/>
+    <ellipse cx="112" cy="288" rx="18" ry="8" fill="#FFFFFF" opacity="0.75"/>
+    <ellipse cx="204" cy="290" rx="16" ry="7" fill="#FFFFFF" opacity="0.75"/>
+    <path d="M 96,150 l 3,8 l 8,3 l -8,3 l -3,8 l -3,-8 l -8,-3 l 8,-3 Z" fill="#EAF7FF" stroke="#2A211C" stroke-width="1.2"/>
   </g>
 
-  <!-- ===== SHADE: gach bong cheo ===== -->
   <g id="shade">
-    <path d="M 124,134 C 140,150 168,152 182,140 C 172,152 150,158 130,148 Z" fill="url(#hatch)"/>
-    <path d="M 124,206 C 116,232 114,258 116,278 L 130,278 C 128,250 132,222 140,202 Z" fill="url(#hatch)"/>
-    <path d="M 168,206 C 176,228 178,254 178,274 L 190,274 C 190,250 186,224 176,204 Z" fill="url(#hatch)"/>
-    <path d="M 46,206 C 62,240 98,246 124,218 C 98,236 66,230 50,204 Z" fill="url(#hatch)"/>
+    <ellipse cx="156" cy="300" rx="66" ry="8" fill="#2A211C" opacity="0.16"/>
+    <ellipse cx="156" cy="212" rx="42" ry="12" fill="#2A211C" opacity="0.10"/>
+
   </g>
 
-  <!-- ===== INK: net trong ===== -->
-  <g id="ink" fill="none" stroke="#241C1A" stroke-width="1.6" stroke-linecap="round">
-    <path d="M 160,110 L 132,106"/>
-    <path d="M 160,114 L 129,116"/>
-    <path d="M 161,119 L 135,126"/>
-    <path d="M 190,110 L 216,104"/>
-    <path d="M 191,114 L 218,116"/>
-    <path d="M 190,119 L 214,126"/>
-    <path d="M 106,116 C 108,126 112,132 118,136" stroke-width="1.4"/>
-    <path d="M 196,114 C 194,124 190,130 184,134" stroke-width="1.4"/>
-    <path d="M 118,300 L 116,303"/>
-    <path d="M 126,301 L 126,304"/>
-    <path d="M 168,300 L 167,303"/>
-    <path d="M 176,301 L 176,304"/>
-    <path d="M 150,198 L 150,206"/>
-    <path d="M 136,214 C 132,240 132,262 134,278" stroke-width="1.4"/>
+  <g id="ink">
+    <path d="M 112,172 L 76,166"/>
+    <path d="M 112,178 L 78,184"/>
+    <path d="M 200,172 L 236,166"/>
+    <path d="M 200,178 L 234,184"/>
+
   </g>
 </svg>
-
